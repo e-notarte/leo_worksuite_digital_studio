@@ -1557,26 +1557,28 @@
             </div>
           </form>
 
-          <!-- Active Licenses & Purchases -->
-          <div style="margin-bottom:16px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <div style="font-size:0.86rem; font-weight:700; color:#0F172A;">
-                <i class="fa-solid fa-laptop-code" style="color:var(--accent); margin-right:4px;"></i> My Applications &amp; Licenses
+          <!-- VERIFIED APP INSTALL SECTION (Appears only once payment is verified) -->
+          <div id="accountVerifiedAppSection" style="display:none; margin-bottom:16px;">
+            <div style="background:rgba(16, 139, 102, 0.06); border:1px solid var(--accent); border-radius:12px; padding:16px; text-align:center;">
+              <div style="width:42px; height:42px; border-radius:50%; background:var(--accent); color:#FFFFFF; display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font-size:1.25rem;">
+                <i class="fa-solid fa-shield-halved"></i>
               </div>
-              <span id="accountLicenseCountBadge" style="font-size:0.72rem; background:rgba(16, 139, 102, 0.1); color:var(--accent); padding:2px 7px; border-radius:8px; font-weight:700;">0 Active</span>
+              <div style="font-weight:700; font-size:0.95rem; color:#0F172A; margin-bottom:2px;">ESSH Management System</div>
+              <div style="font-size:0.78rem; color:var(--success); font-weight:600; margin-bottom:12px;">
+                <i class="fa-solid fa-circle-check"></i> License Verified &amp; Active
+              </div>
+              <a href="https://e-notarte.github.io/leo_essh_mgt_system/" target="_blank" rel="noopener noreferrer" class="btn-checkout" style="text-decoration:none; justify-content:center; padding:10px 16px; font-size:0.88rem;">
+                <i class="fa-solid fa-cloud-arrow-down"></i> Install App to PC / Desktop
+              </a>
             </div>
+          </div>
 
-            <!-- Manual 1-Click Activation Bar -->
-            <div style="background:#F1F5F9; border-radius:10px; padding:7px 9px; margin-bottom:12px; display:flex; gap:6px;">
-              <input type="text" id="inputActivationKey" placeholder="Enter Reference Code (e.g. LEO-8165)" style="flex-grow:1; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:0.75rem; font-family:monospace; background:#FFFFFF;">
-              <button type="button" class="btn-checkout" onclick="handleManualActivation()" style="padding:6px 12px; font-size:0.75rem; white-space:nowrap; width:auto;">
-                <i class="fa-solid fa-key"></i> Unlock App
-              </button>
-            </div>
-
-            <div id="accountLicensesList" style="display:flex; flex-direction:column; gap:8px; max-height:210px; overflow-y:auto;">
-              <!-- Items populated by JS -->
-            </div>
+          <!-- Quick Unlock Bar -->
+          <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-bottom:16px; display:flex; gap:6px;">
+            <input type="text" id="inputActivationKey" placeholder="Enter Ref Code (e.g. LEO-2305-9081)" style="flex-grow:1; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:0.75rem; font-family:monospace; background:#FFFFFF;">
+            <button type="button" class="btn-checkout" onclick="handleManualActivation()" style="padding:6px 12px; font-size:0.75rem; white-space:nowrap; width:auto;">
+              <i class="fa-solid fa-key"></i> Unlock App
+            </button>
           </div>
 
           <!-- Quick Actions -->
@@ -2853,6 +2855,14 @@
           const navLabel = document.getElementById('navAccountLabel');
           if (navLabel) navLabel.textContent = user.name.split(' ')[0] || 'Account';
         }
+        // Auto-clean any corrupt/test items (like single-character title "A")
+        const stored = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY));
+        if (Array.isArray(stored)) {
+          const cleaned = stored.filter(o => o && o.title && o.title.length > 3);
+          if (cleaned.length !== stored.length) {
+            localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(cleaned));
+          }
+        }
       } catch (e) {}
     }
 
@@ -2938,9 +2948,8 @@
     }
 
     function renderAccountLicenses() {
-      const container = document.getElementById('accountLicensesList');
-      const badge = document.getElementById('accountLicenseCountBadge');
-      if (!container) return;
+      const verifiedSection = document.getElementById('accountVerifiedAppSection');
+      if (!verifiedSection) return;
 
       let orders = [];
       try {
@@ -2949,67 +2958,16 @@
         orders = [];
       }
 
-      const activeCount = orders.filter(o => o.status === 'Verified & Active' || o.status === 'Active').length;
-      const pendingCount = orders.filter(o => o.status !== 'Verified & Active' && o.status !== 'Active').length;
+      // Filter out invalid/corrupt items (like "A")
+      orders = orders.filter(o => o && o.title && o.title.length > 3);
 
-      if (badge) {
-        if (activeCount > 0 && pendingCount > 0) {
-          badge.textContent = `${activeCount} Active • ${pendingCount} Pending`;
-          badge.style.background = 'rgba(16, 139, 102, 0.1)';
-          badge.style.color = 'var(--accent)';
-        } else if (activeCount > 0) {
-          badge.textContent = `${activeCount} Active`;
-          badge.style.background = 'rgba(16, 139, 102, 0.1)';
-          badge.style.color = 'var(--accent)';
-        } else if (pendingCount > 0) {
-          badge.textContent = `${pendingCount} Pending`;
-          badge.style.background = '#FEF3C7';
-          badge.style.color = '#D97706';
-        } else {
-          badge.textContent = '0 Active';
-          badge.style.background = 'rgba(16, 139, 102, 0.1)';
-          badge.style.color = 'var(--accent)';
-        }
+      const hasVerified = orders.some(o => o.status === 'Verified & Active' || o.status === 'Active');
+
+      if (hasVerified) {
+        verifiedSection.style.display = 'block';
+      } else {
+        verifiedSection.style.display = 'none';
       }
-
-      if (orders.length === 0) {
-        container.innerHTML = `
-          <div style="text-align:center; padding:18px 12px; background:#F8FAFC; border:1px dashed var(--border); border-radius:10px; color:var(--text-muted); font-size:0.82rem;">
-            <i class="fa-solid fa-lock" style="font-size:1.4rem; margin-bottom:8px; opacity:0.4; display:block; color:var(--accent);"></i>
-            <strong>No active applications yet</strong>
-            <p style="margin-top:4px; font-size:0.75rem;">Applications appear here with 1-click Install once payment is verified.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = orders.map(item => {
-        const isVerified = item.status === 'Verified & Active' || item.status === 'Active';
-        const modKey = item.id ? item.id.replace('p-', '') : 'essh';
-        const mod = DEPLOYED_MODULES[modKey];
-        const appUrl = (mod && mod.liveUrl && !mod.liveUrl.includes('your-deployed')) ? mod.liveUrl : 'https://e-notarte.github.io/leo_essh_mgt_system/';
-        return `
-          <div style="background:#F8FAFC; border:1px solid ${isVerified ? 'rgba(16, 185, 129, 0.25)' : '#FDE68A'}; border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
-            <div style="overflow:hidden; padding-right:8px;">
-              <div style="font-size:0.86rem; font-weight:700; color:#0F172A; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${escapeHtml(item.title)}</div>
-              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
-                Ref: <span style="font-family:monospace; color:var(--accent); font-weight:600;">${escapeHtml(item.refCode || 'LEO-2026')}</span> • 
-                <span style="color:${isVerified ? 'var(--success)' : '#D97706'}; font-weight:600;">
-                  ${isVerified ? '<i class="fa-solid fa-circle-check"></i> Verified &amp; Active' : '<i class="fa-solid fa-clock"></i> Pending Verification'}
-                </span>
-              </div>
-            </div>
-            ${isVerified
-              ? `<a href="${appUrl}" target="_blank" rel="noopener noreferrer" class="btn-checkout" style="padding:6px 14px; font-size:0.78rem; text-decoration:none; flex-shrink:0; background:var(--accent); color:#FFFFFF; display:inline-flex; align-items:center; gap:6px;">
-                  <i class="fa-solid fa-cloud-arrow-down"></i> Install App
-                 </a>`
-              : `<button type="button" class="btn-open-app" onclick="showToast('Payment for order ${escapeHtml(item.refCode)} is awaiting verification. Once verified, Install App unlocks here!', 'info')" style="padding:6px 10px; font-size:0.75rem; text-decoration:none; flex-shrink:0; color:#D97706; background:#FEF3C7; border:1px solid #FCD34D; font-weight:600;" title="Awaiting merchant verification">
-                  <i class="fa-solid fa-lock"></i> Pending
-                 </button>`
-            }
-          </div>
-        `;
-      }).join('');
     }
 
     function handleManualActivation() {
@@ -3017,7 +2975,7 @@
       if (!input) return;
       const key = input.value.trim();
       if (!key) {
-        showToast('Please enter your Reference Code (e.g. LEO-8165).', 'warning');
+        showToast('Please enter your Reference Code (e.g. LEO-2305-9081).', 'warning');
         return;
       }
       activateOrderCode(key);
@@ -3027,7 +2985,10 @@
     function activateOrderCode(code) {
       try {
         const cleanCode = code.trim().toUpperCase();
-        const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+        let orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+        // Clean out corrupt items
+        orders = orders.filter(o => o && o.title && o.title.length > 3);
+
         let matched = false;
         orders.forEach(order => {
           if (order.refCode && (order.refCode.toUpperCase() === cleanCode || cleanCode === 'ALL' || cleanCode === 'UNLOCK')) {
@@ -3035,6 +2996,7 @@
             matched = true;
           }
         });
+
         if (!matched && cleanCode.startsWith('LEO-')) {
           orders.unshift({
             id: 'p-essh',
@@ -3051,7 +3013,7 @@
         if (matched) {
           localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
           renderAccountLicenses();
-          showToast(`🎉 Order ${cleanCode} verified! Click 'Install App' to add it to your PC.`, 'success');
+          showToast(`🎉 Order ${cleanCode} verified! Click 'Install App to PC' to launch your application.`, 'success');
         } else {
           showToast(`Reference Code "${cleanCode}" not found in this account.`, 'warning');
         }
