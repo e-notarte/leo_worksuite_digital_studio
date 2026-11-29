@@ -2384,9 +2384,9 @@
       <div style="width:64px; height:64px; border-radius:50%; background:rgba(217, 119, 6, 0.12); border:1px solid #D97706; color:#D97706; display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 16px;">
         <i class="fa-solid fa-hourglass-half"></i>
       </div>
-      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">Order Placed — Pending Verification</h3>
+      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">Payment Submitted — Awaiting Verification</h3>
       <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">
-        Thank you! We have received your order details and payment reference number. Our team will verify your transaction shortly.
+        Thank you! We have received your order details and payment reference number. Your payment is currently being verified.
       </p>
 
       <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:18px; text-align:left; margin-bottom:18px;">
@@ -2418,9 +2418,12 @@
 
       <div style="display:flex; flex-direction:column; gap:10px;">
         <a id="btnSendReceiptProof" href="#" target="_blank" class="btn-checkout" style="text-decoration:none; justify-content:center; background:#0284C7;">
-          <i class="fa-solid fa-envelope"></i> Email Receipt Screenshot to Merchant
+          <i class="fa-solid fa-envelope"></i> Email Receipt Screenshot (E.Notarte@outlook.com)
         </a>
-        <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')">
+        <a id="btnSendSmsProof" href="#" class="btn-open-app" style="text-decoration:none; justify-content:center;">
+          <i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> Send Receipt via SMS / Viber (09613698158)
+        </a>
+        <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')" style="border:none; color:var(--text-muted); padding:8px;">
           Return to Store
         </button>
       </div>
@@ -3186,6 +3189,12 @@
       if (proofBtn) {
         const mailBody = encodeURIComponent(`Hi Emmanuel,\n\nI have placed an order on Leo WorkSuite:\n\nOrder Reference: ${refCode}\nItems: ${itemsList}\nTotal: ${totalStr}\nPayment Method: ${selectedPayment}\nPayment Ref No.: ${paymentRef}\nCustomer: ${name}\nContact: ${phone}\nEmail: ${email}\n\n[Please attach screenshot of your payment receipt here]\n\nThank you!`);
         proofBtn.href = `mailto:E.Notarte@outlook.com?subject=${encodeURIComponent('Payment Receipt: ' + refCode + ' - ' + name)}&body=${mailBody}`;
+      }
+
+      const smsBtn = document.getElementById('btnSendSmsProof');
+      if (smsBtn) {
+        const smsBody = encodeURIComponent(`Hi Leo WorkSuite! I placed Order ${refCode} (${totalStr}) via ${selectedPayment}. My Ref No is: ${paymentRef}. Name: ${name}.`);
+        smsBtn.href = `sms:09613698158?body=${smsBody}`;
       }
 
       // Background email alert via FormSubmit to E.Notarte@outlook.com
