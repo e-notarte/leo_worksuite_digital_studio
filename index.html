@@ -2266,11 +2266,12 @@
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3><i class="fa-solid fa-credit-card" style="color:var(--accent);"></i> Complete Your Order</h3>
+        <h3 id="checkoutModalTitle"><i class="fa-solid fa-credit-card" style="color:var(--accent);"></i> Complete Your Order (Step 1/2)</h3>
         <button type="button" class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
       </div>
 
-      <form onsubmit="handleProcessOrder(event)">
+      <!-- STEP 1: CUSTOMER & PAYMENT METHOD -->
+      <div id="checkoutStep1">
         <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:18px;">
           <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:4px;">
             <span>Order Total:</span>
@@ -2285,8 +2286,13 @@
         </div>
 
         <div class="form-group-neat">
-          <label>Email Address (For Instant Download Delivery) *</label>
+          <label>Email Address (For Delivery &amp; Receipt) *</label>
           <input type="email" id="custEmail" required class="input-neat" placeholder="your.email@company.com">
+        </div>
+
+        <div class="form-group-neat">
+          <label>Mobile Number (For GCash / Bank SMS confirmation) *</label>
+          <input type="tel" id="custPhone" required class="input-neat" placeholder="09XX XXX XXXX">
         </div>
 
         <div class="form-group-neat">
@@ -2309,25 +2315,81 @@
           <div>Account No.: <strong>09613698158</strong></div>
         </div>
 
-        <button type="submit" class="btn-checkout" style="width:100%;">
-          <i class="fa-solid fa-circle-check"></i> Place Order &amp; Generate Download
+        <button type="button" class="btn-checkout" style="width:100%; justify-content:center;" onclick="goToCheckoutReview()">
+          Review Order Details <i class="fa-solid fa-arrow-right"></i>
         </button>
-      </form>
+      </div>
+
+      <!-- STEP 2: REVIEW DETAILS & ENTER PAYMENT REFERENCE -->
+      <div id="checkoutStep2" style="display:none;">
+        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
+          <h4 style="font-size:0.95rem; font-weight:700; color:#0F172A; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-clipboard-check" style="color:var(--accent);"></i> Order &amp; Customer Review
+          </h4>
+          <div id="reviewOrderItems" style="font-size:0.85rem; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;"></div>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+            <span style="color:var(--text-muted);">Customer:</span>
+            <strong id="reviewCustName" style="color:#0F172A;">-</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+            <span style="color:var(--text-muted);">Delivery Email:</span>
+            <strong id="reviewCustEmail" style="color:#0F172A;">-</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+            <span style="color:var(--text-muted);">Mobile No:</span>
+            <strong id="reviewCustPhone" style="color:#0F172A;">-</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+            <span style="color:var(--text-muted);">Payment Channel:</span>
+            <strong id="reviewPaymentMethod" style="color:var(--accent);">-</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.95rem; padding-top:8px; border-top:1px solid var(--border);">
+            <span style="font-weight:700;">Total Payable:</span>
+            <strong id="reviewOrderTotal" style="color:var(--accent); font-size:1.15rem;">₱0.00</strong>
+          </div>
+        </div>
+
+        <div style="background:rgba(16, 139, 102, 0.06); border:1px solid rgba(16, 139, 102, 0.2); border-radius:10px; padding:12px; margin-bottom:16px; font-size:0.85rem; color:#334155;" id="reviewPaymentInstructions">
+          <!-- Dynamically populated -->
+        </div>
+
+        <form onsubmit="handleProcessOrder(event)">
+          <div class="form-group-neat" style="margin-bottom:18px;">
+            <label style="display:flex; justify-content:space-between; align-items:center;">
+              <span><i class="fa-solid fa-receipt" style="color:var(--accent);"></i> Payment Reference / Ref No. *</span>
+              <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Required</span>
+            </label>
+            <input type="text" id="custPaymentRef" required class="input-neat" placeholder="e.g. 1029384756 (from GCash/Bank receipt)" style="border-color:var(--accent); background:#FFFFFF; font-weight:600;">
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+              <i class="fa-solid fa-circle-info"></i> Please send exact payment via GCash / Bank Transfer, then paste the transaction Reference Number here for verification.
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 2fr; gap:10px;">
+            <button type="button" class="btn-open-app" onclick="goToCheckoutStep1()" style="padding:12px; font-size:0.88rem;">
+              <i class="fa-solid fa-arrow-left"></i> Edit Details
+            </button>
+            <button type="submit" class="btn-checkout" style="padding:12px; font-size:0.88rem; justify-content:center;">
+              <i class="fa-solid fa-circle-check"></i> Place Order &amp; Verify
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- ORDER SUCCESS / INSTANT DOWNLOAD MODAL -->
+  <!-- ORDER SUCCESS / PENDING VERIFICATION MODAL -->
   <div class="modal-overlay" id="orderSuccessModal">
     <div class="modal-box" style="text-align:center;">
-      <div style="width:64px; height:64px; border-radius:50%; background:rgba(16, 185, 129, 0.12); border:1px solid var(--success); color:var(--success); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 16px;">
-        <i class="fa-solid fa-check"></i>
+      <div style="width:64px; height:64px; border-radius:50%; background:rgba(217, 119, 6, 0.12); border:1px solid #D97706; color:#D97706; display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 16px;">
+        <i class="fa-solid fa-hourglass-half"></i>
       </div>
-      <h3 style="font-family:var(--font-heading); font-size:1.5rem; margin-bottom:8px; color:#0F172A;">Order Confirmed!</h3>
-      <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:20px;">
-        Thank you for your order. Your software license and download package are ready immediately.
+      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">Order Placed — Pending Verification</h3>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">
+        Thank you! We have received your order details and payment reference number. Our team will verify your transaction shortly.
       </p>
 
-      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:18px; text-align:left; margin-bottom:24px;">
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:18px; text-align:left; margin-bottom:18px;">
         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
           <span style="color:var(--text-muted);">Reference Code:</span>
           <strong id="successRefCode" style="font-family:monospace; color:var(--accent);">LEO-2026-9812</strong>
@@ -2336,15 +2398,27 @@
           <span style="color:var(--text-muted);">License Holder:</span>
           <strong id="successCustomerName" style="color:#0F172A;">Client</strong>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
+          <span style="color:var(--text-muted);">Payment Channel:</span>
+          <strong id="successPaymentMethod" style="color:#0F172A;">GCash</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
+          <span style="color:var(--text-muted);">Payment Ref No.:</span>
+          <strong id="successPaymentRef" style="color:var(--accent); font-family:monospace;">-</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding-top:8px; border-top:1px solid var(--border);">
           <span style="color:var(--text-muted);">Delivery Status:</span>
-          <strong style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> Ready for Download</strong>
+          <strong style="color:#D97706;"><i class="fa-solid fa-clock"></i> Pending Payment Verification</strong>
         </div>
       </div>
 
+      <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:12px; margin-bottom:20px; text-align:left; font-size:0.82rem; color:#1E40AF; line-height:1.5;">
+        <i class="fa-solid fa-circle-info" style="color:#3B82F6;"></i> Once your payment is confirmed (usually within 15–30 minutes), your software package (.html) and commercial license key will be sent directly to your delivery email.
+      </div>
+
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <a id="btnDownloadPurchased" href="RII_ESSH_System_Package.html" download="RII_ESSH_System_Package.html" class="btn-checkout" style="text-decoration:none;">
-          <i class="fa-solid fa-download"></i> Download Software Package (.html)
+        <a id="btnSendReceiptProof" href="#" target="_blank" class="btn-checkout" style="text-decoration:none; justify-content:center; background:#0284C7;">
+          <i class="fa-solid fa-envelope"></i> Email Receipt Screenshot to Merchant
         </a>
         <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')">
           Return to Store
@@ -2986,10 +3060,89 @@
         return;
       }
       toggleCartDrawer(false);
+      goToCheckoutStep1();
       const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
       document.getElementById('modalCheckoutTotal').textContent = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
       document.getElementById('modalCheckoutSummary').textContent = `${cart.length} unique item(s) selected`;
       openModal('checkoutModal');
+    }
+
+    function goToCheckoutStep1() {
+      const step1 = document.getElementById('checkoutStep1');
+      const step2 = document.getElementById('checkoutStep2');
+      const title = document.getElementById('checkoutModalTitle');
+      if (step1) step1.style.display = 'block';
+      if (step2) step2.style.display = 'none';
+      if (title) title.innerHTML = `<i class="fa-solid fa-credit-card" style="color:var(--accent);"></i> Complete Your Order (Step 1/2)`;
+    }
+
+    function goToCheckoutReview() {
+      const name = document.getElementById('custName').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+      const phone = document.getElementById('custPhone')?.value.trim() || 'N/A';
+
+      if (!name) {
+        showToast('Please enter your full name.', 'warning');
+        document.getElementById('custName').focus();
+        return;
+      }
+      if (!email || !email.includes('@')) {
+        showToast('Please enter a valid email address.', 'warning');
+        document.getElementById('custEmail').focus();
+        return;
+      }
+      if (!phone || phone === 'N/A') {
+        showToast('Please enter your mobile number.', 'warning');
+        document.getElementById('custPhone')?.focus();
+        return;
+      }
+
+      // Populate Step 2 review details
+      document.getElementById('reviewCustName').textContent = name;
+      document.getElementById('reviewCustEmail').textContent = email;
+      document.getElementById('reviewCustPhone').textContent = phone;
+      document.getElementById('reviewPaymentMethod').textContent = selectedPayment;
+
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      const totalStr = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      document.getElementById('reviewOrderTotal').textContent = totalStr;
+
+      // Populate items list
+      const itemsContainer = document.getElementById('reviewOrderItems');
+      if (itemsContainer) {
+        itemsContainer.innerHTML = cart.map(item => `
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span>${escapeHtml(item.title)} <small style="color:var(--text-muted);">x${item.qty}</small></span>
+            <strong>₱${(item.price * item.qty).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong>
+          </div>
+        `).join('');
+      }
+
+      // Populate review payment instructions
+      const payBox = document.getElementById('reviewPaymentInstructions');
+      if (payBox) {
+        if (selectedPayment === 'GCash') {
+          payBox.innerHTML = `
+            <strong><i class="fa-solid fa-qrcode"></i> Send <strong>${totalStr}</strong> via GCash:</strong>
+            <div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div>
+            <div>Account No.: <strong>09613698158</strong></div>
+          `;
+        } else {
+          payBox.innerHTML = `
+            <strong><i class="fa-solid fa-building-columns"></i> Send <strong>${totalStr}</strong> via Bank Transfer:</strong>
+            <div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div>
+            <div>Account No.: <strong>902 113 7389</strong></div>
+          `;
+        }
+      }
+
+      // Switch view to Step 2
+      document.getElementById('checkoutStep1').style.display = 'none';
+      document.getElementById('checkoutStep2').style.display = 'block';
+      document.getElementById('checkoutModalTitle').innerHTML = `<i class="fa-solid fa-clipboard-check" style="color:var(--accent);"></i> Review Details &amp; Payment (Step 2/2)`;
+      setTimeout(() => {
+        document.getElementById('custPaymentRef')?.focus();
+      }, 100);
     }
 
     function selectPaymentMethod(method, cardEl) {
@@ -3009,12 +3162,53 @@
       e.preventDefault();
       const name = document.getElementById('custName').value.trim();
       const email = document.getElementById('custEmail').value.trim();
+      const phone = document.getElementById('custPhone')?.value.trim() || 'N/A';
+      const paymentRef = document.getElementById('custPaymentRef').value.trim();
+
+      if (!paymentRef) {
+        showToast('Please enter your payment reference number.', 'warning');
+        document.getElementById('custPaymentRef').focus();
+        return;
+      }
 
       const refCode = 'LEO-' + Date.now().toString().slice(-4) + '-' + Math.floor(Math.random() * 8999 + 1000);
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      const totalStr = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      const itemsList = cart.map(i => `${i.title} (${i.qty}x)`).join(', ');
+
       document.getElementById('successRefCode').textContent = refCode;
       document.getElementById('successCustomerName').textContent = name + ` (${email})`;
+      document.getElementById('successPaymentMethod').textContent = selectedPayment;
+      document.getElementById('successPaymentRef').textContent = paymentRef;
 
-      // Save order to history & update profile
+      // Setup 1-click proof button (Email with pre-filled order receipt details)
+      const proofBtn = document.getElementById('btnSendReceiptProof');
+      if (proofBtn) {
+        const mailBody = encodeURIComponent(`Hi Emmanuel,\n\nI have placed an order on Leo WorkSuite:\n\nOrder Reference: ${refCode}\nItems: ${itemsList}\nTotal: ${totalStr}\nPayment Method: ${selectedPayment}\nPayment Ref No.: ${paymentRef}\nCustomer: ${name}\nContact: ${phone}\nEmail: ${email}\n\n[Please attach screenshot of your payment receipt here]\n\nThank you!`);
+        proofBtn.href = `mailto:E.Notarte@outlook.com?subject=${encodeURIComponent('Payment Receipt: ' + refCode + ' - ' + name)}&body=${mailBody}`;
+      }
+
+      // Background email alert via FormSubmit to E.Notarte@outlook.com
+      try {
+        fetch('https://formsubmit.co/ajax/E.Notarte@outlook.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `New Leo WorkSuite Order: ${refCode} - ${name} (${totalStr})`,
+            Order_Reference: refCode,
+            Customer_Name: name,
+            Customer_Email: email,
+            Customer_Phone: phone,
+            Payment_Method: selectedPayment,
+            Payment_Reference_Number: paymentRef,
+            Order_Total: totalStr,
+            Ordered_Items: itemsList,
+            Status: 'Awaiting Payment Verification'
+          })
+        }).catch(() => {});
+      } catch (err) {}
+
+      // Save order to history & update profile as Pending Verification
       try {
         const existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
         cart.forEach(item => {
@@ -3024,12 +3218,14 @@
             category: item.category,
             price: item.price,
             refCode: refCode,
+            paymentRef: paymentRef,
+            paymentMethod: selectedPayment,
             date: new Date().toLocaleDateString(),
-            status: 'Verified & Active'
+            status: 'Pending Verification'
           });
         });
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existingOrders));
-        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, email }));
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, email, phone }));
         const navLabel = document.getElementById('navAccountLabel');
         if (navLabel) navLabel.textContent = name.split(' ')[0] || 'Account';
       } catch (err) {}
@@ -3040,7 +3236,7 @@
 
       closeModal('checkoutModal');
       openModal('orderSuccessModal');
-      showToast(`Payment registered via ${selectedPayment}! License generated.`, 'success');
+      showToast(`Order ${refCode} placed! Payment awaiting verification.`, 'info');
     }
 
     function downloadOfflinePackage(productSlug) {
