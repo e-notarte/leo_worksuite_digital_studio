@@ -1311,7 +1311,7 @@
 
     .payment-options-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -1612,7 +1612,7 @@
         <div class="trust-item"><i class="fa-solid fa-shield-halved"></i> 100% Local Disk Storage</div>
         <div class="trust-item"><i class="fa-solid fa-wifi"></i> Zero Internet Dependency</div>
         <div class="trust-item"><i class="fa-solid fa-download"></i> Instant Offline Download</div>
-        <div class="trust-item"><i class="fa-solid fa-credit-card"></i> GCash, Maya &amp; Bank Transfer</div>
+        <div class="trust-item"><i class="fa-solid fa-credit-card"></i> GCash &amp; Bank Transfer</div>
       </div>
     </div>
   </header>
@@ -2221,7 +2221,7 @@
           <i class="fa-solid fa-credit-card" style="color:var(--accent); margin-right:8px;"></i> What payment methods do you accept?
         </h4>
         <p style="color:#475569; font-size:0.92rem; line-height:1.6;">
-          We support <strong>GCash</strong>, <strong>Maya</strong>, <strong>Bank Transfer (BDO / BPI / UnionBank)</strong>, and official corporate purchase orders / invoices. Instant digital delivery links are provided upon confirmation.
+          We support <strong>GCash</strong> and <strong>Bank Transfer</strong>. Instant digital delivery links and license keys are provided upon confirmation.
         </p>
       </div>
     </div>
@@ -2296,10 +2296,6 @@
               <i class="fa-solid fa-mobile-screen-button"></i>
               <span>GCash</span>
             </div>
-            <div class="payment-option-card" onclick="selectPaymentMethod('Maya', this)">
-              <i class="fa-solid fa-wallet"></i>
-              <span>Maya</span>
-            </div>
             <div class="payment-option-card" onclick="selectPaymentMethod('Bank Transfer', this)">
               <i class="fa-solid fa-building-columns"></i>
               <span>Bank Transfer</span>
@@ -2308,9 +2304,9 @@
         </div>
 
         <div id="paymentInstructions" style="background:rgba(16, 139, 102, 0.06); border:1px solid rgba(16, 139, 102, 0.2); border-radius:10px; padding:12px; margin-bottom:18px; font-size:0.85rem; color:#334155;">
-          <strong><i class="fa-solid fa-qrcode"></i> GCash Official Merchant:</strong>
-          <div style="margin-top:4px;">Account Name: <strong>LEO WORKSUITE DIGITAL STUDIO</strong></div>
-          <div>Account No.: <strong>0917-888-LEO1</strong></div>
+          <strong><i class="fa-solid fa-qrcode"></i> GCash:</strong>
+          <div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div>
+          <div>Account No.: <strong>09613698158</strong></div>
         </div>
 
         <button type="submit" class="btn-checkout" style="width:100%;">
@@ -3003,11 +2999,9 @@
 
       const instr = document.getElementById('paymentInstructions');
       if (method === 'GCash') {
-        instr.innerHTML = `<strong><i class="fa-solid fa-qrcode"></i> GCash Official Merchant:</strong><div style="margin-top:4px;">Account Name: <strong>LEO WORKSUITE DIGITAL STUDIO</strong></div><div>Account No.: <strong>0917-888-LEO1</strong></div>`;
-      } else if (method === 'Maya') {
-        instr.innerHTML = `<strong><i class="fa-solid fa-wallet"></i> Maya / PayMaya Business:</strong><div style="margin-top:4px;">Merchant Name: <strong>LEO WORKSUITE LABS</strong></div><div>Maya Mobile: <strong>0918-777-LEO2</strong></div>`;
+        instr.innerHTML = `<strong><i class="fa-solid fa-qrcode"></i> GCash:</strong><div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div><div>Account No.: <strong>09613698158</strong></div>`;
       } else {
-        instr.innerHTML = `<strong><i class="fa-solid fa-building-columns"></i> Direct Bank Deposit (BDO / BPI):</strong><div style="margin-top:4px;">Bank: <strong>BDO Unibank</strong> • Checking Acc: <strong>0071-8899-2341</strong></div><div>Account Name: <strong>LEO WORKSUITE ENTERPRISES</strong></div>`;
+        instr.innerHTML = `<strong><i class="fa-solid fa-building-columns"></i> Bank Transfer:</strong><div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div><div>Account No.: <strong>902 113 7389</strong></div>`;
       }
     }
 
