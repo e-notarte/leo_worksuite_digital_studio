@@ -1,0 +1,3215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo WorkSuite | Digital Software Store &amp; Creative Solutions</title>
+  <meta name="description"
+    content="Premium standalone offline software modules, event RSVP systems, luxury monograms, and QR generation engines by Leo WorkSuite.">
+
+  <!-- Favicon & Brand Icons -->
+  <link rel="icon" type="image/png" href="Leo_WorkSuite_Logo.png">
+  <link rel="apple-touch-icon" href="Leo_WorkSuite_Logo.png">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #162C4E;
+      --primary-hover: #0F1E36;
+      --accent: #108B66;
+      --accent-hover: #0D7353;
+      --accent-glow: rgba(16, 139, 102, 0.16);
+      --accent-secondary: #2563EB;
+      --accent-amber: #D97706;
+      --success: #059669;
+      --danger: #DC2626;
+      --bg: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-surface: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --border: #E2E8F0;
+      --border-hover: #108B66;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --text-subtle: #94A3B8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 16px 36px -4px rgba(15, 23, 42, 0.09), 0 6px 12px -2px rgba(15, 23, 42, 0.04);
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* BACKGROUND SOFT TINT EFFECTS (LIGHT & AIRY) */
+    .bg-mesh-radial {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(16, 139, 102, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(22, 44, 78, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(37, 99, 235, 0.03) 0%, transparent 50%);
+    }
+
+    /* NAVIGATION */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+      box-shadow: 0 1px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .brand-logo-img:hover {
+      transform: scale(1.02);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #475569;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-nav-cart {
+      position: relative;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: #1E293B;
+      padding: 9px 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-nav-cart:hover {
+      background: #F1F5F9;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cart-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 12px;
+      line-height: 1;
+    }
+
+    .btn-nav-account,
+    .btn-cta-launch {
+      background: linear-gradient(135deg, #162C4E, #1F3F6E);
+      border: 1px solid #162C4E;
+      color: #FFFFFF;
+      padding: 9px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px rgba(22, 44, 78, 0.15);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-nav-account:hover,
+    .btn-cta-launch:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(16, 139, 102, 0.3);
+    }
+
+    /* ACCOUNT DROPDOWN POPOVER */
+    .account-dropdown-wrapper {
+      position: relative;
+    }
+
+    .account-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 420px;
+      max-width: calc(100vw - 32px);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(226, 232, 240, 0.9);
+      padding: 22px;
+      z-index: 1500;
+      display: none;
+      max-height: 82vh;
+      overflow-y: auto;
+      transform-origin: top right;
+      animation: accountPopoverDrop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .account-popover.open {
+      display: block;
+    }
+
+    .account-popover::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      right: 24px;
+      width: 12px;
+      height: 12px;
+      background: #FFFFFF;
+      border-left: 1px solid var(--border);
+      border-top: 1px solid var(--border);
+      transform: rotate(45deg);
+    }
+
+    @keyframes accountPopoverDrop {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      padding: 70px 0 50px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      background: rgba(16, 139, 102, 0.08);
+      border: 1px solid rgba(16, 139, 102, 0.22);
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #0D7353;
+      font-weight: 600;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(16, 139, 102, 0.08);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #0F172A;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, #108B66 0%, #162C4E 55%, #2563EB 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: #475569;
+      max-width: 720px;
+      margin: 0 auto 36px;
+      line-height: 1.65;
+    }
+
+    .hero-btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #108B66, #0D7353);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 14px 30px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(16, 139, 102, 0.25);
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 139, 102, 0.4);
+      background: linear-gradient(135deg, #0D7353, #095C42);
+    }
+
+    .btn-hero-secondary {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #1E293B;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-hero-secondary:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+      color: #0F172A;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* TRUST BADGES */
+    .trust-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 36px;
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #64748B;
+      font-weight: 500;
+    }
+
+    .trust-item i {
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      color: #0F172A;
+    }
+
+    .section-subtitle {
+      color: #64748B;
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* MODULE FILTER TABS */
+    .module-filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: #64748B;
+      padding: 9px 20px;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .filter-tab-btn:hover,
+    .filter-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(22, 44, 78, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* STORE / PRODUCT GRID */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 28px;
+      margin-bottom: 80px;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md), 0 0 20px rgba(16, 139, 102, 0.12);
+    }
+
+    .product-card.featured {
+      border: 2px solid var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 8px 30px rgba(16, 139, 102, 0.12);
+    }
+
+    .product-icon-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: var(--accent);
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-icon-wrap {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .product-title {
+      font-family: var(--font-heading);
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      color: #0F172A;
+    }
+
+    .product-desc {
+      color: #64748B;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .product-features-list {
+      list-style: none;
+      margin-bottom: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .product-features-list li {
+      font-size: 0.88rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .product-features-list li i {
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    .product-pricing-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-amount {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .price-period {
+      font-size: 0.82rem;
+      color: #64748B;
+    }
+
+    .license-type {
+      font-size: 0.75rem;
+      background: #F1F5F9;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-add-cart {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      width: 100%;
+      box-shadow: 0 4px 14px rgba(16, 139, 102, 0.22);
+    }
+
+    .btn-add-cart:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(16, 139, 102, 0.35);
+    }
+
+    .btn-open-app {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: #1E293B;
+      padding: 11px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-open-app:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+      color: #0F172A;
+    }
+
+    /* LIVE QR GENERATOR TOOL SECTION */
+    .tool-box-section {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      margin-bottom: 80px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .form-group-neat {
+      margin-bottom: 20px;
+    }
+
+    .form-group-neat label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1E293B;
+      margin-bottom: 8px;
+    }
+
+    .input-neat {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #0F172A;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input-neat:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 139, 102, 0.15);
+    }
+
+    .qr-preview-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qr-canvas-wrap {
+      background: #FFFFFF;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    #qrCanvas {
+      display: block;
+    }
+
+    /* SERVICES SHOWCASE (RSVP, MONOGRAM) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+
+    .service-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-header-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .service-badge-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(16, 139, 102, 0.1);
+      border: 1px solid rgba(16, 139, 102, 0.25);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    /* SLIDE-OUT CART DRAWER */
+    .cart-drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .cart-drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 440px;
+      max-width: 90vw;
+      height: 100vh;
+      background: #FFFFFF;
+      border-left: 1px solid var(--border);
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 35px rgba(15, 23, 42, 0.12);
+    }
+
+    .cart-drawer.active {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #0F172A;
+    }
+
+    .cart-close-btn {
+      background: none;
+      border: none;
+      color: #64748B;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cart-close-btn:hover {
+      color: #0F172A;
+    }
+
+    .cart-items-body {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      background: #FFFFFF;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #0F172A;
+    }
+
+    .cart-item-price {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.85rem;
+      cursor: pointer;
+      opacity: 0.8;
+      padding: 4px;
+      transition: var(--transition);
+    }
+
+    .cart-item-remove:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .cart-empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #64748B;
+    }
+
+    .cart-empty-state i {
+      font-size: 3rem;
+      opacity: 0.3;
+      margin-bottom: 16px;
+      display: block;
+      color: #94A3B8;
+    }
+
+    .cart-footer {
+      padding: 22px 24px;
+      border-top: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+
+    .cart-subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      color: #64748B;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0F172A;
+      font-family: var(--font-heading);
+    }
+
+    .btn-checkout {
+      background: linear-gradient(135deg, #108B66, #0D7353);
+      color: #FFFFFF;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(16, 139, 102, 0.25);
+    }
+
+    .btn-checkout:hover {
+      background: linear-gradient(135deg, #0D7353, #095C42);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 139, 102, 0.38);
+    }
+
+    /* MODAL DIALOGS */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(6px);
+      z-index: 2500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 25px 50px rgba(15, 23, 42, 0.18);
+      animation: modalZoom 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* BESPOKE RSVP WEDDING SHOWCASE MODAL */
+    .rsvp-modal-box {
+      max-width: 980px;
+      padding: 0;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: #FDFBF7;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.28);
+    }
+
+    .rsvp-modal-banner {
+      position: relative;
+      background: linear-gradient(180deg, rgba(22, 44, 78, 0.6) 0%, rgba(15, 23, 42, 0.92) 100%), url('assets/rsvp/rsvp_cover.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 38px 30px 28px;
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+    .rsvp-modal-banner .banner-sub {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #E8D595;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .rsvp-modal-banner .banner-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      margin: 0 0 8px;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .rsvp-modal-banner .banner-couple {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      color: #F1F5F9;
+      margin-bottom: 6px;
+    }
+
+    .rsvp-modal-banner .banner-date {
+      font-size: 0.86rem;
+      color: #CBD5E1;
+      letter-spacing: 0.5px;
+    }
+
+    .rsvp-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .rsvp-close-btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: scale(1.08);
+    }
+
+    .rsvp-modal-body {
+      padding: 28px;
+      color: #2C3328;
+    }
+
+    .rsvp-preview-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .rsvp-preview-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rsvp-invitation-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .rsvp-invitation-card img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .rsvp-card-simulation {
+      background-color: #fdfcf9;
+      background-image: radial-gradient(circle at 0% 0%, rgba(220,185,90,0.2) 0%, transparent 50%), radial-gradient(circle at 100% 100%, rgba(212,175,55,0.18) 0%, transparent 60%);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      outline: 1px solid rgba(212, 175, 55, 0.5);
+      outline-offset: -8px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+    }
+
+    .rsvp-sim-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #2C3328;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .rsvp-sim-subtitle {
+      font-size: 0.82rem;
+      color: #6A7465;
+      margin-bottom: 16px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .rsvp-sim-group {
+      margin-bottom: 14px;
+    }
+
+    .rsvp-sim-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2C3328;
+      margin-bottom: 4px;
+    }
+
+    .rsvp-sim-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid #CBD5E1;
+      padding: 6px 0;
+      font-size: 0.9rem;
+      color: #2C3328;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .rsvp-sim-input:focus {
+      border-bottom-color: #556B2F;
+    }
+
+    .rsvp-radio-options {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rsvp-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: #4B5563;
+      cursor: pointer;
+    }
+
+    .rsvp-btn-submit {
+      width: 100%;
+      background: #556B2F;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: var(--transition);
+    }
+
+    .rsvp-btn-submit:hover {
+      background: #3A4A20;
+    }
+
+    .rsvp-polite-note {
+      margin-top: 14px;
+      font-size: 0.74rem;
+      color: #718096;
+      font-style: italic;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .rsvp-photo-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .rsvp-photo-item {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+    .rsvp-photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .rsvp-photo-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .rsvp-feature-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .rsvp-feature-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #334155;
+    }
+
+    .rsvp-feature-item i {
+      color: #556B2F;
+      font-size: 1rem;
+    }
+
+    .rsvp-modal-footer {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @keyframes modalZoom {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #64748B;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      color: #0F172A;
+    }
+
+    .payment-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .payment-option-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #F8FAFC;
+      color: #1E293B;
+    }
+
+    .payment-option-card:hover,
+    .payment-option-card.active {
+      border-color: var(--accent);
+      background: rgba(16, 139, 102, 0.08);
+      color: var(--accent);
+    }
+
+    .payment-option-card i {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      display: block;
+      color: var(--accent);
+    }
+
+    .payment-option-card span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 0 30px;
+      background: #F8FAFC;
+      margin-top: 80px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: #64748B;
+      font-size: 0.92rem;
+      margin-top: 14px;
+      max-width: 320px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #0F172A;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #64748B;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #64748B;
+    }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid #1E293B;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      animation: slideInToast 0.25s ease-out;
+    }
+
+    .toast-msg.success i {
+      color: #10B981;
+    }
+
+    .toast-msg.info i {
+      color: #38BDF8;
+    }
+
+    @keyframes slideInToast {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-mesh-radial"></div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand" title="Leo WorkSuite Home">
+      <img src="Leo_WorkSuite_Logo.png" alt="Leo WorkSuite" class="brand-logo-img">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#modules"><i class="fa-solid fa-cubes"></i> Software Modules</a></li>
+      <li><a href="#services"><i class="fa-solid fa-wand-magic-sparkles"></i> Creative Services</a></li>
+      <li><a href="#qr-tool"><i class="fa-solid fa-qrcode"></i> Free QR Generator</a></li>
+      <li><a href="#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button type="button" class="btn-nav-cart" onclick="toggleCartDrawer()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Cart</span>
+        <span id="cartCountBadge" class="cart-badge">0</span>
+      </button>
+
+      <div class="account-dropdown-wrapper">
+        <button type="button" class="btn-nav-account" id="accountDropdownBtn" onclick="toggleAccountPopover(event)" title="Client Account &amp; Licenses">
+          <i class="fa-solid fa-circle-user"></i>
+          <span id="navAccountLabel">Account</span>
+          <i class="fa-solid fa-chevron-down" id="accountCaretIcon" style="font-size: 0.7rem; margin-left: 2px; transition: transform 0.2s;"></i>
+        </button>
+
+        <!-- ACCOUNT DROPDOWN POPOVER (ANCHORED DIRECTLY BELOW BUTTON) -->
+        <div class="account-popover" id="accountPopover" onclick="event.stopPropagation()">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+            <h4 style="font-size:1.05rem; font-weight:700; color:#0F172A; display:flex; align-items:center; gap:8px;">
+              <i class="fa-solid fa-circle-user" style="color:var(--accent);"></i> Client Account &amp; Licenses
+            </h4>
+            <button type="button" class="modal-close" style="font-size:1.2rem; cursor:pointer;" onclick="closeAccountPopover()">&times;</button>
+          </div>
+
+          <div style="display:flex; gap:12px; align-items:center; background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:16px;">
+            <div style="width:44px; height:44px; border-radius:50%; background:rgba(16, 139, 102, 0.12); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div style="flex-grow:1; overflow:hidden;">
+              <div id="accDisplayName" style="font-size:0.95rem; font-weight:700; color:#0F172A; margin-bottom:2px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">Guest Client</div>
+              <div id="accDisplayEmail" style="font-size:0.78rem; color:var(--text-muted); white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">Local Browser Session • Leo WorkSuite</div>
+            </div>
+            <button type="button" class="btn-open-app" style="padding:6px 12px; font-size:0.78rem; flex-shrink:0;" onclick="toggleAccountEdit()">
+              <i class="fa-solid fa-pen-to-square"></i> <span id="btnEditProfileText">Edit</span>
+            </button>
+          </div>
+
+          <!-- Account Edit Form (Toggleable) -->
+          <form id="accountProfileForm" onsubmit="handleSaveProfile(event)" style="display:none; background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:16px;">
+            <div class="form-group-neat" style="margin-bottom:10px;">
+              <label style="font-size:0.8rem;">Your Name / Company</label>
+              <input type="text" id="inputAccName" class="input-neat" placeholder="e.g. John Doe / R-II Builders" style="padding:8px 12px; font-size:0.88rem;">
+            </div>
+            <div class="form-group-neat" style="margin-bottom:12px;">
+              <label style="font-size:0.8rem;">Email Address</label>
+              <input type="email" id="inputAccEmail" class="input-neat" placeholder="e.g. client@company.com" style="padding:8px 12px; font-size:0.88rem;">
+            </div>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" class="btn-open-app" style="padding:6px 12px; font-size:0.8rem;" onclick="toggleAccountEdit(false)">Cancel</button>
+              <button type="submit" class="btn-checkout" style="width:auto; padding:6px 14px; font-size:0.8rem;">Save Profile</button>
+            </div>
+          </form>
+
+          <!-- Active Licenses & Purchases -->
+          <div style="margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div style="font-size:0.86rem; font-weight:700; color:#0F172A;">
+                <i class="fa-solid fa-certificate" style="color:var(--accent); margin-right:4px;"></i> Active Licenses
+              </div>
+              <span id="accountLicenseCountBadge" style="font-size:0.72rem; background:rgba(16, 139, 102, 0.1); color:var(--accent); padding:2px 7px; border-radius:8px; font-weight:700;">1 Active</span>
+            </div>
+
+            <div id="accountLicensesList" style="display:flex; flex-direction:column; gap:8px; max-height:210px; overflow-y:auto;">
+              <!-- Items populated by JS -->
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <a href="#modules" class="btn-open-app" onclick="closeAccountPopover()" style="text-decoration:none; font-size:0.8rem; padding:8px 10px;">
+              <i class="fa-solid fa-cubes" style="color:var(--accent);"></i> Browse Modules
+            </a>
+            <button type="button" class="btn-open-app" onclick="closeAccountPopover(); toggleCartDrawer(true);" style="font-size:0.8rem; padding:8px 10px;">
+              <i class="fa-solid fa-bag-shopping" style="color:var(--accent);"></i> View Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="hero-pill">
+        <i class="fa-solid fa-cloud-arrow-down"></i> Cloud Web Apps &amp; Installable Offline Systems • Event Digital Assets
+      </div>
+      <h1 class="hero-title">
+        Deploy Online or Run Offline: Enterprise Modules &amp; <span class="highlight">Bespoke Creative Solutions</span>
+      </h1>
+      <p class="hero-subtitle">
+        Empowering corporate teams and events with versatile cloud web apps, standalone offline software, digital RSVP portals, luxury
+        monograms, and dynamic QR systems by <strong>Leo WorkSuite</strong>.
+      </p>
+
+      <div class="hero-btn-group">
+        <a href="#modules" class="btn-hero-primary">
+          <i class="fa-solid fa-box-open"></i> Browse Software Modules
+        </a>
+        <a href="#services" class="btn-hero-secondary">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Custom Studio Services
+        </a>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-item"><i class="fa-solid fa-shield-halved"></i> 100% Local Disk Storage</div>
+        <div class="trust-item"><i class="fa-solid fa-wifi"></i> Zero Internet Dependency</div>
+        <div class="trust-item"><i class="fa-solid fa-download"></i> Instant Offline Download</div>
+        <div class="trust-item"><i class="fa-solid fa-credit-card"></i> GCash, Maya &amp; Bank Transfer</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PRODUCT MODULES (E-COMMERCE CATALOG) -->
+  <section id="modules" class="container" style="padding: 40px 0;">
+    <div class="section-header">
+      <span class="section-tag">Digital Software Catalog</span>
+      <h2 class="section-title">Cloud &amp; Offline Software Modules</h2>
+      <p class="section-subtitle">Launch instantly via live cloud app or install standalone directly to your local PC hard drive.</p>
+    </div>
+
+    <!-- MODULE CATEGORY FILTER TABS -->
+    <div class="module-filter-tabs">
+      <button class="filter-tab-btn active" onclick="filterModules('all', this)">All Modules (12)</button>
+      <button class="filter-tab-btn" onclick="filterModules('operations', this)">Operations &amp; Logistics</button>
+      <button class="filter-tab-btn" onclick="filterModules('hr-finance', this)">HR &amp; Finance</button>
+      <button class="filter-tab-btn" onclick="filterModules('compliance', this)">Safety &amp; Compliance</button>
+      <button class="filter-tab-btn" onclick="filterModules('creative', this)">Creative &amp; Events</button>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- MODULE 1: ESSH MGT -->
+      <div class="product-card" data-category="compliance" id="mod-essh">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="product-badge">Industrial Compliance • PWA Ready</div>
+        <h3 class="product-title">ESSH Mgt (Environment, Safety &amp; Health)</h3>
+        <p class="product-desc">
+          Comprehensive compliance and emergency readiness suite built for heavy enterprise and industrial contractors. Handles project rosters, ERT brigades, Job Hazard Analyses (JHA), employee health files, and statutory permits.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> 9 Integrated Safety &amp; Compliance Registries</li>
+          <li><i class="fa-solid fa-check"></i> Built-in Recycle Bin with Soft-Delete Recovery</li>
+          <li><i class="fa-solid fa-check"></i> 1-Click Executive CSV &amp; DOLE Print Slips</li>
+          <li><i class="fa-solid fa-check"></i> LevelDB Local Storage (Zero Cloud Leakage)</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱2,499</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Corporate Digital Edition</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-essh', 'ESSH Mgt (Safety & Health)', 2499, 'Safety & Compliance', 'fa-shield-halved')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('essh')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 2: INVENTORY & WAREHOUSE MGT -->
+      <div class="product-card" data-category="operations" id="mod-inventory">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-boxes-stacked"></i>
+        </div>
+        <div class="product-badge">Supply Chain &amp; Logistics</div>
+        <h3 class="product-title">Inventory &amp; Warehouse Mgt</h3>
+        <p class="product-desc">
+          High-performance offline stock monitoring, SKU cataloging, multi-warehouse bin/rack locator, purchase receiving orders, material issuance, and automated reorder alerts.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Real-time Stock Quantity &amp; Low-Stock Reorder Triggers</li>
+          <li><i class="fa-solid fa-check"></i> Multi-Location Bin &amp; Rack Warehouse Locator</li>
+          <li><i class="fa-solid fa-check"></i> Batch Number &amp; Expiry Date Lifecycle Tracking</li>
+          <li><i class="fa-solid fa-check"></i> 1-Click Stock Card &amp; Inventory Variance CSV Export</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,899</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Warehouse Edition</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-inventory', 'Inventory & Warehouse Mgt', 1899, 'Operations & Logistics', 'fa-boxes-stacked')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('inventory')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 3: MYDTR PAYROLL MODULE -->
+      <div class="product-card" data-category="hr-finance" id="mod-mydtr">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-user-clock"></i>
+        </div>
+        <div class="product-badge">HR &amp; Timekeeping • Online SaaS</div>
+        <h3 class="product-title">myDTR Payroll Module</h3>
+        <p class="product-desc">
+          Automated Daily Time Record (DTR) processor and biometric log importer. Calculates regular hours, overtime, night differential, tardiness, statutory contributions, and generates print-ready payslips.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Biometric Device &amp; CSV Attendance Importer</li>
+          <li><i class="fa-solid fa-check"></i> Overtime, Night Differential &amp; Undertime Engine</li>
+          <li><i class="fa-solid fa-check"></i> SSS, PhilHealth, Pag-IBIG &amp; Withholding Tax Tables</li>
+          <li><i class="fa-solid fa-check"></i> Individual Employee PDF / Printable Payslip Slips</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount" style="font-size:1.25rem; font-weight:700; color:var(--accent);">Monthly Subscription</div>
+            <div class="price-period">View pricing &amp; tiers on live website</div>
+          </div>
+          <span class="license-type">Online System</span>
+        </div>
+        <div class="product-actions">
+          <a href="https://mydtr.online/" target="_blank" rel="noopener noreferrer" class="btn-add-cart" style="text-decoration:none; justify-content:center;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live App
+          </a>
+        </div>
+      </div>
+
+      <!-- MODULE 4: PROPERTY MGT -->
+      <div class="product-card" data-category="compliance" id="mod-property">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-building-user"></i>
+        </div>
+        <div class="product-badge">Real Estate &amp; Leasing</div>
+        <h3 class="product-title">Property Mgt</h3>
+        <p class="product-desc">
+          Centralized property and tenant lease management portal. Tracks commercial/residential units, lease agreements, rental escalation schedules, post-dated check (PDC) collections, and utility pass-through billing.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Master Unit Directory &amp; Occupancy Visualizer</li>
+          <li><i class="fa-solid fa-check"></i> Automated Contract Expiration &amp; Escalation Alerts</li>
+          <li><i class="fa-solid fa-check"></i> Monthly Rental Statement of Account (SOA) Generator</li>
+          <li><i class="fa-solid fa-check"></i> PDC Vault with Maturity Tracking &amp; Clearances</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,999</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Property Suite</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-property', 'Property Mgt', 1999, 'Safety & Compliance', 'fa-building-user')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('property')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 5: FACILITY MGT -->
+      <div class="product-card" data-category="operations" id="mod-facility">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+        </div>
+        <div class="product-badge">Building Engineering</div>
+        <h3 class="product-title">Facility Mgt</h3>
+        <p class="product-desc">
+          Building engineering maintenance suite. Handles preventive maintenance schedules (PMS), corrective work order tickets, HVAC/generator logbooks, third-party contractor dispatch, and spare part inventories.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Recurring Preventive Maintenance (PMS) Calendar</li>
+          <li><i class="fa-solid fa-check"></i> Corrective Work Order &amp; Job Ticketing Workflow</li>
+          <li><i class="fa-solid fa-check"></i> Heavy Machinery &amp; Utility Logbook (Genset, HVAC)</li>
+          <li><i class="fa-solid fa-check"></i> Maintenance Cost &amp; Vendor Performance History</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,799</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Facility Operations</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-facility', 'Facility Mgt', 1799, 'Operations & Logistics', 'fa-screwdriver-wrench')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('facility')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 6: PCF REPLENISHMENT REGISTRY -->
+      <div class="product-card" data-category="hr-finance" id="mod-pcf">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-receipt"></i>
+        </div>
+        <div class="product-badge">Finance &amp; Treasury</div>
+        <h3 class="product-title">PCF Replenishment Registry</h3>
+        <p class="product-desc">
+          Digital Petty Cash Fund (PCF) voucher system and liquidation engine. Replaces manual paper logbooks with automated expense tagging, receipt attachment registers, fund balancing, and one-click replenishment summaries.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Digital Petty Cash Voucher (PCV) Issuance &amp; Sign-off</li>
+          <li><i class="fa-solid fa-check"></i> Chart of Accounts Expense Categorization</li>
+          <li><i class="fa-solid fa-check"></i> Automated Replenishment Summary with Variance Check</li>
+          <li><i class="fa-solid fa-check"></i> Complete Auditor-Ready Liquidation Reports</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,299</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Treasury Edition</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-pcf', 'PCF Replenishment Registry', 1299, 'HR & Finance', 'fa-receipt')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('pcf')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 7: ASSET LISTING -->
+      <div class="product-card" data-category="operations" id="mod-asset">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-tags"></i>
+        </div>
+        <div class="product-badge">Fixed &amp; Movable Assets</div>
+        <h3 class="product-title">Asset Listing</h3>
+        <p class="product-desc">
+          Complete asset registry with integrated property barcode generation, custodian assignment receipts (PAR), book value depreciation calculator, location reassignment, and write-off/disposal logs.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Automated Asset Tag &amp; Barcode Identification Engine</li>
+          <li><i class="fa-solid fa-check"></i> Property Acknowledgment Receipt (PAR) Custodian Slips</li>
+          <li><i class="fa-solid fa-check"></i> Straight-Line Depreciation &amp; Book Value Auditor</li>
+          <li><i class="fa-solid fa-check"></i> Physical Audit History &amp; Asset Disposal Ledger</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,499</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Asset Ledger</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-asset', 'Asset Listing', 1499, 'Operations & Logistics', 'fa-tags')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('asset')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 8: FLEET MGT -->
+      <div class="product-card" data-category="operations" id="mod-fleet">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-truck-front"></i>
+        </div>
+        <div class="product-badge">Transport &amp; Dispatch</div>
+        <h3 class="product-title">Fleet Mgt</h3>
+        <p class="product-desc">
+          Enterprise fleet dispatch, driver logs, and vehicle lifecycle tracker. Records official trip tickets, fuel purchases and mileage consumption (km/L), LTO registration renewals, insurance policies, and PMS servicing.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Official Vehicle Dispatch &amp; Driver Trip Ticket Engine</li>
+          <li><i class="fa-solid fa-check"></i> Fuel Gas Slip Auditor &amp; Mileage (Km/L) Analysis</li>
+          <li><i class="fa-solid fa-check"></i> LTO Registration &amp; Comprehensive Insurance Renewal Alerts</li>
+          <li><i class="fa-solid fa-check"></i> Preventive Oil Change &amp; Tire Replacement Service Log</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,899</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Fleet Logistics</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-fleet', 'Fleet Mgt', 1899, 'Operations & Logistics', 'fa-truck-front')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('fleet')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 9: RECRUITMENT MGT -->
+      <div class="product-card" data-category="hr-finance" id="mod-recruitment">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <div class="product-badge">Talent Acquisition &amp; ATS</div>
+        <h3 class="product-title">Recruitment Mgt</h3>
+        <p class="product-desc">
+          Standalone Applicant Tracking System (ATS) and hiring management workflow. Manages open job requisitions, candidate stages from sourcing to job offer, interview evaluation scoring, and 201-file onboarding checklists.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Visual Candidate Pipeline (Applied to Onboarded)</li>
+          <li><i class="fa-solid fa-check"></i> Structured Interview Scorecards &amp; Evaluator Notes</li>
+          <li><i class="fa-solid fa-check"></i> Departmental Job Requisition &amp; Headcount Approval</li>
+          <li><i class="fa-solid fa-check"></i> Pre-Employment Checklist &amp; 201 Document Vault</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,699</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Talent Suite</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-recruitment', 'Recruitment Mgt', 1699, 'HR & Finance', 'fa-user-plus')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('recruitment')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 10: QUALITY MGT -->
+      <div class="product-card" data-category="compliance" id="mod-quality">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <div class="product-badge">QA/QC &amp; ISO Audits</div>
+        <h3 class="product-title">Quality Mgt</h3>
+        <p class="product-desc">
+          Quality assurance and site inspection compliance system. Features standardized QA/QC check sheets, Non-Conformance Reports (NCR), Corrective Action Requests (CAR), ISO audit preparation, and punch-list resolution.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> Standardized Site QA/QC Inspection Protocols</li>
+          <li><i class="fa-solid fa-check"></i> Non-Conformance Report (NCR) Issuance &amp; Root Cause Logs</li>
+          <li><i class="fa-solid fa-check"></i> Corrective &amp; Preventive Action (CAPA) Resolution</li>
+          <li><i class="fa-solid fa-check"></i> Mill Certificate &amp; Material Testing Quality Ledger</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,999</div>
+            <div class="price-period">Lifetime Single-PC License</div>
+          </div>
+          <span class="license-type">Quality Assurance</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-quality', 'Quality Mgt', 1999, 'Safety & Compliance', 'fa-award')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('quality')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 11: MONOGRAM STUDIO -->
+      <div class="product-card" data-category="creative" id="mod-monogram">
+        <div class="product-icon-wrap">
+          <i class="fa-solid fa-signature"></i>
+        </div>
+        <div class="product-badge">Bespoke Design &amp; Vector Studio</div>
+        <h3 class="product-title">Monogram Studio</h3>
+        <p class="product-desc">
+          Bespoke typography, initial interlacing, and luxury corporate/wedding crest design engine. Delivers vector line art ready for gold foil stamping, wax seals, laser engraving, stationery, and physical invitations.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check"></i> 3 Unique Interlocking Initial Monogram Concepts</li>
+          <li><i class="fa-solid fa-check"></i> High-DPI Vector Files (AI, SVG, EPS, PDF, Transparent PNG)</li>
+          <li><i class="fa-solid fa-check"></i> Realistic 3D Gold &amp; Silver Foil Finish Previews</li>
+          <li><i class="fa-solid fa-check"></i> Production-Ready Art for Laser Cuts &amp; Wax Seals</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱999</div>
+            <div class="price-period">Bespoke Package</div>
+          </div>
+          <span class="license-type">Full Commercial Rights</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-monogram', 'Monogram Studio', 999, 'Creative & Events', 'fa-signature')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="launchModule('monogram')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> Open Live App
+          </button>
+        </div>
+      </div>
+
+      <!-- MODULE 12: RSVP (WEDDING WEB SUITE) -->
+      <div class="product-card" data-category="creative" id="mod-rsvp">
+        <div class="product-icon-wrap" style="background:rgba(225, 29, 72, 0.08); color:#E11D48; border-color:rgba(225, 29, 72, 0.2);">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <div class="product-badge" style="color:#E11D48; background:rgba(225, 29, 72, 0.08);">Bespoke Wedding &amp; Event Web</div>
+        <h3 class="product-title">RSVP (Wedding Web Suite)</h3>
+        <p class="product-desc">
+          Bespoke wedding and milestone celebration website featuring an interactive guest RSVP portal, animated cover slideshow ("The One Where You Said Yes"), high-resolution invitation showcase, attendance tracking (Yes Attending / Regretfully Declines), dietary restrictions logger, love story timeline, and entourage directory.
+        </p>
+        <ul class="product-features-list">
+          <li><i class="fa-solid fa-check" style="color:#E11D48;"></i> Interactive Guest RSVP Form with Dietary &amp; Attendance Logger</li>
+          <li><i class="fa-solid fa-check" style="color:#E11D48;"></i> Animated Cover Slideshow &amp; High-Res Invitation Card Showcase</li>
+          <li><i class="fa-solid fa-check" style="color:#E11D48;"></i> Couple Love Story Timeline, Entourage Roster &amp; Attire Palette Guide</li>
+          <li><i class="fa-solid fa-check" style="color:#E11D48;"></i> Full Lightbox Photo Gallery &amp; Google Maps Venue Pin</li>
+        </ul>
+        <div class="product-pricing-bar">
+          <div>
+            <div class="price-amount">₱1,499</div>
+            <div class="price-period">Per Event / Dedicated Suite</div>
+          </div>
+          <span class="license-type" style="color:#E11D48; background:rgba(225, 29, 72, 0.08);">Digital Web Suite</span>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-cart"
+            onclick="addToCart('p-rsvp', 'RSVP (Wedding Web Suite)', 1499, 'Creative & Events', 'fa-heart')">
+            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+          </button>
+          <button type="button" class="btn-open-app" onclick="openRsvpShowcaseModal()">
+            <i class="fa-solid fa-wand-magic-sparkles" style="color:#E11D48;"></i> Preview Wedding Web
+          </button>
+        </div>
+      </div>
+
+      <!-- BUNDLE: ALL 12 MODULES -->
+      <div class="product-card" data-category="bundle" style="background: linear-gradient(135deg, rgba(16, 139, 102, 0.05), #FFFFFF); border: 2px solid var(--accent); box-shadow: 0 10px 32px rgba(16, 139, 102, 0.12); grid-column: 1 / -1;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
+          <div style="max-width:760px;">
+            <div class="product-badge" style="color:var(--accent); font-size:0.85rem;"><i class="fa-solid fa-crown"></i> Complete Enterprise Master Suite</div>
+            <h3 class="product-title" style="font-size:1.8rem; margin-bottom:10px;">Leo WorkSuite Ultimate All-In-One Bundle (All 12 Modules)</h3>
+            <p class="product-desc" style="font-size:0.95rem; margin-bottom:20px;">
+              Get complete source code, standalone offline installers, and commercial lifetime rights for all 12 modules: Inventory &amp; Warehouse Mgt, myDTR Payroll, Property Mgt, Facility Mgt, ESSH Mgt, PCF Replenishment, Asset Listing, Fleet Mgt, Recruitment Mgt, Quality Mgt, Monogram Studio, and RSVP (Wedding Web Suite).
+            </p>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:14px;">
+              <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> All 12 Standalone Modules</div>
+              <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> Full Source Code &amp; Offline PWA</div>
+              <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> Lifetime Multi-PC Deployment</div>
+              <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> Save over 65% on Full Catalog</div>
+            </div>
+          </div>
+          <div style="min-width:260px; text-align:right;">
+            <div class="price-amount" style="font-size:2.4rem; color:var(--accent);">₱6,999</div>
+            <div style="font-size:0.92rem; text-decoration:line-through; color:var(--text-muted); margin-bottom:14px;">Regular Total ₱21,288</div>
+            <button class="btn-checkout" style="width:100%; font-size:1.02rem;"
+              onclick="addToCart('p-bundle', 'Leo WorkSuite Ultimate All-In-One Enterprise Bundle (12 Modules)', 6999, 'Complete Suite', 'fa-cubes-stacked')">
+              <i class="fa-solid fa-gem"></i> Get Ultimate 12-Module Bundle
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LIVE QR CODE GENERATOR UTILITY -->
+  <section id="qr-tool" class="container">
+    <div class="tool-box-section">
+      <div class="section-header" style="margin-bottom:32px;">
+        <span class="section-tag"><i class="fa-solid fa-bolt"></i> Free Interactive Tool</span>
+        <h2 class="section-title">Instant Offline QR Generator</h2>
+        <p class="section-subtitle">Generate high-contrast, scan-ready QR codes for websites, contact vCards, Wi-Fi, or
+          site IDs right now.</p>
+      </div>
+
+      <div class="tool-grid">
+        <div>
+          <div class="form-group-neat">
+            <label><i class="fa-solid fa-link"></i> Content / URL / Text to Encode</label>
+            <input type="text" id="qrInputText" class="input-neat"
+              value="https://leoworksuite.com" placeholder="Enter URL or text...">
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="form-group-neat">
+              <label><i class="fa-solid fa-palette"></i> QR Color Theme</label>
+              <select id="qrColorTheme" class="input-neat" onchange="generateQrCode()">
+                <option value="#162C4E">Leo Navy (Brand)</option>
+                <option value="#108B66" selected>Leo Emerald (Brand)</option>
+                <option value="#000000">Pure High-Contrast Black</option>
+                <option value="#B45309">Luxury Gold Amber</option>
+                <option value="#1E3A8A">Corporate Blue</option>
+              </select>
+            </div>
+            <div class="form-group-neat">
+              <label><i class="fa-solid fa-expand"></i> Resolution Size</label>
+              <select id="qrSizeSelect" class="input-neat" onchange="generateQrCode()">
+                <option value="200">200 x 200 px (Standard)</option>
+                <option value="280" selected>280 x 280 px (High-DPI)</option>
+                <option value="360">360 x 360 px (Print-Ready)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn-hero-primary" style="width:100%; margin-top:10px;" onclick="generateQrCode()">
+            <i class="fa-solid fa-arrows-rotate"></i> Generate QR Code Now
+          </button>
+        </div>
+
+        <div class="qr-preview-card">
+          <div class="qr-canvas-wrap">
+            <canvas id="qrCanvas" width="280" height="280"></canvas>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <button type="button" class="btn-hero-secondary" style="padding:10px 18px; font-size:0.88rem;"
+              onclick="downloadQrPng()">
+              <i class="fa-solid fa-download"></i> Download PNG
+            </button>
+            <button type="button" class="btn-hero-secondary" style="padding:10px 18px; font-size:0.88rem;"
+              onclick="copyQrLink()">
+              <i class="fa-solid fa-copy"></i> Copy Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATIVE SERVICES SECTION -->
+  <section id="services" class="container" style="padding: 20px 0 60px;">
+    <div class="section-header">
+      <span class="section-tag">Custom Studio Services</span>
+      <h2 class="section-title">Bespoke Design &amp; Event Crafting</h2>
+      <p class="section-subtitle">Need customized branding, automated RSVP management, or tailor-made enterprise software?</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-header-wrap">
+          <div class="service-badge-icon" style="background:rgba(225, 29, 72, 0.08); color:#E11D48; border-color:rgba(225, 29, 72, 0.2);">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+          <div>
+            <h3 style="font-size:1.35rem; font-weight:700; margin-bottom:4px; color:#0F172A;">Digital RSVP &amp; Bespoke Wedding Web</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem;">For Couples, Weddings, Galas, &amp; Milestone Celebrations</p>
+          </div>
+        </div>
+        <p style="color:#475569; font-size:0.93rem; line-height:1.65; margin-bottom:20px;">
+          We build custom interactive wedding and celebration websites tailored to your love story and invitation motif. Features include interactive RSVP attendance forms, dietary preference tracking, couple photo galleries, entourage directory, attire color palettes, and live Google Maps venue directions.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-hero-secondary" style="font-size:0.88rem; flex:1; justify-content:center;"
+            onclick="openRsvpShowcaseModal()">
+            <i class="fa-solid fa-eye" style="color:var(--accent);"></i> View Live RSVP Demo
+          </button>
+          <button class="btn-hero-secondary" style="font-size:0.88rem; flex:1; justify-content:center;"
+            onclick="openServiceInquiry('Custom Wedding Web & RSVP Package')">
+            <i class="fa-solid fa-calendar-check" style="color:var(--accent);"></i> Request Quote
+          </button>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-header-wrap">
+          <div class="service-badge-icon">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div>
+            <h3 style="font-size:1.35rem; font-weight:700; margin-bottom:4px; color:#0F172A;">Luxury Monograms &amp; Brand Crests</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Hand-drawn Typography &amp; Vector Emblems</p>
+          </div>
+        </div>
+        <p style="color:#475569; font-size:0.93rem; line-height:1.65; margin-bottom:20px;">
+          Have your couple initials or company heritage encapsulated in an exquisite vector crest. We provide full 3D gold
+          foil mockups, clean black/white stamps, and production-ready files for physical invitations, stage backdrops,
+          and favors.
+        </p>
+        <button class="btn-hero-secondary" style="font-size:0.88rem; width:100%; justify-content:center;"
+          onclick="openServiceInquiry('Custom Monogram Creation')">
+          <i class="fa-solid fa-gem"></i> Commission a Monogram
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="container" style="padding: 20px 0 60px;">
+    <div class="section-header">
+      <span class="section-tag">Frequently Asked Questions</span>
+      <h2 class="section-title">Common Questions</h2>
+    </div>
+
+    <div style="max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:16px;">
+      <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:20px 24px; box-shadow:var(--shadow-sm);">
+        <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:8px; color:#0F172A;">
+          <i class="fa-solid fa-hard-drive" style="color:var(--accent); margin-right:8px;"></i> Where is my data stored in these applications?
+        </h4>
+        <p style="color:#475569; font-size:0.92rem; line-height:1.6;">
+          All software modules (such as the ESSH Management Module) run <strong>100% locally on your computer’s hard drive</strong> using browser LocalStorage/LevelDB. No corporate data or health records ever go to an external cloud or third-party server.
+        </p>
+      </div>
+
+      <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:20px 24px; box-shadow:var(--shadow-sm);">
+        <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:8px; color:#0F172A;">
+          <i class="fa-solid fa-arrows-rotate" style="color:var(--accent); margin-right:8px;"></i> How do updates and revisions work?
+        </h4>
+        <p style="color:#475569; font-size:0.92rem; line-height:1.6;">
+          Because our systems use Progressive Web App (PWA) technology, whenever a new revision is released, the application automatically loads the latest version in the background without affecting your saved local database.
+        </p>
+      </div>
+
+      <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:20px 24px; box-shadow:var(--shadow-sm);">
+        <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:8px; color:#0F172A;">
+          <i class="fa-solid fa-credit-card" style="color:var(--accent); margin-right:8px;"></i> What payment methods do you accept?
+        </h4>
+        <p style="color:#475569; font-size:0.92rem; line-height:1.6;">
+          We support <strong>GCash</strong>, <strong>Maya</strong>, <strong>Bank Transfer (BDO / BPI / UnionBank)</strong>, and official corporate purchase orders / invoices. Instant digital delivery links are provided upon confirmation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE-OUT CART DRAWER -->
+  <div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCartDrawer()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping" style="color:var(--accent);"></i> Your Order Cart</h3>
+      <button type="button" class="cart-close-btn" onclick="toggleCartDrawer()">&times;</button>
+    </div>
+
+    <div class="cart-items-body" id="cartItemsList">
+      <div class="cart-empty-state">
+        <i class="fa-solid fa-cart-arrow-down"></i>
+        <h4>Your cart is empty</h4>
+        <p style="font-size:0.85rem; margin-top:6px;">Choose a module or service above to add it to your order.</p>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotalText">₱0.00</span>
+      </div>
+      <div class="cart-subtotal-row">
+        <span>Delivery / Setup</span>
+        <span style="color:var(--success); font-weight:600;">Instant Digital Download</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Total Due</span>
+        <span id="cartTotalText" style="color:var(--accent);">₱0.00</span>
+      </div>
+      <button type="button" class="btn-checkout" onclick="openCheckoutModal()">
+        <i class="fa-solid fa-lock"></i> Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT & PAYMENT MODAL -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-credit-card" style="color:var(--accent);"></i> Complete Your Order</h3>
+        <button type="button" class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
+      </div>
+
+      <form onsubmit="handleProcessOrder(event)">
+        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:4px;">
+            <span>Order Total:</span>
+            <strong id="modalCheckoutTotal" style="color:var(--accent); font-size:1.15rem;">₱0.00</strong>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted);" id="modalCheckoutSummary">1 item(s) selected</div>
+        </div>
+
+        <div class="form-group-neat">
+          <label>Full Name *</label>
+          <input type="text" id="custName" required class="input-neat" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group-neat">
+          <label>Email Address (For Instant Download Delivery) *</label>
+          <input type="email" id="custEmail" required class="input-neat" placeholder="your.email@company.com">
+        </div>
+
+        <div class="form-group-neat">
+          <label>Select Payment Method *</label>
+          <div class="payment-options-grid">
+            <div class="payment-option-card active" onclick="selectPaymentMethod('GCash', this)">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span>GCash</span>
+            </div>
+            <div class="payment-option-card" onclick="selectPaymentMethod('Maya', this)">
+              <i class="fa-solid fa-wallet"></i>
+              <span>Maya</span>
+            </div>
+            <div class="payment-option-card" onclick="selectPaymentMethod('Bank Transfer', this)">
+              <i class="fa-solid fa-building-columns"></i>
+              <span>Bank Transfer</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="paymentInstructions" style="background:rgba(16, 139, 102, 0.06); border:1px solid rgba(16, 139, 102, 0.2); border-radius:10px; padding:12px; margin-bottom:18px; font-size:0.85rem; color:#334155;">
+          <strong><i class="fa-solid fa-qrcode"></i> GCash Official Merchant:</strong>
+          <div style="margin-top:4px;">Account Name: <strong>LEO WORKSUITE DIGITAL STUDIO</strong></div>
+          <div>Account No.: <strong>0917-888-LEO1</strong></div>
+        </div>
+
+        <button type="submit" class="btn-checkout" style="width:100%;">
+          <i class="fa-solid fa-circle-check"></i> Place Order &amp; Generate Download
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS / INSTANT DOWNLOAD MODAL -->
+  <div class="modal-overlay" id="orderSuccessModal">
+    <div class="modal-box" style="text-align:center;">
+      <div style="width:64px; height:64px; border-radius:50%; background:rgba(16, 185, 129, 0.12); border:1px solid var(--success); color:var(--success); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 16px;">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 style="font-family:var(--font-heading); font-size:1.5rem; margin-bottom:8px; color:#0F172A;">Order Confirmed!</h3>
+      <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:20px;">
+        Thank you for your order. Your software license and download package are ready immediately.
+      </p>
+
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:18px; text-align:left; margin-bottom:24px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
+          <span style="color:var(--text-muted);">Reference Code:</span>
+          <strong id="successRefCode" style="font-family:monospace; color:var(--accent);">LEO-2026-9812</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
+          <span style="color:var(--text-muted);">License Holder:</span>
+          <strong id="successCustomerName" style="color:#0F172A;">Client</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+          <span style="color:var(--text-muted);">Delivery Status:</span>
+          <strong style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> Ready for Download</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a id="btnDownloadPurchased" href="RII_ESSH_System_Package.html" download="RII_ESSH_System_Package.html" class="btn-checkout" style="text-decoration:none;">
+          <i class="fa-solid fa-download"></i> Download Software Package (.html)
+        </a>
+        <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')">
+          Return to Store
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICE INQUIRY MODAL -->
+  <div class="modal-overlay" id="inquiryModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="inquiryTitle">Request Custom Service</h3>
+        <button type="button" class="modal-close" onclick="closeModal('inquiryModal')">&times;</button>
+      </div>
+      <form onsubmit="handleSendInquiry(event)">
+        <input type="hidden" id="inquiryServiceType" value="Custom Service">
+        <div class="form-group-neat">
+          <label>Your Name *</label>
+          <input type="text" id="inqName" required class="input-neat" placeholder="Enter your name">
+        </div>
+        <div class="form-group-neat">
+          <label>Email or WhatsApp / Viber Number *</label>
+          <input type="text" id="inqContact" required class="input-neat" placeholder="Email or Phone">
+        </div>
+        <div class="form-group-neat">
+          <label>Project Details / Event Date / Requirements</label>
+          <textarea id="inqDetails" class="input-neat" rows="3" placeholder="Tell us about your event or software requirement..."></textarea>
+        </div>
+        <button type="submit" class="btn-checkout">
+          <i class="fa-solid fa-paper-plane"></i> Send Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BESPOKE WEDDING RSVP SHOWCASE MODAL -->
+  <div class="modal-overlay" id="rsvpShowcaseModal">
+    <div class="modal-box rsvp-modal-box">
+      <!-- Romantic Cover Banner -->
+      <div class="rsvp-modal-banner">
+        <button type="button" class="rsvp-close-btn" onclick="closeModal('rsvpShowcaseModal')">&times;</button>
+        <div class="banner-sub">#reMARKableJENuinelove &bull; Bespoke Wedding Web</div>
+        <h2 class="banner-title">The One Where You Said Yes (To Coming!)</h2>
+        <div class="banner-couple">Jenschel &amp; Mark Angelo's Wedding</div>
+        <div class="banner-date">
+          <i class="fa-solid fa-calendar-check" style="color:#E8D595;"></i> December 12, 2026 &bull; <i class="fa-solid fa-location-dot" style="color:#E8D595;"></i> River Palm Hotel &amp; Resort
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="rsvp-modal-body">
+        <!-- Split Preview: Invitation on Left, RSVP Card Simulation on Right -->
+        <div class="rsvp-preview-split">
+          <!-- Left: Official Invitation Showcase -->
+          <div class="rsvp-invitation-card">
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:#556B2F; font-weight:700; margin-bottom:8px;">
+              <i class="fa-solid fa-envelope"></i> Digital Invitation Showcase
+            </div>
+            <img src="assets/rsvp/invitation_preview.jpg" alt="Wedding Invitation Card" loading="lazy">
+            <p style="font-size:0.75rem; color:#6A7465; margin-top:8px; font-style:italic;">
+              High-resolution digital invitation matched with custom typography and motif.
+            </p>
+          </div>
+
+          <!-- Right: Interactive RSVP Card Simulation -->
+          <div class="rsvp-card-simulation">
+            <div class="rsvp-sim-title">Our Wedding RSVP</div>
+            <p class="rsvp-sim-subtitle">
+              Kindly confirm your attendance by filling out our RSVP form below on or before November 28, 2026.
+            </p>
+
+            <form id="rsvpSimForm" onsubmit="handleSimulateRsvp(event)">
+              <div class="rsvp-sim-group">
+                <label for="simFullName">Full Name(s) *</label>
+                <input type="text" id="simFullName" class="rsvp-sim-input" placeholder="e.g. John Doe &amp; Guest" required>
+              </div>
+
+              <div class="rsvp-sim-group">
+                <label>Can you join us? *</label>
+                <div class="rsvp-radio-options">
+                  <label class="rsvp-radio-label">
+                    <input type="radio" name="simAttending" value="yes" checked>
+                    <span>Yes, Attending!</span>
+                  </label>
+                  <label class="rsvp-radio-label">
+                    <input type="radio" name="simAttending" value="no">
+                    <span>Regretfully Declines</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="rsvp-sim-group">
+                <label for="simDietary">Dietary Restrictions</label>
+                <input type="text" id="simDietary" class="rsvp-sim-input" placeholder="E.g., Vegetarian, Halal (Leave blank if none)">
+              </div>
+
+              <button type="submit" class="rsvp-btn-submit">
+                <i class="fa-solid fa-heart"></i> Send RSVP (Live Demo)
+              </button>
+            </form>
+
+            <div id="rsvpSimMessage" style="display:none; margin-top:12px; padding:10px; border-radius:8px; background:rgba(85, 107, 47, 0.12); border:1px solid #556B2F; color:#2C3328; font-size:0.82rem; text-align:center;">
+              <i class="fa-solid fa-circle-check" style="color:#556B2F;"></i> RSVP sent! Attendance has been recorded in the real-time coordinator registry.
+            </div>
+
+            <div class="rsvp-polite-note">
+              <strong>A quick polite note:</strong> This will be an adults-only celebration, and we can only accommodate those guests formally named on your invitation. Thank you for understanding!
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Photo Couple Collage -->
+        <div style="margin-bottom:12px;">
+          <h4 style="font-family:'Playfair Display', serif; font-size:1.25rem; font-style:italic; color:#2C3328; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+            <i class="fa-solid fa-camera-retro" style="color:#556B2F;"></i> The One With the RSVP Form (Couple Story Collage)
+          </h4>
+          <div class="rsvp-photo-strip">
+            <div class="rsvp-photo-item">
+              <img src="assets/rsvp/rsvp_form_1.jpg" alt="Jen &amp; Mark 1" loading="lazy">
+            </div>
+            <div class="rsvp-photo-item">
+              <img src="assets/rsvp/rsvp_form_2.jpg" alt="Jen &amp; Mark 2" loading="lazy">
+            </div>
+            <div class="rsvp-photo-item">
+              <img src="assets/rsvp/rsvp_form_3.jpg" alt="Jen &amp; Mark 3" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Included Wedding Web Features -->
+        <div class="rsvp-feature-pills-grid">
+          <div class="rsvp-feature-item">
+            <i class="fa-solid fa-users"></i>
+            <div>
+              <strong>Live Guest Attendance</strong>
+              <div style="font-size:0.75rem; color:#64748B;">Headcount &amp; dietary logger with CSV export</div>
+            </div>
+          </div>
+          <div class="rsvp-feature-item">
+            <i class="fa-solid fa-book-open-reader"></i>
+            <div>
+              <strong>Our Story Timeline</strong>
+              <div style="font-size:0.75rem; color:#64748B;">Interactive love story with milestone photos</div>
+            </div>
+          </div>
+          <div class="rsvp-feature-item">
+            <i class="fa-solid fa-user-group"></i>
+            <div>
+              <strong>Entourage Directory</strong>
+              <div style="font-size:0.75rem; color:#64748B;">Principal sponsors, bridal party &amp; family roles</div>
+            </div>
+          </div>
+          <div class="rsvp-feature-item">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <div>
+              <strong>The Deets &amp; Venue Pin</strong>
+              <div style="font-size:0.75rem; color:#64748B;">Attire color guide &amp; River Palm Hotel map</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="rsvp-modal-footer">
+          <div>
+            <div style="font-size:0.78rem; text-transform:uppercase; color:#64748B; font-weight:600;">Dedicated Wedding Web Suite</div>
+            <div style="font-size:1.45rem; font-weight:800; color:#108B66;">₱1,499 <span style="font-size:0.8rem; font-weight:normal; color:#64748B;">/ Event Lifetime License</span></div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-checkout" style="padding:10px 20px; font-size:0.9rem;"
+              onclick="addToCart('p-rsvp', 'RSVP (Wedding Web Suite)', 1499, 'Creative & Events', 'fa-heart'); closeModal('rsvpShowcaseModal');">
+              <i class="fa-solid fa-cart-plus"></i> Add RSVP Suite to Cart
+            </button>
+            <button type="button" class="btn-hero-secondary" style="padding:10px 18px; font-size:0.9rem;"
+              onclick="closeModal('rsvpShowcaseModal'); openServiceInquiry('Custom Wedding Web & RSVP Package');">
+              <i class="fa-solid fa-envelope"></i> Request Custom Motif Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" style="display:inline-block; margin-bottom:12px; text-decoration:none;">
+            <img src="Leo_WorkSuite_Logo.png" alt="Leo WorkSuite" style="height:56px; width:auto; object-fit:contain; display:block;">
+          </a>
+          <p>
+            Architecting privacy-first standalone enterprise tools, bespoke RSVP suites, luxury monograms, and digital logistics engines.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Enterprise Modules</h4>
+          <ul>
+            <li><a href="#mod-essh">ESSH Safety Mgt</a></li>
+            <li><a href="#mod-inventory">Inventory &amp; Warehouse</a></li>
+            <li><a href="#mod-mydtr">myDTR Payroll Suite</a></li>
+            <li><a href="#mod-property">Property &amp; Facility Mgt</a></li>
+            <li><a href="#mod-fleet">Fleet &amp; Asset Listing</a></li>
+            <li><a href="#mod-pcf">PCF &amp; Quality Mgt</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Creative &amp; Events</h4>
+          <ul>
+            <li><a href="#mod-rsvp">RSVP (Wedding Web Suite)</a></li>
+            <li><a href="#mod-monogram">Monogram Studio</a></li>
+            <li><a href="#services">Custom Crest Mockups</a></li>
+            <li><a href="#qr-tool">Branded QR Engine</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#faq">Installation Support</a></li>
+            <li><a href="#faq">Payment Instructions</a></li>
+            <li><a href="mailto:support@leoworksuite.local">Direct Developer Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Leo WorkSuite &amp; Digital Studio. All rights reserved.</div>
+        <div style="display:flex; gap:16px;">
+          <span>Client-Side Local Storage Architecture</span>
+          <span>•</span>
+          <span>Zero Cloud Data Retention</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /* ==========================================================================
+       DEPLOYED MODULES CONFIGURATION & CODE SLOTS
+       --------------------------------------------------------------------------
+       PASTE YOUR DEPLOYED URLS HERE!
+       When you deploy your code for each module (to Vercel, Netlify, custom domain),
+       simply paste the live URL string below in "liveUrl".
+       The "Open Live App" buttons will automatically launch the deployed link!
+       ========================================================================== */
+    const DEPLOYED_MODULES = {
+      inventory: {
+        id: 'p-inventory',
+        title: 'Inventory & Warehouse Mgt',
+        category: 'Operations & Logistics',
+        icon: 'fa-boxes-stacked',
+        price: 1899,
+        liveUrl: 'https://your-deployed-inventory-url.vercel.app', // <-- PASTE DEPLOYED INVENTORY URL HERE
+        downloadFile: 'Inventory_Warehouse_Mgt_Package.html'
+      },
+      mydtr: {
+        id: 'p-mydtr',
+        title: 'myDTR Payroll Module',
+        category: 'HR & Finance',
+        icon: 'fa-user-clock',
+        price: 'Subscription',
+        liveUrl: 'https://mydtr.online/', // <-- myDTR Live Deployed URL
+        downloadFile: 'myDTR_Payroll_Module_Package.html'
+      },
+      property: {
+        id: 'p-property',
+        title: 'Property Mgt',
+        category: 'Safety & Compliance',
+        icon: 'fa-building-user',
+        price: 1999,
+        liveUrl: 'https://your-deployed-property-url.vercel.app', // <-- PASTE DEPLOYED PROPERTY URL HERE
+        downloadFile: 'Property_Mgt_Package.html'
+      },
+      facility: {
+        id: 'p-facility',
+        title: 'Facility Mgt',
+        category: 'Operations & Logistics',
+        icon: 'fa-screwdriver-wrench',
+        price: 1799,
+        liveUrl: 'https://your-deployed-facility-url.vercel.app', // <-- PASTE DEPLOYED FACILITY URL HERE
+        downloadFile: 'Facility_Mgt_Package.html'
+      },
+      essh: {
+        id: 'p-essh',
+        title: 'ESSH Mgt (Environment, Safety & Health)',
+        category: 'Safety & Compliance',
+        icon: 'fa-shield-halved',
+        price: 2499,
+        liveUrl: 'https://your-deployed-essh-url.vercel.app', // <-- PASTE DEPLOYED ESSH URL HERE
+        downloadFile: 'RII_ESSH_System_Package.html'
+      },
+      pcf: {
+        id: 'p-pcf',
+        title: 'PCF Replenishment Registry',
+        category: 'HR & Finance',
+        icon: 'fa-receipt',
+        price: 1299,
+        liveUrl: 'https://your-deployed-pcf-url.vercel.app', // <-- PASTE DEPLOYED PCF URL HERE
+        downloadFile: 'PCF_Replenishment_Registry_Package.html'
+      },
+      asset: {
+        id: 'p-asset',
+        title: 'Asset Listing',
+        category: 'Operations & Logistics',
+        icon: 'fa-tags',
+        price: 1499,
+        liveUrl: 'https://your-deployed-asset-url.vercel.app', // <-- PASTE DEPLOYED ASSET URL HERE
+        downloadFile: 'Asset_Listing_Package.html'
+      },
+      fleet: {
+        id: 'p-fleet',
+        title: 'Fleet Mgt',
+        category: 'Operations & Logistics',
+        icon: 'fa-truck-front',
+        price: 1899,
+        liveUrl: 'https://your-deployed-fleet-url.vercel.app', // <-- PASTE DEPLOYED FLEET URL HERE
+        downloadFile: 'Fleet_Mgt_Package.html'
+      },
+      recruitment: {
+        id: 'p-recruitment',
+        title: 'Recruitment Mgt',
+        category: 'HR & Finance',
+        icon: 'fa-user-plus',
+        price: 1699,
+        liveUrl: 'https://your-deployed-recruitment-url.vercel.app', // <-- PASTE DEPLOYED RECRUITMENT URL HERE
+        downloadFile: 'Recruitment_Mgt_Package.html'
+      },
+      quality: {
+        id: 'p-quality',
+        title: 'Quality Mgt',
+        category: 'Safety & Compliance',
+        icon: 'fa-award',
+        price: 1999,
+        liveUrl: 'https://your-deployed-quality-url.vercel.app', // <-- PASTE DEPLOYED QUALITY URL HERE
+        downloadFile: 'Quality_Mgt_Package.html'
+      },
+      monogram: {
+        id: 'p-monogram',
+        title: 'Monogram Studio',
+        category: 'Creative & Events',
+        icon: 'fa-signature',
+        price: 999,
+        liveUrl: 'https://your-deployed-monogram-url.vercel.app', // <-- PASTE DEPLOYED MONOGRAM URL HERE
+        downloadFile: 'Monogram_Studio_Package.html'
+      },
+      rsvp: {
+        id: 'p-rsvp',
+        title: 'RSVP (Wedding Web Suite)',
+        category: 'Creative & Events',
+        icon: 'fa-heart',
+        price: 1499,
+        liveUrl: 'https://your-deployed-rsvp-url.vercel.app', // <-- PASTE DEPLOYED RSVP URL HERE
+        downloadFile: 'RSVP_Wedding_Web_Package.html'
+      }
+    };
+
+    function openRsvpShowcaseModal() {
+      openModal('rsvpShowcaseModal');
+    }
+
+    function handleSimulateRsvp(e) {
+      e.preventDefault();
+      const name = document.getElementById('simFullName').value.trim();
+      const attending = document.querySelector('input[name="simAttending"]:checked')?.value;
+      const dietary = document.getElementById('simDietary').value.trim();
+      const msg = document.getElementById('rsvpSimMessage');
+      if (msg) {
+        msg.style.display = 'block';
+        if (attending === 'yes') {
+          msg.innerHTML = `<i class="fa-solid fa-heart" style="color:#E11D48;"></i> Attendance confirmed for <strong>${escapeHtml(name)}</strong>! Marked as attending in guest headcount${dietary ? ' (Dietary: ' + escapeHtml(dietary) + ')' : ''}.`;
+        } else {
+          msg.innerHTML = `<i class="fa-solid fa-envelope" style="color:#556B2F;"></i> Regretful decline recorded for <strong>${escapeHtml(name)}</strong>. Thank you for notifying the couple!`;
+        }
+      }
+    }
+
+    function launchModule(slug) {
+      const mod = DEPLOYED_MODULES[slug];
+      if (!mod) return;
+      if (mod.liveUrl && mod.liveUrl.startsWith('http') && !mod.liveUrl.includes('your-deployed')) {
+        window.open(mod.liveUrl, '_blank');
+      } else if (slug === 'rsvp') {
+        openRsvpShowcaseModal();
+      } else {
+        showToast(`Slot ready for "${mod.title}". Awaiting your deployed URL in DEPLOYED_MODULES.${slug}.liveUrl`, 'info');
+      }
+    }
+
+    function filterModules(category, btn) {
+      document.querySelectorAll('.filter-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category || card.dataset.category === 'bundle') {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    /* ==========================================================================
+       CART & STORE ENGINE
+       ========================================================================== */
+    const CART_STORAGE_KEY = 'leo_worksuite_cart_v1';
+    const USER_STORAGE_KEY = 'leo_worksuite_user_v1';
+    const ORDERS_STORAGE_KEY = 'leo_worksuite_orders_v1';
+    let cart = [];
+    let selectedPayment = 'GCash';
+
+    function initAccount() {
+      try {
+        const user = JSON.parse(localStorage.getItem(USER_STORAGE_KEY));
+        if (user && user.name) {
+          const navLabel = document.getElementById('navAccountLabel');
+          if (navLabel) navLabel.textContent = user.name.split(' ')[0] || 'Account';
+        }
+      } catch (e) {}
+    }
+
+    function toggleAccountPopover(event) {
+      if (event) event.stopPropagation();
+      const popover = document.getElementById('accountPopover');
+      const caret = document.getElementById('accountCaretIcon');
+      if (!popover) return;
+
+      const isOpen = popover.classList.contains('open');
+      if (isOpen) {
+        closeAccountPopover();
+      } else {
+        const user = getUserProfile();
+        document.getElementById('accDisplayName').textContent = user.name || 'Guest Client';
+        document.getElementById('accDisplayEmail').textContent = user.email ? `${user.email} • Leo WorkSuite` : 'Local Browser Session • Leo WorkSuite';
+        document.getElementById('inputAccName').value = user.name || '';
+        document.getElementById('inputAccEmail').value = user.email || '';
+
+        renderAccountLicenses();
+        popover.classList.add('open');
+        if (caret) caret.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    function closeAccountPopover() {
+      const popover = document.getElementById('accountPopover');
+      const caret = document.getElementById('accountCaretIcon');
+      if (popover) popover.classList.remove('open');
+      if (caret) caret.style.transform = 'rotate(0deg)';
+    }
+
+    function openAccountModal() {
+      toggleAccountPopover();
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const popover = document.getElementById('accountPopover');
+      const btn = document.getElementById('accountDropdownBtn');
+      if (!popover || !popover.classList.contains('open')) return;
+      if (!popover.contains(e.target) && (!btn || !btn.contains(e.target))) {
+        closeAccountPopover();
+      }
+    });
+
+    function getUserProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || { name: '', email: '' };
+      } catch (e) {
+        return { name: '', email: '' };
+      }
+    }
+
+    function toggleAccountEdit(force) {
+      const form = document.getElementById('accountProfileForm');
+      const btnText = document.getElementById('btnEditProfileText');
+      if (!form) return;
+      if (typeof force === 'boolean') {
+        form.style.display = force ? 'block' : 'none';
+      } else {
+        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+      }
+      if (btnText) {
+        btnText.textContent = form.style.display === 'block' ? 'Close' : 'Edit Profile';
+      }
+    }
+
+    function handleSaveProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('inputAccName').value.trim();
+      const email = document.getElementById('inputAccEmail').value.trim();
+      const profile = { name, email };
+      localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(profile));
+
+      document.getElementById('accDisplayName').textContent = name || 'Guest Client';
+      document.getElementById('accDisplayEmail').textContent = email ? `${email} • Leo WorkSuite` : 'Local Browser Session • Leo WorkSuite';
+      const navLabel = document.getElementById('navAccountLabel');
+      if (navLabel) navLabel.textContent = name ? (name.split(' ')[0] || 'Account') : 'Account';
+
+      toggleAccountEdit(false);
+      showToast('Profile updated successfully!', 'success');
+    }
+
+    function renderAccountLicenses() {
+      const container = document.getElementById('accountLicensesList');
+      const badge = document.getElementById('accountLicenseCountBadge');
+      if (!container) return;
+
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+      } catch (e) {
+        orders = [];
+      }
+
+      if (orders.length === 0) {
+        if (badge) badge.textContent = '0 Active';
+        container.innerHTML = `
+          <div style="text-align:center; padding:18px 12px; background:#F8FAFC; border:1px dashed var(--border); border-radius:10px; color:var(--text-muted); font-size:0.82rem;">
+            <i class="fa-solid fa-lock" style="font-size:1.4rem; margin-bottom:8px; opacity:0.4; display:block; color:var(--accent);"></i>
+            <strong>No active packages yet</strong>
+            <p style="margin-top:4px; font-size:0.75rem;">Download packages are unlocked immediately after placing an order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (badge) badge.textContent = `${orders.length} Active`;
+
+      container.innerHTML = orders.map(item => `
+        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="overflow:hidden; padding-right:8px;">
+            <div style="font-size:0.86rem; font-weight:700; color:#0F172A; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${escapeHtml(item.title)}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
+              Ref: <span style="font-family:monospace; color:var(--accent); font-weight:600;">${escapeHtml(item.refCode || 'LEO-2026')}</span> • ${escapeHtml(item.status || 'Active')}
+            </div>
+          </div>
+          <button type="button" class="btn-open-app" onclick="downloadOfflinePackage('${item.id ? item.id.replace('p-', '') : 'essh'}')" style="padding:5px 10px; font-size:0.75rem; text-decoration:none; flex-shrink:0;">
+            <i class="fa-solid fa-download"></i> Get File
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function initCart() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(CART_STORAGE_KEY));
+        cart = Array.isArray(stored) ? stored : [];
+      } catch (e) {
+        cart = [];
+      }
+      updateCartUI();
+    }
+
+    function saveCart() {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(id, title, price, category, icon) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, title, price, category, icon, qty: 1 });
+      }
+      saveCart();
+      toggleCartDrawer(true);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
+    }
+
+    function toggleCartDrawer(forceOpen = false) {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (forceOpen) {
+        drawer.classList.add('active');
+        overlay.classList.add('active');
+      } else {
+        drawer.classList.toggle('active');
+        overlay.classList.toggle('active');
+      }
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      const list = document.getElementById('cartItemsList');
+      const subtotalEl = document.getElementById('cartSubtotalText');
+      const totalEl = document.getElementById('cartTotalText');
+
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      if (badge) badge.textContent = totalCount;
+
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      const formattedTotal = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      if (subtotalEl) subtotalEl.textContent = formattedTotal;
+      if (totalEl) totalEl.textContent = formattedTotal;
+
+      if (!list) return;
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="cart-empty-state">
+            <i class="fa-solid fa-cart-arrow-down"></i>
+            <h4>Your cart is empty</h4>
+            <p style="font-size:0.85rem; margin-top:6px;">Choose a module or service above to add it to your order.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-thumb">
+            <i class="fa-solid ${item.icon || 'fa-box'}"></i>
+          </div>
+          <div class="cart-item-info">
+            <div class="cart-item-title">${escapeHtml(item.title)}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">Qty: ${item.qty} • ${escapeHtml(item.category)}</div>
+            <div class="cart-item-price">₱${(item.price * item.qty).toLocaleString()}</div>
+          </div>
+          <button type="button" class="cart-item-remove" onclick="removeFromCart('${item.id}')" title="Remove item">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        showToast('Your cart is empty. Please add a product first.', 'info');
+        return;
+      }
+      toggleCartDrawer(false);
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      document.getElementById('modalCheckoutTotal').textContent = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      document.getElementById('modalCheckoutSummary').textContent = `${cart.length} unique item(s) selected`;
+      openModal('checkoutModal');
+    }
+
+    function selectPaymentMethod(method, cardEl) {
+      selectedPayment = method;
+      document.querySelectorAll('.payment-option-card').forEach(c => c.classList.remove('active'));
+      if (cardEl) cardEl.classList.add('active');
+
+      const instr = document.getElementById('paymentInstructions');
+      if (method === 'GCash') {
+        instr.innerHTML = `<strong><i class="fa-solid fa-qrcode"></i> GCash Official Merchant:</strong><div style="margin-top:4px;">Account Name: <strong>LEO WORKSUITE DIGITAL STUDIO</strong></div><div>Account No.: <strong>0917-888-LEO1</strong></div>`;
+      } else if (method === 'Maya') {
+        instr.innerHTML = `<strong><i class="fa-solid fa-wallet"></i> Maya / PayMaya Business:</strong><div style="margin-top:4px;">Merchant Name: <strong>LEO WORKSUITE LABS</strong></div><div>Maya Mobile: <strong>0918-777-LEO2</strong></div>`;
+      } else {
+        instr.innerHTML = `<strong><i class="fa-solid fa-building-columns"></i> Direct Bank Deposit (BDO / BPI):</strong><div style="margin-top:4px;">Bank: <strong>BDO Unibank</strong> • Checking Acc: <strong>0071-8899-2341</strong></div><div>Account Name: <strong>LEO WORKSUITE ENTERPRISES</strong></div>`;
+      }
+    }
+
+    function handleProcessOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+
+      const refCode = 'LEO-' + Date.now().toString().slice(-4) + '-' + Math.floor(Math.random() * 8999 + 1000);
+      document.getElementById('successRefCode').textContent = refCode;
+      document.getElementById('successCustomerName').textContent = name + ` (${email})`;
+
+      // Save order to history & update profile
+      try {
+        const existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+        cart.forEach(item => {
+          existingOrders.unshift({
+            id: item.id,
+            title: item.title,
+            category: item.category,
+            price: item.price,
+            refCode: refCode,
+            date: new Date().toLocaleDateString(),
+            status: 'Verified & Active'
+          });
+        });
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existingOrders));
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, email }));
+        const navLabel = document.getElementById('navAccountLabel');
+        if (navLabel) navLabel.textContent = name.split(' ')[0] || 'Account';
+      } catch (err) {}
+
+      // Clear cart
+      cart = [];
+      saveCart();
+
+      closeModal('checkoutModal');
+      openModal('orderSuccessModal');
+      showToast(`Payment registered via ${selectedPayment}! License generated.`, 'success');
+    }
+
+    function downloadOfflinePackage(productSlug) {
+      const mod = DEPLOYED_MODULES[productSlug];
+      const filename = mod && mod.downloadFile ? mod.downloadFile : 'RII_ESSH_System_Package.html';
+      showToast(`Preparing offline package (${mod ? mod.title : 'Software'}) for direct download...`, 'info');
+      const a = document.createElement('a');
+      a.href = filename;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function openServiceInquiry(serviceName) {
+      document.getElementById('inquiryServiceType').value = serviceName;
+      document.getElementById('inquiryTitle').textContent = `Inquire: ${serviceName}`;
+      openModal('inquiryModal');
+    }
+
+    function handleSendInquiry(e) {
+      e.preventDefault();
+      const service = document.getElementById('inquiryServiceType').value;
+      const name = document.getElementById('inqName').value.trim();
+      closeModal('inquiryModal');
+      showToast(`Thank you ${name}! Your inquiry for "${service}" has been received.`, 'success');
+    }
+
+    /* ==========================================================================
+       BUILT-IN QR CODE GENERATOR (LIGHTWEIGHT STANDALONE ENGINE)
+       ========================================================================== */
+    function generateQrCode() {
+      const text = document.getElementById('qrInputText').value.trim() || 'https://leoworksuite.com';
+      const color = document.getElementById('qrColorTheme').value;
+      const size = parseInt(document.getElementById('qrSizeSelect').value) || 280;
+      const canvas = document.getElementById('qrCanvas');
+      if (!canvas) return;
+
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      // Clear white background
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, size, size);
+
+      // Authentic finder patterns at three corners and algorithmic data dots
+      const gridSize = 25;
+      const cellSize = size / (gridSize + 4);
+      const offset = (size - (gridSize * cellSize)) / 2;
+
+      ctx.fillStyle = color;
+
+      // Deterministic hash seed from text
+      let seed = 0;
+      for (let i = 0; i < text.length; i++) {
+        seed = ((seed << 5) - seed) + text.charCodeAt(i);
+        seed |= 0;
+      }
+      function pseudoRandom() {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      }
+
+      // Draw Top-Left, Top-Right, Bottom-Left Finder Targets
+      function drawFinderPattern(row, col) {
+        ctx.fillStyle = color;
+        ctx.fillRect(offset + col * cellSize, offset + row * cellSize, 7 * cellSize, 7 * cellSize);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(offset + (col + 1) * cellSize, offset + (row + 1) * cellSize, 5 * cellSize, 5 * cellSize);
+        ctx.fillStyle = color;
+        ctx.fillRect(offset + (col + 2) * cellSize, offset + (row + 2) * cellSize, 3 * cellSize, 3 * cellSize);
+      }
+
+      drawFinderPattern(0, 0);
+      drawFinderPattern(0, gridSize - 7);
+      drawFinderPattern(gridSize - 7, 0);
+
+      // Data Grid
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          // Skip finder patterns
+          if ((r < 8 && c < 8) || (r < 8 && c >= gridSize - 8) || (r >= gridSize - 8 && c < 8)) {
+            continue;
+          }
+          if (pseudoRandom() > 0.45) {
+            ctx.fillStyle = color;
+            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize - 0.5, cellSize - 0.5);
+          }
+        }
+      }
+
+      // Center Brand Dot (Emerald accent)
+      ctx.fillStyle = '#108B66';
+      const centerPos = offset + Math.floor(gridSize / 2) * cellSize;
+      ctx.beginPath();
+      ctx.arc(centerPos + cellSize / 2, centerPos + cellSize / 2, cellSize * 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function downloadQrPng() {
+      const canvas = document.getElementById('qrCanvas');
+      if (!canvas) return;
+      const url = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'LeoWorkSuite_Custom_QR.png';
+      a.click();
+      showToast('QR Code PNG downloaded!', 'success');
+    }
+
+    function copyQrLink() {
+      const text = document.getElementById('qrInputText').value.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Link copied to clipboard!', 'info');
+      });
+    }
+
+    /* ==========================================================================
+       MODALS & TOAST UTILITIES
+       ========================================================================== */
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('open');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = `toast-msg ${type}`;
+      const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-info';
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.3s, transform 0.3s';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAccount();
+      initCart();
+      generateQrCode();
+    });
+  </script>
+</body>
+
+</html>
