@@ -2117,8 +2117,8 @@
             onclick="addToCart('p-rsvp', 'RSVP (Wedding Web Suite)', 1499, 'Creative & Events', 'fa-heart')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
-          <button type="button" class="btn-open-app" onclick="openRsvpShowcaseModal()">
-            <i class="fa-solid fa-wand-magic-sparkles" style="color:#E11D48;"></i> Preview Wedding Web
+          <button type="button" class="btn-open-app" onclick="launchModule('rsvp')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:#E11D48;"></i> Preview Wedding Web
           </button>
         </div>
       </div>
@@ -2240,8 +2240,8 @@
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn-hero-secondary" style="font-size:0.88rem; flex:1; justify-content:center;"
-            onclick="openRsvpShowcaseModal()">
-            <i class="fa-solid fa-eye" style="color:var(--accent);"></i> View Live RSVP Demo
+            onclick="launchModule('rsvp')">
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--accent);"></i> View Live RSVP Demo
           </button>
           <button class="btn-hero-secondary" style="font-size:0.88rem; flex:1; justify-content:center;"
             onclick="openServiceInquiry('Custom Wedding Web & RSVP Package')">
@@ -2862,13 +2862,13 @@
         category: 'Creative & Events',
         icon: 'fa-heart',
         price: 1499,
-        liveUrl: 'https://your-deployed-rsvp-url.vercel.app', // <-- PASTE DEPLOYED RSVP URL HERE
+        liveUrl: 'https://e-notarte.github.io/leo_rsvp_website/', // <-- Live RSVP Wedding Web URL
         downloadFile: 'RSVP_Wedding_Web_Package.html'
       }
     };
 
     function openRsvpShowcaseModal() {
-      openModal('rsvpShowcaseModal');
+      window.open('https://e-notarte.github.io/leo_rsvp_website/', '_blank');
     }
 
     function handleSimulateRsvp(e) {
@@ -2892,8 +2892,6 @@
       if (!mod) return;
       if (mod.liveUrl && mod.liveUrl.startsWith('http') && !mod.liveUrl.includes('your-deployed')) {
         window.open(mod.liveUrl, '_blank');
-      } else if (slug === 'rsvp') {
-        openRsvpShowcaseModal();
       } else {
         showToast(`Slot ready for "${mod.title}". Awaiting your deployed URL in DEPLOYED_MODULES.${slug}.liveUrl`, 'info');
       }
