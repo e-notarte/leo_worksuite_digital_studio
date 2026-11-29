@@ -847,6 +847,7 @@
 
     .cart-item {
       display: flex;
+      align-items: center;
       gap: 14px;
       padding: 16px 0;
       border-bottom: 1px solid var(--border);
@@ -868,35 +869,107 @@
 
     .cart-item-info {
       flex-grow: 1;
+      min-width: 0;
     }
 
     .cart-item-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       color: #0F172A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .cart-item-price {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--accent);
       font-weight: 700;
     }
 
-    .cart-item-remove {
-      background: none;
-      border: none;
-      color: var(--danger);
-      font-size: 0.85rem;
-      cursor: pointer;
-      opacity: 0.8;
-      padding: 4px;
-      transition: var(--transition);
+    .cart-qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 2px 4px;
+      gap: 6px;
     }
 
-    .cart-item-remove:hover {
-      opacity: 1;
-      transform: scale(1.1);
+    .cart-qty-btn {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      color: #334155;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: var(--transition);
+      line-height: 1;
+      padding: 0;
+    }
+
+    .cart-qty-btn:hover:not(.disabled) {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .cart-qty-btn.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: #F1F5F9;
+    }
+
+    .cart-qty-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-width: 14px;
+      text-align: center;
+      color: #0F172A;
+    }
+
+    .cart-item-remove, .cart-item-delete {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FEF2F2;
+      border: 1px solid #FEE2E2;
+      border-radius: 6px;
+      color: #DC2626;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+      margin-left: 2px;
+    }
+
+    .cart-item-remove:hover, .cart-item-delete:hover {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
+      transform: scale(1.06);
     }
 
     .cart-empty-state {
@@ -3026,6 +3099,7 @@
       try {
         const stored = JSON.parse(localStorage.getItem(CART_STORAGE_KEY));
         cart = Array.isArray(stored) ? stored : [];
+        cart.forEach(item => { if (item.qty > 1) item.qty = 1; });
       } catch (e) {
         cart = [];
       }
@@ -3040,17 +3114,33 @@
     function addToCart(id, title, price, category, icon) {
       const existing = cart.find(item => item.id === id);
       if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id, title, price, category, icon, qty: 1 });
+        showToast(`"${title}" is already in your cart (limit 1 license per module).`, 'info');
+        toggleCartDrawer(true);
+        return;
       }
+      cart.push({ id, title, price, category, icon, qty: 1 });
       saveCart();
       toggleCartDrawer(true);
+      showToast(`Added "${title}" to your cart.`, 'success');
+    }
+
+    function changeCartQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+
+      if (delta < 0) {
+        removeFromCart(id);
+      } else if (delta > 0) {
+        showToast('Limit 1 license per module to prevent accidental duplicate orders.', 'info');
+      }
     }
 
     function removeFromCart(id) {
-      cart = cart.filter(item => item.id !== id);
+      const item = cart.find(i => i.id === id);
+      const title = item ? item.title : 'Module';
+      cart = cart.filter(i => i.id !== id);
       saveCart();
+      showToast(`Removed "${title}" from cart.`, 'info');
     }
 
     function toggleCartDrawer(forceOpen = false) {
@@ -3070,6 +3160,8 @@
       const list = document.getElementById('cartItemsList');
       const subtotalEl = document.getElementById('cartSubtotalText');
       const totalEl = document.getElementById('cartTotalText');
+
+      cart.forEach(item => { if (item.qty > 1) item.qty = 1; });
 
       const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
       if (badge) badge.textContent = totalCount;
@@ -3098,12 +3190,23 @@
             <i class="fa-solid ${item.icon || 'fa-box'}"></i>
           </div>
           <div class="cart-item-info">
-            <div class="cart-item-title">${escapeHtml(item.title)}</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:4px;">Qty: ${item.qty} • ${escapeHtml(item.category)}</div>
-            <div class="cart-item-price">₱${(item.price * item.qty).toLocaleString()}</div>
+            <div class="cart-item-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
+            <div class="cart-item-meta">${escapeHtml(item.category || 'Software Module')} • Single-PC License</div>
+            <div class="cart-item-bottom">
+              <div class="cart-item-price">₱${(item.price * item.qty).toLocaleString()}</div>
+              <div class="cart-qty-ctrl">
+                <button type="button" class="cart-qty-btn" onclick="changeCartQty('${item.id}', -1)" title="Remove item (-)">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span class="cart-qty-val">${item.qty}</span>
+                <button type="button" class="cart-qty-btn disabled" onclick="changeCartQty('${item.id}', 1)" title="Limit 1 license per module (+)">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
           </div>
-          <button type="button" class="cart-item-remove" onclick="removeFromCart('${item.id}')" title="Remove item">
-            <i class="fa-solid fa-trash"></i>
+          <button type="button" class="cart-item-delete" onclick="removeFromCart('${item.id}')" title="Delete from cart">
+            <i class="fa-solid fa-trash-can"></i>
           </button>
         </div>
       `).join('');
