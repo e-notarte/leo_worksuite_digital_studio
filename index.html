@@ -2536,20 +2536,20 @@
         <i class="fa-solid fa-shield-halved" style="color:var(--accent); font-size:1.15rem; margin-top:2px; flex-shrink:0;"></i>
         <div>
           <strong style="color:#0F172A; font-size:0.85rem; display:block; margin-bottom:2px;">App Activation Key Required</strong>
-          <p style="margin:0; font-size:0.75rem; color:#64748B; line-height:1.45;">Downloads require a valid <strong>App Key</strong>. Enter your key to unlock instant download, or request an activation key below.</p>
+          <p style="margin:0; font-size:0.75rem; color:#64748B; line-height:1.45;">Application installation requires a valid <strong>App Key</strong>. Enter your key to unlock and install your application, or request an activation key below.</p>
         </div>
       </div>
       <button type="button" class="btn-checkout" onclick="openDownloadModal()">
-        <i class="fa-solid fa-key"></i> Unlock with App Key to Download
+        <i class="fa-solid fa-desktop"></i> Unlock with App Key to Install App
       </button>
     </div>
   </div>
 
-  <!-- APP KEY PROTECTED DOWNLOAD MODAL -->
+  <!-- APP KEY PROTECTED INSTALL APP MODAL -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="checkoutModalTitle"><i class="fa-solid fa-key" style="color:var(--accent);"></i> Unlock &amp; Download Software</h3>
+        <h3 id="checkoutModalTitle"><i class="fa-solid fa-desktop" style="color:var(--accent);"></i> Unlock &amp; Install Application</h3>
         <button type="button" class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
       </div>
 
@@ -2567,7 +2567,7 @@
       <div id="modalTabUnlock">
         <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
           <div style="font-size:0.85rem; font-weight:700; color:#0F172A; margin-bottom:6px; display:flex; align-items:center; justify-content:space-between;">
-            <span><i class="fa-solid fa-cubes" style="color:var(--accent);"></i> Ready to Unlock</span>
+            <span><i class="fa-solid fa-cubes" style="color:var(--accent);"></i> Application Ready to Install</span>
             <span class="badge-key-required" style="font-size:0.75rem;"><i class="fa-solid fa-shield-halved"></i> Key Required</span>
           </div>
           <div id="modalDownloadItemsList" style="font-size:0.82rem; color:#475569; max-height:100px; overflow-y:auto; line-height:1.5;">
@@ -2579,11 +2579,11 @@
           <div class="form-group-neat" style="margin-bottom:14px;">
             <label style="display:flex; justify-content:space-between; align-items:center;">
               <span><i class="fa-solid fa-key" style="color:var(--accent);"></i> App Activation Key *</span>
-              <span style="font-size:0.75rem; color:#D97706; font-weight:600;"><i class="fa-solid fa-lock"></i> Required to Download</span>
+              <span style="font-size:0.75rem; color:#D97706; font-weight:600;"><i class="fa-solid fa-lock"></i> Required to Install</span>
             </label>
             <input type="text" id="custAppKey" required class="input-neat" placeholder="Enter App Key (e.g. LEO-2026-KEY)" style="text-transform:uppercase; font-family:monospace; letter-spacing:1px; font-weight:700; font-size:0.95rem; border:2px solid var(--accent); background:rgba(16, 139, 102, 0.05); color:#0F172A;">
             <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
-              Enter your assigned license key or order reference code to unlock downloads.
+              Enter your assigned license key or order reference code to install the application.
             </div>
           </div>
 
@@ -2603,7 +2603,7 @@
           </div>
 
           <button type="submit" class="btn-checkout" style="width:100%; justify-content:center; padding:13px; font-size:0.95rem;">
-            <i class="fa-solid fa-unlock-keyhole"></i> Verify Key &amp; Download App(s)
+            <i class="fa-solid fa-desktop"></i> Verify Key &amp; Install App to PC
           </button>
 
           <p style="text-align:center; margin-top:12px; margin-bottom:0; font-size:0.8rem; color:var(--text-muted);">
@@ -2656,57 +2656,61 @@
           </div>
 
           <p style="text-align:center; margin-top:12px; margin-bottom:0; font-size:0.8rem; color:var(--text-muted);">
-            Already have your key? <a href="javascript:void(0)" onclick="switchKeyModalTab('unlock')" style="color:var(--accent); font-weight:600; text-decoration:underline;">Enter key to download</a>
+            Already have your key? <a href="javascript:void(0)" onclick="switchKeyModalTab('unlock')" style="color:var(--accent); font-weight:600; text-decoration:underline;">Enter key to install app</a>
           </p>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- DOWNLOAD SUCCESS / ACTIVATION KEY NOTICE MODAL -->
+  <!-- INSTALL APP SUCCESS / ACTIVATION KEY NOTICE MODAL -->
   <div class="modal-overlay" id="orderSuccessModal">
     <div class="modal-box" style="text-align:center;">
       <div style="width:64px; height:64px; border-radius:50%; background:rgba(16, 139, 102, 0.12); border:1px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 16px;">
         <i class="fa-solid fa-circle-check"></i>
       </div>
-      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">Download Started!</h3>
+      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">Application Installing!</h3>
       <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:18px;">
-        Your software package is now downloading to your browser. Please follow the instructions below to run and activate it.
+        Your application installer package has launched. Follow the steps below to complete installation and run the app on your PC.
       </p>
 
       <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:16px; text-align:left; margin-bottom:18px;">
         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
-          <span style="color:var(--text-muted);">Download Ref:</span>
-          <strong id="successRefCode" style="font-family:monospace; color:var(--accent);">LEO-DL-2026</strong>
+          <span style="color:var(--text-muted);">Installation Ref:</span>
+          <strong id="successRefCode" style="font-family:monospace; color:var(--accent);">LEO-2026</strong>
         </div>
         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
           <span style="color:var(--text-muted);">Licensed To:</span>
           <strong id="successCustomerName" style="color:#0F172A;">Client</strong>
         </div>
         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
-          <span style="color:var(--text-muted);">Activation Status:</span>
-          <span class="badge-key-required" style="font-size:0.75rem;"><i class="fa-solid fa-key"></i> Key Required on Launch</span>
+          <span style="color:var(--text-muted);">Installation Status:</span>
+          <span class="badge-success" style="font-size:0.75rem; background:rgba(16, 185, 129, 0.12); color:#059669; border:1px solid rgba(16, 185, 129, 0.3); padding:3px 8px; border-radius:12px; font-weight:600;">
+            <i class="fa-solid fa-circle-check"></i> Key Verified &amp; Active
+          </span>
         </div>
         <div style="padding-top:8px; border-top:1px solid var(--border); font-size:0.82rem; color:#475569;" id="successDownloadedItems">
           <!-- Populated dynamically -->
         </div>
       </div>
 
-      <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:10px; padding:12px; margin-bottom:18px; text-align:left; font-size:0.82rem; color:#92400E; line-height:1.5;">
-        <strong><i class="fa-solid fa-circle-info"></i> How to Activate:</strong>
-        <ol style="margin:6px 0 0; padding-left:20px;">
-          <li>Locate the downloaded file in your Downloads folder and double click to run.</li>
-          <li>When prompted, enter your <strong>App Key</strong> to activate full access.</li>
-          <li>To request or purchase your App Key, contact Emmanuel Notarte below.</li>
+      <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:10px; padding:14px; margin-bottom:18px; text-align:left; font-size:0.82rem; color:#166534; line-height:1.55;">
+        <strong style="display:flex; align-items:center; gap:6px; margin-bottom:6px; color:#15803D;">
+          <i class="fa-solid fa-desktop"></i> How to Complete PC Installation:
+        </strong>
+        <ol style="margin:0; padding-left:20px;">
+          <li>Click <strong>Open File</strong> in your browser download bar or find the file in your Downloads folder.</li>
+          <li>Run the file to launch the standalone desktop app directly on your computer (100% offline, zero internet needed).</li>
+          <li>Your App Key is permanently registered for this local installation.</li>
         </ol>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
         <a id="btnSendReceiptProof" href="#" target="_blank" class="btn-checkout" style="text-decoration:none; justify-content:center; background:var(--accent);">
-          <i class="fa-solid fa-envelope"></i> Request App Key via Email (E.Notarte@outlook.com)
+          <i class="fa-solid fa-envelope"></i> Contact Support (E.Notarte@outlook.com)
         </a>
         <a id="btnSendSmsProof" href="#" class="btn-open-app" style="text-decoration:none; justify-content:center;">
-          <i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> Request Key via SMS / Viber (09613698158)
+          <i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> SMS / Viber Support (09613698158)
         </a>
         <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')" style="border:none; color:var(--text-muted); padding:8px;">
           Return to Store
@@ -3606,7 +3610,7 @@
           btnRequest.style.background = 'transparent';
           btnRequest.style.color = '#0F172A';
         }
-        if (title) title.innerHTML = '<i class="fa-solid fa-key" style="color:var(--accent);"></i> Unlock &amp; Download Software';
+        if (title) title.innerHTML = '<i class="fa-solid fa-desktop" style="color:var(--accent);"></i> Unlock &amp; Install Application';
         setTimeout(() => document.getElementById('custAppKey')?.focus(), 100);
       } else {
         if (tabUnlock) tabUnlock.style.display = 'none';
@@ -3645,6 +3649,10 @@
       return false;
     }
 
+    function handleConfirmInstallApp(e) {
+      handleConfirmDownload(e);
+    }
+
     function handleConfirmDownload(e) {
       e.preventDefault();
       const appKeyInput = document.getElementById('custAppKey');
@@ -3654,7 +3662,7 @@
       const phone = document.getElementById('custPhone')?.value.trim() || 'N/A';
 
       if (!appKey) {
-        showToast('⚠️ App Activation Key is required before downloading. Please enter your key.', 'warning');
+        showToast('⚠️ App Activation Key is required before installing. Please enter your key.', 'warning');
         if (appKeyInput) {
           appKeyInput.focus();
           appKeyInput.style.borderColor = '#DC2626';
@@ -3691,19 +3699,19 @@
       
       const successItemsEl = document.getElementById('successDownloadedItems');
       if (successItemsEl) {
-        successItemsEl.innerHTML = `<strong>Unlocked &amp; Downloaded Apps:</strong> ${escapeHtml(itemsList)}`;
+        successItemsEl.innerHTML = `<strong>Unlocked &amp; Installed Apps:</strong> ${escapeHtml(itemsList)}`;
       }
 
       const proofBtn = document.getElementById('btnSendReceiptProof');
       if (proofBtn) {
-        const mailBody = encodeURIComponent(`Hi Emmanuel,\n\nI have unlocked and downloaded software modules on Leo WorkSuite:\n\nApp Key: ${cleanKey}\nModules: ${itemsList}\nCustomer: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nThank you!`);
+        const mailBody = encodeURIComponent(`Hi Emmanuel,\n\nI have unlocked and installed Leo WorkSuite applications:\n\nApp Key: ${cleanKey}\nModules: ${itemsList}\nCustomer: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nThank you!`);
         proofBtn.href = `mailto:E.Notarte@outlook.com?subject=${encodeURIComponent('App Key Activated: ' + cleanKey + ' - ' + name)}&body=${mailBody}`;
         proofBtn.innerHTML = '<i class="fa-solid fa-envelope"></i> Contact Support (E.Notarte@outlook.com)';
       }
 
       const smsBtn = document.getElementById('btnSendSmsProof');
       if (smsBtn) {
-        const smsBody = encodeURIComponent(`Hi Leo WorkSuite! I unlocked and downloaded modules (${itemsList}) with App Key ${cleanKey}. Name: ${name}.`);
+        const smsBody = encodeURIComponent(`Hi Leo WorkSuite! I unlocked and installed modules (${itemsList}) with App Key ${cleanKey}. Name: ${name}.`);
         smsBtn.href = `sms:09613698158?body=${smsBody}`;
         smsBtn.innerHTML = '<i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> SMS / Viber Support (09613698158)';
       }
@@ -3713,14 +3721,14 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            _subject: `App Key Verified & Downloaded: ${cleanKey} - ${name} (${cart.length} modules)`,
+            _subject: `App Key Verified & Installed: ${cleanKey} - ${name} (${cart.length} modules)`,
             App_Key_Used: cleanKey,
             Customer_Name: name,
             Customer_Email: email,
             Customer_Phone: phone,
-            Downloaded_Items: itemsList,
-            Status: 'Key Verified & Active',
-            Download_Date: new Date().toLocaleString()
+            Installed_Items: itemsList,
+            Status: 'Key Verified & Active • Installed',
+            Install_Date: new Date().toLocaleString()
           })
         }).catch(() => {});
       } catch (err) {}
@@ -3759,7 +3767,7 @@
 
       closeModal('checkoutModal');
       openModal('orderSuccessModal');
-      showToast(`🎉 App Key verified! Downloading packages...`, 'success');
+      showToast(`🎉 App Key verified! Launching application installer...`, 'success');
     }
 
     function handleRequestAppKey(e) {
@@ -3813,7 +3821,7 @@
         downloadAs = 'RII_ESSH_System_Package.html';
       }
 
-      showToast(`Downloading ${mod ? mod.title : 'Software Package'}... Remember to activate with your App Key.`, 'info');
+      showToast(`Installing ${mod ? mod.title : 'Application'} to PC... Launching installer package.`, 'info');
       const a = document.createElement('a');
       a.href = filename;
       a.download = downloadAs;
