@@ -1859,7 +1859,7 @@
       <div class="trust-strip">
         <div class="trust-item"><i class="fa-solid fa-shield-halved"></i> 100% Local Disk Storage</div>
         <div class="trust-item"><i class="fa-solid fa-wifi"></i> Zero Internet Dependency</div>
-        <div class="trust-item"><i class="fa-solid fa-download"></i> Instant Offline Download</div>
+        <div class="trust-item"><i class="fa-solid fa-desktop"></i> Instant Offline PC Install</div>
         <div class="trust-item"><i class="fa-solid fa-key"></i> App Key Protected</div>
       </div>
     </div>
@@ -2581,9 +2581,9 @@
               <span><i class="fa-solid fa-key" style="color:var(--accent);"></i> App Activation Key *</span>
               <span style="font-size:0.75rem; color:#D97706; font-weight:600;"><i class="fa-solid fa-lock"></i> Required to Install</span>
             </label>
-            <input type="text" id="custAppKey" required class="input-neat" placeholder="Enter App Key (e.g. LEO-2026-KEY)" style="text-transform:uppercase; font-family:monospace; letter-spacing:1px; font-weight:700; font-size:0.95rem; border:2px solid var(--accent); background:rgba(16, 139, 102, 0.05); color:#0F172A;">
+            <input type="text" id="custAppKey" required class="input-neat" placeholder="Enter App Key (e.g. 09484093636 or 09613698158)" style="font-family:monospace; letter-spacing:1px; font-weight:700; font-size:0.95rem; border:2px solid var(--accent); background:rgba(16, 139, 102, 0.05); color:#0F172A;">
             <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
-              Enter your assigned license key or order reference code to install the application.
+              Enter your assigned App Key (e.g. <code>09484093636</code> for ESSH, or <code>09613698158</code> for Recruitment).
             </div>
           </div>
 
@@ -3273,7 +3273,7 @@
               </div>
               ${isOffline ? `
                 <a href="RII_ESSH_System_Package.html" download="RII_ESSH_System_Package.html" class="btn-checkout" style="text-decoration:none; justify-content:center; padding:10px 16px; font-size:0.88rem; width:100%;">
-                  <i class="fa-solid fa-cloud-arrow-down"></i> Download Standalone Offline App
+                  <i class="fa-solid fa-desktop"></i> Install Standalone Offline App
                 </a>
                 <div style="margin-top:8px;">
                   <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem; color:var(--text-muted); text-decoration:none;">
@@ -3286,7 +3286,7 @@
                 </a>
                 <div style="margin-top:8px;">
                   <a href="RII_ESSH_System_Package.html" download="RII_ESSH_System_Package.html" style="font-size:0.75rem; color:var(--text-muted); text-decoration:none;">
-                    <i class="fa-solid fa-download"></i> Or Download Offline Installer
+                    <i class="fa-solid fa-desktop"></i> Or Install Standalone App
                   </a>
                 </div>
               `}
@@ -3314,9 +3314,44 @@
     function activateOrderCode(code) {
       try {
         const cleanCode = code.trim().toUpperCase();
+        const digitsCode = code.replace(/[\s-]/g, '');
         let orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
         // Clean out corrupt items
         orders = orders.filter(o => o && o.title && o.title.length > 3);
+
+        if (digitsCode === '09484093636') {
+          orders = orders.filter(o => o.id !== 'p-essh');
+          orders.unshift({
+            id: 'p-essh',
+            title: 'ESSH Mgt (Environment, Safety & Health)',
+            category: 'Safety & Compliance',
+            price: 0,
+            refCode: '09484093636',
+            date: new Date().toLocaleDateString(),
+            status: 'Verified & Active'
+          });
+          localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+          renderAccountLicenses();
+          showToast('🎉 ESSH Management System activated with key 09484093636!', 'success');
+          return;
+        }
+
+        if (digitsCode === '09613698158') {
+          orders = orders.filter(o => o.id !== 'p-recruitment');
+          orders.unshift({
+            id: 'p-recruitment',
+            title: 'Recruitment Mgt (Talent Acquisition)',
+            category: 'HR & Finance',
+            price: 0,
+            refCode: '09613698158',
+            date: new Date().toLocaleDateString(),
+            status: 'Verified & Active'
+          });
+          localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+          renderAccountLicenses();
+          showToast('🎉 Recruitment Management System activated with key 09613698158!', 'success');
+          return;
+        }
 
         let matched = false;
         orders.forEach(order => {
@@ -3331,7 +3366,7 @@
             id: 'p-essh',
             title: 'ESSH Mgt (Environment, Safety & Health)',
             category: 'Safety & Compliance',
-            price: 2499,
+            price: 0,
             refCode: cleanCode,
             date: new Date().toLocaleDateString(),
             status: 'Verified & Active'
@@ -3344,7 +3379,7 @@
           renderAccountLicenses();
           showToast(`🎉 Order ${cleanCode} verified! Click 'Install App to PC' to launch your application.`, 'success');
         } else {
-          showToast(`Reference Code "${cleanCode}" not found in this account.`, 'warning');
+          showToast(`App Key "${cleanCode}" not found.`, 'warning');
         }
       } catch (e) {
         showToast('Could not process activation.', 'error');
@@ -3546,7 +3581,7 @@
       const slug = findSlugByItemId(itemId);
       const item = cart.find(i => i.id === itemId) || (DEPLOYED_MODULES[slug] ? { title: DEPLOYED_MODULES[slug].title } : { title: 'Software Package' });
       downloadOfflinePackage(slug);
-      showToast(`Downloading "${item.title}". Note: Launching on PC requires an App Key.`, 'info');
+      showToast(`Installing "${item.title}". Note: Launching on PC requires an App Key.`, 'info');
     }
 
     function openDownloadModal() {
@@ -3636,14 +3671,24 @@
 
     const MASTER_APP_KEYS = ['LEO-VIP', 'LEO-2026', 'LEO-KEY', 'LEO-PASS', 'DEMO', 'ADMIN', 'MASTER', 'UNLOCK', 'LEO-PRO', 'LEO-ACTIVATE'];
 
+    // Official App Keys assigned by Leo WorkSuite administration
+    const OFFICIAL_MODULE_KEYS = {
+      '09484093636': { id: 'p-essh', title: 'ESSH Mgt (Environment, Safety & Health)', slug: 'essh', file: 'RII_ESSH_System_Package.html' },
+      '09613698158': { id: 'p-recruitment', title: 'Recruitment & Talent Mgt', slug: 'recruitment', file: 'Recruitment_Mgt_Package.html' }
+    };
+
     function validateAppKey(rawKey) {
       if (!rawKey) return false;
       const cleanKey = rawKey.trim().toUpperCase();
+      const digitsKey = rawKey.replace(/[\s-]/g, '').trim();
+
       if (MASTER_APP_KEYS.includes(cleanKey)) return true;
+      if (OFFICIAL_MODULE_KEYS[digitsKey]) return true;
+      if (OFFICIAL_MODULE_KEYS[cleanKey]) return true;
       
       try {
         const storedOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
-        if (storedOrders.some(o => o.refCode && o.refCode.toUpperCase() === cleanKey)) return true;
+        if (storedOrders.some(o => o.refCode && (o.refCode.toUpperCase() === cleanKey || o.refCode.replace(/[\s-]/g, '') === digitsKey))) return true;
       } catch (e) {}
 
       if (cleanKey.startsWith('LEO-') && cleanKey.length >= 6) {
@@ -3660,12 +3705,14 @@
     function handleConfirmDownload(e) {
       e.preventDefault();
       const appKeyInput = document.getElementById('custAppKey');
-      const appKey = appKeyInput ? appKeyInput.value.trim() : '';
+      const rawAppKey = appKeyInput ? appKeyInput.value.trim() : '';
+      const digitsKey = rawAppKey.replace(/[\s-]/g, '');
+      const cleanKey = rawAppKey.toUpperCase();
       const name = document.getElementById('custName').value.trim();
       const email = document.getElementById('custEmail').value.trim();
       const phone = document.getElementById('custPhone')?.value.trim() || 'N/A';
 
-      if (!appKey) {
+      if (!rawAppKey) {
         showToast('⚠️ App Activation Key is required before installing. Please enter your key.', 'warning');
         if (appKeyInput) {
           appKeyInput.focus();
@@ -3674,13 +3721,23 @@
         return;
       }
 
-      if (!validateAppKey(appKey)) {
-        showToast(`❌ Invalid App Key "${appKey}". Please enter a valid key or request one under "Request an App Key".`, 'error');
+      if (!validateAppKey(rawAppKey)) {
+        showToast(`❌ Invalid App Key "${rawAppKey}". For ESSH Mgt enter 09484093636, or for Recruitment enter 09613698158.`, 'error');
         if (appKeyInput) {
           appKeyInput.focus();
           appKeyInput.style.borderColor = '#DC2626';
         }
         return;
+      }
+
+      // Check module-specific key validation notice
+      const hasEsshInCart = cart.some(i => i.id === 'p-essh' || (i.title && i.title.toLowerCase().includes('essh')));
+      const hasRecruitmentInCart = cart.some(i => i.id === 'p-recruitment' || (i.title && i.title.toLowerCase().includes('recruitment')));
+
+      if (digitsKey === '09484093636' && !hasEsshInCart && cart.length > 0) {
+        showToast('ℹ️ Notice: Key 09484093636 is for ESSH Management System. For Recruitment, please enter 09613698158.', 'info');
+      } else if (digitsKey === '09613698158' && !hasRecruitmentInCart && cart.length > 0) {
+        showToast('ℹ️ Notice: Key 09613698158 is for Recruitment Management. For ESSH, please enter 09484093636.', 'info');
       }
 
       if (!name) {
@@ -3694,9 +3751,11 @@
         return;
       }
 
-      const cleanKey = appKey.trim().toUpperCase();
-      const refCode = cleanKey.startsWith('LEO-') ? cleanKey : ('LEO-' + cleanKey);
-      const itemsList = cart.map(i => `${i.title}${i.editionLabel ? ' [' + i.editionLabel + ']' : ''}`).join(', ');
+      const activeKeyDisplay = digitsKey.length === 11 ? digitsKey : cleanKey;
+      const refCode = activeKeyDisplay;
+      const itemsList = cart.length > 0 
+        ? cart.map(i => `${i.title}${i.editionLabel ? ' [' + i.editionLabel + ']' : ''}`).join(', ')
+        : (digitsKey === '09484093636' ? 'ESSH Mgt (Environment, Safety & Health)' : (digitsKey === '09613698158' ? 'Recruitment & Talent Mgt' : 'Leo WorkSuite Application'));
 
       document.getElementById('successRefCode').textContent = refCode;
       document.getElementById('successCustomerName').textContent = `${name} (${email})`;
@@ -3708,14 +3767,14 @@
 
       const proofBtn = document.getElementById('btnSendReceiptProof');
       if (proofBtn) {
-        const mailBody = encodeURIComponent(`Hi Emmanuel,\n\nI have unlocked and installed Leo WorkSuite applications:\n\nApp Key: ${cleanKey}\nModules: ${itemsList}\nCustomer: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nThank you!`);
-        proofBtn.href = `mailto:E.Notarte@outlook.com?subject=${encodeURIComponent('App Key Activated: ' + cleanKey + ' - ' + name)}&body=${mailBody}`;
+        const mailBody = encodeURIComponent(`Hi Emmanuel,\n\nI have unlocked and installed Leo WorkSuite applications:\n\nApp Key: ${activeKeyDisplay}\nModules: ${itemsList}\nCustomer: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nThank you!`);
+        proofBtn.href = `mailto:E.Notarte@outlook.com?subject=${encodeURIComponent('App Key Activated: ' + activeKeyDisplay + ' - ' + name)}&body=${mailBody}`;
         proofBtn.innerHTML = '<i class="fa-solid fa-envelope"></i> Contact Support (E.Notarte@outlook.com)';
       }
 
       const smsBtn = document.getElementById('btnSendSmsProof');
       if (smsBtn) {
-        const smsBody = encodeURIComponent(`Hi Leo WorkSuite! I unlocked and installed modules (${itemsList}) with App Key ${cleanKey}. Name: ${name}.`);
+        const smsBody = encodeURIComponent(`Hi Leo WorkSuite! I unlocked and installed modules (${itemsList}) with App Key ${activeKeyDisplay}. Name: ${name}.`);
         smsBtn.href = `sms:09613698158?body=${smsBody}`;
         smsBtn.innerHTML = '<i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> SMS / Viber Support (09613698158)';
       }
@@ -3725,8 +3784,8 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            _subject: `App Key Verified & Installed: ${cleanKey} - ${name} (${cart.length} modules)`,
-            App_Key_Used: cleanKey,
+            _subject: `App Key Verified & Installed: ${activeKeyDisplay} - ${name} (${cart.length} modules)`,
+            App_Key_Used: activeKeyDisplay,
             Customer_Name: name,
             Customer_Email: email,
             Customer_Phone: phone,
@@ -3738,33 +3797,67 @@
       } catch (err) {}
 
       try {
-        const existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
-        cart.forEach(item => {
-          existingOrders.unshift({
-            id: item.id,
-            title: item.title,
-            category: item.category,
-            price: 0,
-            edition: item.edition || null,
-            editionLabel: item.editionLabel || null,
-            refCode: cleanKey,
-            date: new Date().toLocaleDateString(),
-            status: 'Verified & Active'
+        let existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+        if (cart.length > 0) {
+          cart.forEach(item => {
+            existingOrders.unshift({
+              id: item.id,
+              title: item.title,
+              category: item.category,
+              price: 0,
+              edition: item.edition || null,
+              editionLabel: item.editionLabel || null,
+              refCode: activeKeyDisplay,
+              date: new Date().toLocaleDateString(),
+              status: 'Verified & Active'
+            });
           });
-        });
+        } else {
+          // If direct key unlock without cart
+          if (digitsKey === '09484093636') {
+            existingOrders.unshift({
+              id: 'p-essh',
+              title: 'ESSH Mgt (Environment, Safety & Health)',
+              category: 'Safety & Compliance',
+              price: 0,
+              refCode: '09484093636',
+              date: new Date().toLocaleDateString(),
+              status: 'Verified & Active'
+            });
+          } else if (digitsKey === '09613698158') {
+            existingOrders.unshift({
+              id: 'p-recruitment',
+              title: 'Recruitment & Talent Mgt',
+              category: 'HR & Finance',
+              price: 0,
+              refCode: '09613698158',
+              date: new Date().toLocaleDateString(),
+              status: 'Verified & Active'
+            });
+          }
+        }
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existingOrders));
         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, email, phone }));
         const navLabel = document.getElementById('navAccountLabel');
         if (navLabel) navLabel.textContent = name.split(' ')[0] || 'Account';
       } catch (err) {}
 
+      // Trigger installer download
       const downloadCartItems = [...cart];
-      downloadCartItems.forEach((item, index) => {
-        setTimeout(() => {
-          const slug = findSlugByItemId(item.id);
-          downloadOfflinePackage(slug);
-        }, index * 400);
-      });
+      if (downloadCartItems.length === 0) {
+        if (digitsKey === '09484093636') {
+          downloadOfflinePackage('essh');
+        } else if (digitsKey === '09613698158') {
+          downloadOfflinePackage('recruitment');
+        }
+      } else {
+        downloadCartItems.forEach((item, index) => {
+          setTimeout(() => {
+            const slug = findSlugByItemId(item.id);
+            downloadOfflinePackage(slug);
+          }, index * 400);
+        });
+      }
 
       cart = [];
       saveCart();
