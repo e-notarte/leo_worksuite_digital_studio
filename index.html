@@ -1093,6 +1093,50 @@
       box-shadow: 0 0 0 1px var(--accent);
     }
 
+    .badge-key-required {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(16, 139, 102, 0.08);
+      border: 1px solid rgba(16, 139, 102, 0.2);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-download-single {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-download-single:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .cart-key-notice {
+      background: rgba(16, 139, 102, 0.06);
+      border: 1px solid rgba(16, 139, 102, 0.2);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+
     .cart-empty-state {
       text-align: center;
       padding: 60px 20px;
@@ -1816,7 +1860,7 @@
         <div class="trust-item"><i class="fa-solid fa-shield-halved"></i> 100% Local Disk Storage</div>
         <div class="trust-item"><i class="fa-solid fa-wifi"></i> Zero Internet Dependency</div>
         <div class="trust-item"><i class="fa-solid fa-download"></i> Instant Offline Download</div>
-        <div class="trust-item"><i class="fa-solid fa-credit-card"></i> GCash &amp; Bank Transfer</div>
+        <div class="trust-item"><i class="fa-solid fa-key"></i> App Key Protected</div>
       </div>
     </div>
   </header>
@@ -1858,8 +1902,10 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱2,499</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Corporate Digital Edition</span>
         </div>
@@ -1906,14 +1952,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,899</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Warehouse Edition</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-inventory', 'Inventory & Warehouse Mgt', 1899, 'Operations & Logistics', 'fa-boxes-stacked')">
+            onclick="addToCart('p-inventory', 'Inventory & Warehouse Mgt', 0, 'Operations & Logistics', 'fa-boxes-stacked')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('inventory')">
@@ -1940,8 +1988,10 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount" style="font-size:1.25rem; font-weight:700; color:var(--accent);">Monthly Subscription</div>
-            <div class="price-period">View pricing &amp; tiers on live website</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Online System</span>
         </div>
@@ -1970,14 +2020,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,999</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Property Suite</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-property', 'Property Mgt', 1999, 'Safety & Compliance', 'fa-building-user')">
+            onclick="addToCart('p-property', 'Property Mgt', 0, 'Safety & Compliance', 'fa-building-user')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('property')">
@@ -2004,14 +2056,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,799</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Facility Operations</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-facility', 'Facility Mgt', 1799, 'Operations & Logistics', 'fa-screwdriver-wrench')">
+            onclick="addToCart('p-facility', 'Facility Mgt', 0, 'Operations & Logistics', 'fa-screwdriver-wrench')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('facility')">
@@ -2038,14 +2092,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,299</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Treasury Edition</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-pcf', 'PCF Replenishment Registry', 1299, 'HR & Finance', 'fa-receipt')">
+            onclick="addToCart('p-pcf', 'PCF Replenishment Registry', 0, 'HR & Finance', 'fa-receipt')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('pcf')">
@@ -2072,14 +2128,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,499</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Asset Ledger</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-asset', 'Asset Listing', 1499, 'Operations & Logistics', 'fa-tags')">
+            onclick="addToCart('p-asset', 'Asset Listing', 0, 'Operations & Logistics', 'fa-tags')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('asset')">
@@ -2106,14 +2164,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,899</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Fleet Logistics</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-fleet', 'Fleet Mgt', 1899, 'Operations & Logistics', 'fa-truck-front')">
+            onclick="addToCart('p-fleet', 'Fleet Mgt', 0, 'Operations & Logistics', 'fa-truck-front')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('fleet')">
@@ -2140,14 +2200,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,699</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Talent Suite</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-recruitment', 'Recruitment Mgt', 1699, 'HR & Finance', 'fa-user-plus')">
+            onclick="addToCart('p-recruitment', 'Recruitment Mgt', 0, 'HR & Finance', 'fa-user-plus')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('recruitment')">
@@ -2174,14 +2236,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,999</div>
-            <div class="price-period">Lifetime Single-PC License</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Quality Assurance</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-quality', 'Quality Mgt', 1999, 'Safety & Compliance', 'fa-award')">
+            onclick="addToCart('p-quality', 'Quality Mgt', 0, 'Safety & Compliance', 'fa-award')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('quality')">
@@ -2208,14 +2272,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱999</div>
-            <div class="price-period">Bespoke Package</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type">Full Commercial Rights</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-monogram', 'Monogram Studio', 999, 'Creative & Events', 'fa-signature')">
+            onclick="addToCart('p-monogram', 'Monogram Studio', 0, 'Creative & Events', 'fa-signature')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('monogram')">
@@ -2242,14 +2308,16 @@
         </ul>
         <div class="product-pricing-bar">
           <div>
-            <div class="price-amount">₱1,499</div>
-            <div class="price-period">Per Event / Dedicated Suite</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-key"></i> App Key Required
+            </div>
+            <div class="price-period">View pricing &amp; plans in Live App</div>
           </div>
           <span class="license-type" style="color:#E11D48; background:rgba(225, 29, 72, 0.08);">Digital Web Suite</span>
         </div>
         <div class="product-actions">
           <button class="btn-add-cart"
-            onclick="addToCart('p-rsvp', 'RSVP (Wedding Web Suite)', 1499, 'Creative & Events', 'fa-heart')">
+            onclick="addToCart('p-rsvp', 'RSVP (Wedding Web Suite)', 0, 'Creative & Events', 'fa-heart')">
             <i class="fa-solid fa-cart-plus"></i> Add to Cart
           </button>
           <button type="button" class="btn-open-app" onclick="launchModule('rsvp')">
@@ -2271,15 +2339,17 @@
               <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> All 12 Standalone Modules</div>
               <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> Full Source Code &amp; Offline PWA</div>
               <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> Lifetime Multi-PC Deployment</div>
-              <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> Save over 65% on Full Catalog</div>
+              <div style="font-size:0.88rem; color:#334155;"><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> Standalone &amp; Online Setup</div>
             </div>
           </div>
           <div style="min-width:260px; text-align:right;">
-            <div class="price-amount" style="font-size:2.4rem; color:var(--accent);">₱6,999</div>
-            <div style="font-size:0.92rem; text-decoration:line-through; color:var(--text-muted); margin-bottom:14px;">Regular Total ₱21,288</div>
+            <div style="font-size:1.35rem; font-weight:800; color:var(--accent); margin-bottom:4px;">
+              <i class="fa-solid fa-key"></i> Key Activation Required
+            </div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">All 12 Modules Included</div>
             <button class="btn-checkout" style="width:100%; font-size:1.02rem;"
-              onclick="addToCart('p-bundle', 'Leo WorkSuite Ultimate All-In-One Enterprise Bundle (12 Modules)', 6999, 'Complete Suite', 'fa-cubes-stacked')">
-              <i class="fa-solid fa-gem"></i> Get Ultimate 12-Module Bundle
+              onclick="addToCart('p-bundle', 'Leo WorkSuite Ultimate All-In-One Enterprise Bundle (12 Modules)', 0, 'Complete Suite', 'fa-cubes-stacked')">
+              <i class="fa-solid fa-download"></i> Add Complete Suite to Cart
             </button>
           </div>
         </div>
@@ -2462,40 +2532,43 @@
     </div>
 
     <div class="cart-footer">
-      <div class="cart-subtotal-row">
-        <span>Subtotal</span>
-        <span id="cartSubtotalText">₱0.00</span>
+      <div class="cart-key-notice">
+        <i class="fa-solid fa-key" style="color:#D97706; font-size:1.15rem; margin-top:2px; flex-shrink:0;"></i>
+        <div>
+          <strong style="color:#0F172A; font-size:0.85rem; display:block; margin-bottom:2px;">App Activation Key Required</strong>
+          <p style="margin:0; font-size:0.75rem; color:#64748B; line-height:1.45;">You can download these software packages directly. When opened on your PC, an <strong>App Key</strong> is required to unlock access. Detailed pricing &amp; subscription tiers can be viewed in each module's Live App.</p>
+        </div>
       </div>
-      <div class="cart-subtotal-row">
-        <span>Delivery / Setup</span>
-        <span style="color:var(--success); font-weight:600;">Instant Digital Download</span>
-      </div>
-      <div class="cart-total-row">
-        <span>Total Due</span>
-        <span id="cartTotalText" style="color:var(--accent);">₱0.00</span>
-      </div>
-      <button type="button" class="btn-checkout" onclick="openCheckoutModal()">
-        <i class="fa-solid fa-lock"></i> Proceed to Checkout
+      <button type="button" class="btn-checkout" onclick="openDownloadModal()">
+        <i class="fa-solid fa-cloud-arrow-down"></i> Download Selected App(s)
       </button>
     </div>
   </div>
 
-  <!-- CHECKOUT & PAYMENT MODAL -->
+  <!-- DOWNLOAD SOFTWARE MODAL -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="checkoutModalTitle"><i class="fa-solid fa-credit-card" style="color:var(--accent);"></i> Complete Your Order (Step 1/2)</h3>
+        <h3 id="checkoutModalTitle"><i class="fa-solid fa-cloud-arrow-down" style="color:var(--accent);"></i> Download Software Packages</h3>
         <button type="button" class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
       </div>
 
-      <!-- STEP 1: CUSTOMER & PAYMENT METHOD -->
-      <div id="checkoutStep1">
-        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:18px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:4px;">
-            <span>Order Total:</span>
-            <strong id="modalCheckoutTotal" style="color:var(--accent); font-size:1.15rem;">₱0.00</strong>
+      <form id="softwareDownloadForm" onsubmit="handleConfirmDownload(event)">
+        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:16px;">
+          <div style="font-size:0.88rem; font-weight:700; color:#0F172A; margin-bottom:6px; display:flex; align-items:center; justify-content:space-between;">
+            <span><i class="fa-solid fa-cubes" style="color:var(--accent);"></i> Selected Packages</span>
+            <span class="badge-key-required" style="font-size:0.75rem;"><i class="fa-solid fa-key"></i> Key Required</span>
           </div>
-          <div style="font-size:0.78rem; color:var(--text-muted);" id="modalCheckoutSummary">1 item(s) selected</div>
+          <div id="modalDownloadItemsList" style="font-size:0.83rem; color:#475569; max-height:120px; overflow-y:auto; line-height:1.5;">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div style="background:rgba(217, 119, 6, 0.08); border:1px solid rgba(217, 119, 6, 0.25); border-radius:10px; padding:12px; margin-bottom:16px; font-size:0.82rem; color:#92400E; line-height:1.5;">
+          <div style="font-weight:700; margin-bottom:3px; display:flex; align-items:center; gap:6px;">
+            <i class="fa-solid fa-key"></i> App Key Activation Notice
+          </div>
+          You can download these offline packages immediately to your PC. Upon opening the software, an <strong>App Key</strong> is required to activate and unlock full functionality. Plan tiers and pricing can be viewed inside each module's Live App.
         </div>
 
         <div class="form-group-neat">
@@ -2504,142 +2577,71 @@
         </div>
 
         <div class="form-group-neat">
-          <label>Email Address (For Delivery &amp; Receipt) *</label>
+          <label>Work / Business Email *</label>
           <input type="email" id="custEmail" required class="input-neat" placeholder="your.email@company.com">
         </div>
 
         <div class="form-group-neat">
-          <label>Mobile Number (For GCash / Bank SMS confirmation) *</label>
-          <input type="tel" id="custPhone" required class="input-neat" placeholder="09XX XXX XXXX">
+          <label>Mobile Number (Optional, for SMS/Viber key support)</label>
+          <input type="tel" id="custPhone" class="input-neat" placeholder="09XX XXX XXXX">
         </div>
 
-        <div class="form-group-neat">
-          <label>Select Payment Method *</label>
-          <div class="payment-options-grid">
-            <div class="payment-option-card active" onclick="selectPaymentMethod('GCash', this)">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-              <span>GCash</span>
-            </div>
-            <div class="payment-option-card" onclick="selectPaymentMethod('Bank Transfer', this)">
-              <i class="fa-solid fa-building-columns"></i>
-              <span>Bank Transfer</span>
-            </div>
-          </div>
+        <div class="form-group-neat" style="margin-bottom:18px;">
+          <label>Company / Organization Name (Optional)</label>
+          <input type="text" id="custCompany" class="input-neat" placeholder="e.g. Acme Corp / Contractor Name">
         </div>
 
-        <div id="paymentInstructions" style="background:rgba(16, 139, 102, 0.06); border:1px solid rgba(16, 139, 102, 0.2); border-radius:10px; padding:12px; margin-bottom:18px; font-size:0.85rem; color:#334155;">
-          <strong><i class="fa-solid fa-qrcode"></i> GCash:</strong>
-          <div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div>
-          <div>Account No.: <strong>09613698158</strong></div>
-        </div>
-
-        <button type="button" class="btn-checkout" style="width:100%; justify-content:center;" onclick="goToCheckoutReview()">
-          Review Order Details <i class="fa-solid fa-arrow-right"></i>
+        <button type="submit" class="btn-checkout" style="width:100%; justify-content:center; padding:13px; font-size:0.95rem;">
+          <i class="fa-solid fa-cloud-arrow-down"></i> Confirm &amp; Download Package(s)
         </button>
-      </div>
-
-      <!-- STEP 2: REVIEW DETAILS & ENTER PAYMENT REFERENCE -->
-      <div id="checkoutStep2" style="display:none;">
-        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:16px;">
-          <h4 style="font-size:0.95rem; font-weight:700; color:#0F172A; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
-            <i class="fa-solid fa-clipboard-check" style="color:var(--accent);"></i> Order &amp; Customer Review
-          </h4>
-          <div id="reviewOrderItems" style="font-size:0.85rem; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px;"></div>
-          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
-            <span style="color:var(--text-muted);">Customer:</span>
-            <strong id="reviewCustName" style="color:#0F172A;">-</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
-            <span style="color:var(--text-muted);">Delivery Email:</span>
-            <strong id="reviewCustEmail" style="color:#0F172A;">-</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
-            <span style="color:var(--text-muted);">Mobile No:</span>
-            <strong id="reviewCustPhone" style="color:#0F172A;">-</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
-            <span style="color:var(--text-muted);">Payment Channel:</span>
-            <strong id="reviewPaymentMethod" style="color:var(--accent);">-</strong>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.95rem; padding-top:8px; border-top:1px solid var(--border);">
-            <span style="font-weight:700;">Total Payable:</span>
-            <strong id="reviewOrderTotal" style="color:var(--accent); font-size:1.15rem;">₱0.00</strong>
-          </div>
-        </div>
-
-        <div style="background:rgba(16, 139, 102, 0.06); border:1px solid rgba(16, 139, 102, 0.2); border-radius:10px; padding:12px; margin-bottom:16px; font-size:0.85rem; color:#334155;" id="reviewPaymentInstructions">
-          <!-- Dynamically populated -->
-        </div>
-
-        <form onsubmit="handleProcessOrder(event)">
-          <div class="form-group-neat" style="margin-bottom:18px;">
-            <label style="display:flex; justify-content:space-between; align-items:center;">
-              <span><i class="fa-solid fa-receipt" style="color:var(--accent);"></i> Payment Reference / Ref No. *</span>
-              <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Required</span>
-            </label>
-            <input type="text" id="custPaymentRef" required class="input-neat" placeholder="e.g. 1029384756 (from GCash/Bank receipt)" style="border-color:var(--accent); background:#FFFFFF; font-weight:600;">
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
-              <i class="fa-solid fa-circle-info"></i> Please send exact payment via GCash / Bank Transfer, then paste the transaction Reference Number here for verification.
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: 1fr 2fr; gap:10px;">
-            <button type="button" class="btn-open-app" onclick="goToCheckoutStep1()" style="padding:12px; font-size:0.88rem;">
-              <i class="fa-solid fa-arrow-left"></i> Edit Details
-            </button>
-            <button type="submit" class="btn-checkout" style="padding:12px; font-size:0.88rem; justify-content:center;">
-              <i class="fa-solid fa-circle-check"></i> Place Order &amp; Verify
-            </button>
-          </div>
-        </form>
-      </div>
+      </form>
     </div>
   </div>
 
-  <!-- ORDER SUCCESS / PENDING VERIFICATION MODAL -->
+  <!-- DOWNLOAD SUCCESS / ACTIVATION KEY NOTICE MODAL -->
   <div class="modal-overlay" id="orderSuccessModal">
     <div class="modal-box" style="text-align:center;">
-      <div style="width:64px; height:64px; border-radius:50%; background:rgba(217, 119, 6, 0.12); border:1px solid #D97706; color:#D97706; display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 16px;">
-        <i class="fa-solid fa-hourglass-half"></i>
+      <div style="width:64px; height:64px; border-radius:50%; background:rgba(16, 139, 102, 0.12); border:1px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 16px;">
+        <i class="fa-solid fa-circle-check"></i>
       </div>
-      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">Payment Submitted — Awaiting Verification</h3>
-      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">
-        Thank you! We have received your order details and payment reference number. Your payment is currently being verified.
+      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">Download Started!</h3>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:18px;">
+        Your software package is now downloading to your browser. Please follow the instructions below to run and activate it.
       </p>
 
-      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:18px; text-align:left; margin-bottom:18px;">
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:16px; text-align:left; margin-bottom:18px;">
         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
-          <span style="color:var(--text-muted);">Reference Code:</span>
-          <strong id="successRefCode" style="font-family:monospace; color:var(--accent);">LEO-2026-9812</strong>
+          <span style="color:var(--text-muted);">Download Ref:</span>
+          <strong id="successRefCode" style="font-family:monospace; color:var(--accent);">LEO-DL-2026</strong>
         </div>
         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
-          <span style="color:var(--text-muted);">License Holder:</span>
+          <span style="color:var(--text-muted);">Licensed To:</span>
           <strong id="successCustomerName" style="color:#0F172A;">Client</strong>
         </div>
         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
-          <span style="color:var(--text-muted);">Payment Channel:</span>
-          <strong id="successPaymentMethod" style="color:#0F172A;">GCash</strong>
+          <span style="color:var(--text-muted);">Activation Status:</span>
+          <span class="badge-key-required" style="font-size:0.75rem;"><i class="fa-solid fa-key"></i> Key Required on Launch</span>
         </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
-          <span style="color:var(--text-muted);">Payment Ref No.:</span>
-          <strong id="successPaymentRef" style="color:var(--accent); font-family:monospace;">-</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:0.85rem; padding-top:8px; border-top:1px solid var(--border);">
-          <span style="color:var(--text-muted);">Delivery Status:</span>
-          <strong style="color:#D97706;"><i class="fa-solid fa-clock"></i> Pending Payment Verification</strong>
+        <div style="padding-top:8px; border-top:1px solid var(--border); font-size:0.82rem; color:#475569;" id="successDownloadedItems">
+          <!-- Populated dynamically -->
         </div>
       </div>
 
-      <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:12px; margin-bottom:20px; text-align:left; font-size:0.82rem; color:#1E40AF; line-height:1.5;">
-        <i class="fa-solid fa-circle-info" style="color:#3B82F6;"></i> Once your payment is confirmed (usually within 15–30 minutes), your application will be unlocked with 1-click <strong>Install App</strong> access directly inside your Account.
+      <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:10px; padding:12px; margin-bottom:18px; text-align:left; font-size:0.82rem; color:#92400E; line-height:1.5;">
+        <strong><i class="fa-solid fa-circle-info"></i> How to Activate:</strong>
+        <ol style="margin:6px 0 0; padding-left:20px;">
+          <li>Locate the downloaded file in your Downloads folder and double click to run.</li>
+          <li>When prompted, enter your <strong>App Key</strong> to activate full access.</li>
+          <li>To request or purchase your App Key, contact Emmanuel Notarte below.</li>
+        </ol>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <a id="btnSendReceiptProof" href="#" target="_blank" class="btn-checkout" style="text-decoration:none; justify-content:center; background:#0284C7;">
-          <i class="fa-solid fa-envelope"></i> Email Receipt Screenshot (E.Notarte@outlook.com)
+        <a id="btnSendReceiptProof" href="#" target="_blank" class="btn-checkout" style="text-decoration:none; justify-content:center; background:var(--accent);">
+          <i class="fa-solid fa-envelope"></i> Request App Key via Email (E.Notarte@outlook.com)
         </a>
         <a id="btnSendSmsProof" href="#" class="btn-open-app" style="text-decoration:none; justify-content:center;">
-          <i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> Send Receipt via SMS / Viber (09613698158)
+          <i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> Request Key via SMS / Viber (09613698158)
         </a>
         <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')" style="border:none; color:var(--text-muted); padding:8px;">
           Return to Store
@@ -2806,11 +2808,11 @@
         <div class="rsvp-modal-footer">
           <div>
             <div style="font-size:0.78rem; text-transform:uppercase; color:#64748B; font-weight:600;">Dedicated Wedding Web Suite</div>
-            <div style="font-size:1.45rem; font-weight:800; color:#108B66;">₱1,499 <span style="font-size:0.8rem; font-weight:normal; color:#64748B;">/ Event Lifetime License</span></div>
+            <div style="font-size:1.15rem; font-weight:800; color:#108B66;"><i class="fa-solid fa-key"></i> Key Required <span style="font-size:0.8rem; font-weight:normal; color:#64748B;">• View pricing in Live Demo</span></div>
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn-checkout" style="padding:10px 20px; font-size:0.9rem;"
-              onclick="addToCart('p-rsvp', 'RSVP (Wedding Web Suite)', 1499, 'Creative & Events', 'fa-heart'); closeModal('rsvpShowcaseModal');">
+              onclick="addToCart('p-rsvp', 'RSVP (Wedding Web Suite)', 0, 'Creative & Events', 'fa-heart'); closeModal('rsvpShowcaseModal');">
               <i class="fa-solid fa-cart-plus"></i> Add RSVP Suite to Cart
             </button>
             <button type="button" class="btn-hero-secondary" style="padding:10px 18px; font-size:0.9rem;"
@@ -3407,11 +3409,6 @@
       const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
       if (badge) badge.textContent = totalCount;
 
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-      const formattedTotal = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
-      if (subtotalEl) subtotalEl.textContent = formattedTotal;
-      if (totalEl) totalEl.textContent = formattedTotal;
-
       if (!list) return;
 
       if (cart.length === 0) {
@@ -3432,7 +3429,7 @@
           </div>
           <div class="cart-item-info">
             <div class="cart-item-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</div>
-            <div class="cart-item-meta">${escapeHtml(item.category || 'Software Module')} • ${item.editionLabel ? escapeHtml(item.editionLabel) : 'Single-PC License'}</div>
+            <div class="cart-item-meta">${escapeHtml(item.category || 'Software Module')} • ${item.editionLabel ? escapeHtml(item.editionLabel) : 'Standalone Edition'}</div>
             
             ${item.id === 'p-essh' ? `
               <div class="cart-edition-selector">
@@ -3454,16 +3451,10 @@
             ` : ''}
 
             <div class="cart-item-bottom">
-              <div class="cart-item-price">₱${(item.price * item.qty).toLocaleString()}</div>
-              <div class="cart-qty-ctrl">
-                <button type="button" class="cart-qty-btn" onclick="changeCartQty('${item.id}', -1)" title="Remove item (-)">
-                  <i class="fa-solid fa-minus"></i>
-                </button>
-                <span class="cart-qty-val">${item.qty}</span>
-                <button type="button" class="cart-qty-btn disabled" onclick="changeCartQty('${item.id}', 1)" title="Limit 1 license per module (+)">
-                  <i class="fa-solid fa-plus"></i>
-                </button>
-              </div>
+              <span class="badge-key-required"><i class="fa-solid fa-key"></i> Key Required</span>
+              <button type="button" class="btn-download-single" onclick="downloadSingleItemPackage('${item.id}')" title="Download installer package now">
+                <i class="fa-solid fa-download"></i> Download
+              </button>
             </div>
           </div>
           <button type="button" class="cart-item-delete" onclick="removeFromCart('${item.id}')" title="Delete from cart">
@@ -3473,32 +3464,59 @@
       `).join('');
     }
 
-    function openCheckoutModal() {
+    function findSlugByItemId(itemId) {
+      if (itemId === 'p-bundle') return 'bundle';
+      for (const [slug, mod] of Object.entries(DEPLOYED_MODULES)) {
+        if (mod.id === itemId) return slug;
+      }
+      return 'essh';
+    }
+
+    function downloadSingleItemPackage(itemId) {
+      const slug = findSlugByItemId(itemId);
+      const item = cart.find(i => i.id === itemId) || (DEPLOYED_MODULES[slug] ? { title: DEPLOYED_MODULES[slug].title } : { title: 'Software Package' });
+      downloadOfflinePackage(slug);
+      showToast(`Downloading "${item.title}". Note: Launching on PC requires an App Key.`, 'info');
+    }
+
+    function openDownloadModal() {
       if (cart.length === 0) {
-        showToast('Your cart is empty. Please add a product first.', 'info');
+        showToast('Your cart is empty. Please add a software module first.', 'info');
         return;
       }
       toggleCartDrawer(false);
-      goToCheckoutStep1();
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-      document.getElementById('modalCheckoutTotal').textContent = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
-      document.getElementById('modalCheckoutSummary').textContent = `${cart.length} unique item(s) selected`;
+      
+      const itemsListEl = document.getElementById('modalDownloadItemsList');
+      if (itemsListEl) {
+        itemsListEl.innerHTML = cart.map(item => `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding:4px 0; border-bottom:1px dashed #E2E8F0;">
+            <div>
+              <i class="fa-solid ${item.icon || 'fa-box'}" style="color:var(--accent); margin-right:6px;"></i>
+              <strong>${escapeHtml(item.title)}</strong>
+              ${item.editionLabel ? `<small style="color:var(--accent); margin-left:4px;">(${escapeHtml(item.editionLabel)})</small>` : ''}
+            </div>
+            <span style="font-size:0.75rem; color:#D97706; font-weight:600;"><i class="fa-solid fa-key"></i> Key Needed</span>
+          </div>
+        `).join('');
+      }
+
+      const user = getUserProfile();
+      if (user.name) document.getElementById('custName').value = user.name;
+      if (user.email) document.getElementById('custEmail').value = user.email;
+
       openModal('checkoutModal');
     }
 
-    function goToCheckoutStep1() {
-      const step1 = document.getElementById('checkoutStep1');
-      const step2 = document.getElementById('checkoutStep2');
-      const title = document.getElementById('checkoutModalTitle');
-      if (step1) step1.style.display = 'block';
-      if (step2) step2.style.display = 'none';
-      if (title) title.innerHTML = `<i class="fa-solid fa-credit-card" style="color:var(--accent);"></i> Complete Your Order (Step 1/2)`;
+    function openCheckoutModal() {
+      openDownloadModal();
     }
 
-    function goToCheckoutReview() {
+    function handleConfirmDownload(e) {
+      e.preventDefault();
       const name = document.getElementById('custName').value.trim();
       const email = document.getElementById('custEmail').value.trim();
       const phone = document.getElementById('custPhone')?.value.trim() || 'N/A';
+      const company = document.getElementById('custCompany')?.value.trim() || 'Individual';
 
       if (!name) {
         showToast('Please enter your full name.', 'warning');
@@ -3510,134 +3528,48 @@
         document.getElementById('custEmail').focus();
         return;
       }
-      if (!phone || phone === 'N/A') {
-        showToast('Please enter your mobile number.', 'warning');
-        document.getElementById('custPhone')?.focus();
-        return;
-      }
 
-      // Populate Step 2 review details
-      document.getElementById('reviewCustName').textContent = name;
-      document.getElementById('reviewCustEmail').textContent = email;
-      document.getElementById('reviewCustPhone').textContent = phone;
-      document.getElementById('reviewPaymentMethod').textContent = selectedPayment;
-
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-      const totalStr = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
-      document.getElementById('reviewOrderTotal').textContent = totalStr;
-
-      // Populate items list
-      const itemsContainer = document.getElementById('reviewOrderItems');
-      if (itemsContainer) {
-        itemsContainer.innerHTML = cart.map(item => `
-          <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.85rem;">
-            <div>
-              <span>${escapeHtml(item.title)} <small style="color:var(--text-muted);">x${item.qty}</small></span>
-              ${item.editionLabel ? `<div style="font-size:0.75rem; color:var(--accent); font-weight:600;"><i class="fa-solid ${item.edition === 'online' ? 'fa-globe' : 'fa-hard-drive'}"></i> ${escapeHtml(item.editionLabel)}</div>` : ''}
-            </div>
-            <strong>₱${(item.price * item.qty).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong>
-          </div>
-        `).join('');
-      }
-
-      // Populate review payment instructions
-      const payBox = document.getElementById('reviewPaymentInstructions');
-      if (payBox) {
-        if (selectedPayment === 'GCash') {
-          payBox.innerHTML = `
-            <strong><i class="fa-solid fa-qrcode"></i> Send <strong>${totalStr}</strong> via GCash:</strong>
-            <div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div>
-            <div>Account No.: <strong>09613698158</strong></div>
-          `;
-        } else {
-          payBox.innerHTML = `
-            <strong><i class="fa-solid fa-building-columns"></i> Send <strong>${totalStr}</strong> via Bank Transfer:</strong>
-            <div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div>
-            <div>Account No.: <strong>902 113 7389</strong></div>
-          `;
-        }
-      }
-
-      // Switch view to Step 2
-      document.getElementById('checkoutStep1').style.display = 'none';
-      document.getElementById('checkoutStep2').style.display = 'block';
-      document.getElementById('checkoutModalTitle').innerHTML = `<i class="fa-solid fa-clipboard-check" style="color:var(--accent);"></i> Review Details &amp; Payment (Step 2/2)`;
-      setTimeout(() => {
-        document.getElementById('custPaymentRef')?.focus();
-      }, 100);
-    }
-
-    function selectPaymentMethod(method, cardEl) {
-      selectedPayment = method;
-      document.querySelectorAll('.payment-option-card').forEach(c => c.classList.remove('active'));
-      if (cardEl) cardEl.classList.add('active');
-
-      const instr = document.getElementById('paymentInstructions');
-      if (method === 'GCash') {
-        instr.innerHTML = `<strong><i class="fa-solid fa-qrcode"></i> GCash:</strong><div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div><div>Account No.: <strong>09613698158</strong></div>`;
-      } else {
-        instr.innerHTML = `<strong><i class="fa-solid fa-building-columns"></i> Bank Transfer:</strong><div style="margin-top:4px;">Account Name: <strong>Emmanuel Notarte</strong></div><div>Account No.: <strong>902 113 7389</strong></div>`;
-      }
-    }
-
-    function handleProcessOrder(e) {
-      e.preventDefault();
-      const name = document.getElementById('custName').value.trim();
-      const email = document.getElementById('custEmail').value.trim();
-      const phone = document.getElementById('custPhone')?.value.trim() || 'N/A';
-      const paymentRef = document.getElementById('custPaymentRef').value.trim();
-
-      if (!paymentRef) {
-        showToast('Please enter your payment reference number.', 'warning');
-        document.getElementById('custPaymentRef').focus();
-        return;
-      }
-
-      const refCode = 'LEO-' + Date.now().toString().slice(-4) + '-' + Math.floor(Math.random() * 8999 + 1000);
-      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-      const totalStr = '₱' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 });
-      const itemsList = cart.map(i => `${i.title}${i.editionLabel ? ' [' + i.editionLabel + ']' : ''} (${i.qty}x)`).join(', ');
+      const refCode = 'LEO-DL-' + Date.now().toString().slice(-4) + '-' + Math.floor(Math.random() * 8999 + 1000);
+      const itemsList = cart.map(i => `${i.title}${i.editionLabel ? ' [' + i.editionLabel + ']' : ''}`).join(', ');
 
       document.getElementById('successRefCode').textContent = refCode;
-      document.getElementById('successCustomerName').textContent = name + ` (${email})`;
-      document.getElementById('successPaymentMethod').textContent = selectedPayment;
-      document.getElementById('successPaymentRef').textContent = paymentRef;
+      document.getElementById('successCustomerName').textContent = `${name} (${email})${company !== 'Individual' ? ' • ' + company : ''}`;
+      
+      const successItemsEl = document.getElementById('successDownloadedItems');
+      if (successItemsEl) {
+        successItemsEl.innerHTML = `<strong>Downloaded Apps:</strong> ${escapeHtml(itemsList)}`;
+      }
 
-      // Setup 1-click proof button (Email with pre-filled order receipt details)
       const proofBtn = document.getElementById('btnSendReceiptProof');
       if (proofBtn) {
-        const mailBody = encodeURIComponent(`Hi Emmanuel,\n\nI have placed an order on Leo WorkSuite:\n\nOrder Reference: ${refCode}\nItems: ${itemsList}\nTotal: ${totalStr}\nPayment Method: ${selectedPayment}\nPayment Ref No.: ${paymentRef}\nCustomer: ${name}\nContact: ${phone}\nEmail: ${email}\n\n[Please attach screenshot of your payment receipt here]\n\nThank you!`);
-        proofBtn.href = `mailto:E.Notarte@outlook.com?subject=${encodeURIComponent('Payment Receipt: ' + refCode + ' - ' + name)}&body=${mailBody}`;
+        const mailBody = encodeURIComponent(`Hi Emmanuel,\n\nI have downloaded software modules from Leo WorkSuite:\n\nDownload Reference: ${refCode}\nModules: ${itemsList}\nCustomer Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company}\n\nI would like to request / inquire about an App Activation Key for these modules.\n\nThank you!`);
+        proofBtn.href = `mailto:E.Notarte@outlook.com?subject=${encodeURIComponent('App Key Request: ' + refCode + ' - ' + name)}&body=${mailBody}`;
       }
 
       const smsBtn = document.getElementById('btnSendSmsProof');
       if (smsBtn) {
-        const smsBody = encodeURIComponent(`Hi Leo WorkSuite! I placed Order ${refCode} (${totalStr}) via ${selectedPayment}. My Ref No is: ${paymentRef}. Name: ${name}.`);
+        const smsBody = encodeURIComponent(`Hi Leo WorkSuite! I downloaded modules under Ref ${refCode} (${itemsList}). Name: ${name}. Requesting App Key details.`);
         smsBtn.href = `sms:09613698158?body=${smsBody}`;
       }
 
-      // Background email alert via FormSubmit to E.Notarte@outlook.com
       try {
         fetch('https://formsubmit.co/ajax/E.Notarte@outlook.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            _subject: `New Leo WorkSuite Order: ${refCode} - ${name} (${totalStr})`,
-            Order_Reference: refCode,
+            _subject: `New Software Download: ${refCode} - ${name} (${cart.length} modules)`,
+            Download_Reference: refCode,
             Customer_Name: name,
             Customer_Email: email,
             Customer_Phone: phone,
-            Payment_Method: selectedPayment,
-            Payment_Reference_Number: paymentRef,
-            Order_Total: totalStr,
-            Ordered_Items: itemsList,
-            Status: 'Awaiting Payment Verification',
-            Customer_Unlock_Link: `${window.location.origin}${window.location.pathname}?unlock=${refCode}`
+            Company: company,
+            Downloaded_Items: itemsList,
+            Status: 'Downloaded - Activation Key Required',
+            Download_Date: new Date().toLocaleString()
           })
         }).catch(() => {});
       } catch (err) {}
 
-      // Save order to history & update profile as Pending Verification
       try {
         const existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
         cart.forEach(item => {
@@ -3645,38 +3577,56 @@
             id: item.id,
             title: item.title,
             category: item.category,
-            price: item.price,
+            price: 0,
             edition: item.edition || null,
             editionLabel: item.editionLabel || null,
             refCode: refCode,
-            paymentRef: paymentRef,
-            paymentMethod: selectedPayment,
             date: new Date().toLocaleDateString(),
-            status: 'Pending Verification'
+            status: 'Downloaded (Key Required)'
           });
         });
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existingOrders));
-        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, email, phone }));
+        localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({ name, email, phone, company }));
         const navLabel = document.getElementById('navAccountLabel');
         if (navLabel) navLabel.textContent = name.split(' ')[0] || 'Account';
       } catch (err) {}
 
-      // Clear cart
+      const downloadCartItems = [...cart];
+      downloadCartItems.forEach((item, index) => {
+        setTimeout(() => {
+          const slug = findSlugByItemId(item.id);
+          downloadOfflinePackage(slug);
+        }, index * 400);
+      });
+
       cart = [];
       saveCart();
 
       closeModal('checkoutModal');
       openModal('orderSuccessModal');
-      showToast(`Order ${refCode} placed! Payment awaiting verification.`, 'info');
+      showToast(`Package download started! App Key required on launch.`, 'success');
     }
 
     function downloadOfflinePackage(productSlug) {
       const mod = DEPLOYED_MODULES[productSlug];
-      const filename = mod && mod.downloadFile ? mod.downloadFile : 'RII_ESSH_System_Package.html';
-      showToast(`Preparing offline package (${mod ? mod.title : 'Software'}) for direct download...`, 'info');
+      let filename = 'RII_ESSH_System_Package.html';
+      let downloadAs = mod ? `${mod.title.replace(/[^a-zA-Z0-9_-]/g, '_')}_Package.html` : 'Leo_WorkSuite_Package.html';
+
+      if (productSlug === 'recruitment' || (mod && mod.id === 'p-recruitment')) {
+        filename = 'Recruitment_Mgt_Package.html';
+        downloadAs = 'Recruitment_Mgt_Package.html';
+      } else if (productSlug === 'rsvp' || (mod && mod.id === 'p-rsvp')) {
+        filename = 'RSVP_Wedding_Web_Package.html';
+        downloadAs = 'RSVP_Wedding_Web_Package.html';
+      } else if (productSlug === 'essh' || (mod && mod.id === 'p-essh')) {
+        filename = 'RII_ESSH_System_Package.html';
+        downloadAs = 'RII_ESSH_System_Package.html';
+      }
+
+      showToast(`Downloading ${mod ? mod.title : 'Software Package'}... Remember to activate with your App Key.`, 'info');
       const a = document.createElement('a');
       a.href = filename;
-      a.download = filename;
+      a.download = downloadAs;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
