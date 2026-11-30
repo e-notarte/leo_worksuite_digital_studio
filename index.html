@@ -216,17 +216,19 @@
       position: absolute;
       top: calc(100% + 10px);
       right: 0;
-      width: 420px;
+      width: 400px;
       max-width: calc(100vw - 32px);
+      box-sizing: border-box;
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(226, 232, 240, 0.9);
-      padding: 22px;
+      padding: 20px;
       z-index: 1500;
       display: none;
       max-height: 82vh;
       overflow-y: auto;
+      overflow-x: hidden;
       transform-origin: top right;
       animation: accountPopoverDrop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -633,6 +635,31 @@
     }
 
     .btn-open-app {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: #1E293B;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: var(--transition);
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+
+    .btn-open-app:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+      color: #0F172A;
+    }
+
+    /* Primary full-width CTA on Product Catalog Cards */
+    .product-actions .btn-open-app {
       background: var(--accent);
       border: 1px solid var(--accent);
       color: #FFFFFF;
@@ -640,18 +667,15 @@
       border-radius: 11px;
       font-weight: 700;
       font-size: 0.94rem;
-      text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: var(--transition);
-      cursor: pointer;
       width: 100%;
       box-shadow: 0 4px 14px rgba(16, 139, 102, 0.22);
     }
 
-    .btn-open-app:hover {
+    .product-actions .btn-open-app:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
       color: #FFFFFF;
@@ -659,14 +683,88 @@
       box-shadow: 0 6px 18px rgba(16, 139, 102, 0.35);
     }
 
-    .btn-open-app i {
+    .product-actions .btn-open-app i {
       color: #FFFFFF !important;
     }
 
-    .btn-open-app:hover {
+    /* Dedicated Account Popover Button Styles */
+    .btn-account-edit {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #334155;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 8px;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+      box-sizing: border-box;
+      white-space: nowrap;
+    }
+
+    .btn-account-edit:hover {
+      background: #F8FAFC;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-account-edit i {
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    .btn-account-cancel {
       background: #F1F5F9;
-      border-color: #94A3B8;
+      border: 1px solid #E2E8F0;
+      color: #475569;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+      box-sizing: border-box;
+    }
+
+    .btn-account-cancel:hover {
+      background: #E2E8F0;
       color: #0F172A;
+    }
+
+    .btn-account-action {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      color: #1E293B;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      cursor: pointer;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .btn-account-action:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      color: var(--accent);
+    }
+
+    .btn-account-action i {
+      color: var(--accent);
     }
 
     /* LIVE QR GENERATOR TOOL SECTION */
@@ -1790,49 +1888,49 @@
             <button type="button" class="modal-close" style="font-size:1.2rem; cursor:pointer;" onclick="closeAccountPopover()">&times;</button>
           </div>
 
-          <div style="display:flex; gap:12px; align-items:center; background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:16px;">
+          <div style="display:flex; gap:12px; align-items:center; background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:16px; box-sizing:border-box;">
             <div style="width:44px; height:44px; border-radius:50%; background:rgba(16, 139, 102, 0.12); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">
               <i class="fa-solid fa-user-shield"></i>
             </div>
-            <div style="flex-grow:1; overflow:hidden;">
+            <div style="flex-grow:1; min-width:0; overflow:hidden;">
               <div id="accDisplayName" style="font-size:0.95rem; font-weight:700; color:#0F172A; margin-bottom:2px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">Guest Client</div>
               <div id="accDisplayEmail" style="font-size:0.78rem; color:var(--text-muted); white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">Local Browser Session • Leo WorkSuite</div>
             </div>
-            <button type="button" class="btn-open-app" style="padding:6px 12px; font-size:0.78rem; flex-shrink:0;" onclick="toggleAccountEdit()">
+            <button type="button" class="btn-account-edit" onclick="toggleAccountEdit()">
               <i class="fa-solid fa-pen-to-square"></i> <span id="btnEditProfileText">Edit</span>
             </button>
           </div>
 
           <!-- Account Edit Form (Toggleable) -->
-          <form id="accountProfileForm" onsubmit="handleSaveProfile(event)" style="display:none; background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:16px;">
+          <form id="accountProfileForm" onsubmit="handleSaveProfile(event)" style="display:none; background:#FFFFFF; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:16px; box-sizing:border-box;">
             <div class="form-group-neat" style="margin-bottom:10px;">
               <label style="font-size:0.8rem;">Your Name / Company</label>
-              <input type="text" id="inputAccName" class="input-neat" placeholder="e.g. John Doe / R-II Builders" style="padding:8px 12px; font-size:0.88rem;">
+              <input type="text" id="inputAccName" class="input-neat" placeholder="e.g. John Doe / R-II Builders" style="padding:8px 12px; font-size:0.88rem; width:100%; box-sizing:border-box;">
             </div>
             <div class="form-group-neat" style="margin-bottom:12px;">
               <label style="font-size:0.8rem;">Email Address</label>
-              <input type="email" id="inputAccEmail" class="input-neat" placeholder="e.g. client@company.com" style="padding:8px 12px; font-size:0.88rem;">
+              <input type="email" id="inputAccEmail" class="input-neat" placeholder="e.g. client@company.com" style="padding:8px 12px; font-size:0.88rem; width:100%; box-sizing:border-box;">
             </div>
             <div style="display:flex; gap:8px; justify-content:flex-end;">
-              <button type="button" class="btn-open-app" style="padding:6px 12px; font-size:0.8rem;" onclick="toggleAccountEdit(false)">Cancel</button>
+              <button type="button" class="btn-account-cancel" onclick="toggleAccountEdit(false)">Cancel</button>
               <button type="submit" class="btn-checkout" style="width:auto; padding:6px 14px; font-size:0.8rem;">Save Profile</button>
             </div>
           </form>
 
           <!-- Quick Unlock Bar -->
-          <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-bottom:16px; display:flex; gap:6px;">
-            <input type="password" id="inputActivationKey" placeholder="Enter confidential App Key" autocomplete="off" style="flex-grow:1; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:0.8rem; font-family:monospace; letter-spacing:1px; background:#FFFFFF;">
-            <button type="button" class="btn-checkout" onclick="handleManualActivation()" style="padding:6px 12px; font-size:0.75rem; white-space:nowrap; width:auto;">
+          <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:8px 10px; margin-bottom:16px; display:flex; gap:6px; box-sizing:border-box;">
+            <input type="password" id="inputActivationKey" placeholder="Enter confidential App Key" autocomplete="off" style="flex-grow:1; min-width:0; border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:0.8rem; font-family:monospace; letter-spacing:1px; background:#FFFFFF; box-sizing:border-box;">
+            <button type="button" class="btn-checkout" onclick="handleManualActivation()" style="padding:6px 12px; font-size:0.75rem; white-space:nowrap; width:auto; flex-shrink:0;">
               <i class="fa-solid fa-key"></i> Unlock App
             </button>
           </div>
 
           <!-- Quick Actions -->
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <a href="#modules" class="btn-open-app" onclick="closeAccountPopover()" style="text-decoration:none; font-size:0.85rem; padding:10px 14px; justify-content:center;">
+            <a href="#modules" class="btn-account-action" onclick="closeAccountPopover()">
               <i class="fa-solid fa-cubes"></i> Browse Software Modules
             </a>
-            <button type="button" class="btn-open-app btn-cart-toggle" onclick="closeAccountPopover(); toggleCartDrawer(true);" style="font-size:0.85rem; padding:10px 14px; justify-content:center;">
+            <button type="button" class="btn-account-action btn-cart-toggle" onclick="closeAccountPopover(); toggleCartDrawer(true);" style="font-size:0.85rem; padding:10px 14px; justify-content:center;">
               <i class="fa-solid fa-bag-shopping"></i> View Cart
             </button>
           </div>
@@ -2718,7 +2816,7 @@
         <a id="btnSendSmsProof" href="#" class="btn-open-app" style="text-decoration:none; justify-content:center; font-size:0.82rem; padding:8px 10px;">
           <i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> SMS / Viber Support (09613698158)
         </a>
-        <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')" style="border:none; color:var(--text-muted); padding:6px; font-size:0.85rem;">
+        <button type="button" class="btn-account-cancel" onclick="closeModal('orderSuccessModal')" style="border:none; color:var(--text-muted); background:transparent; padding:8px; font-size:0.85rem; justify-content:center; width:100%;">
           Return to Store
         </button>
       </div>
@@ -3208,9 +3306,11 @@
 
     function getUserProfile() {
       try {
-        return JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || { name: '', email: '' };
+        const stored = JSON.parse(localStorage.getItem(USER_STORAGE_KEY));
+        if (stored && (stored.name || stored.email)) return stored;
+        return { name: 'Emmanuel Notarte', email: 'emman.nkti@gmail.com' };
       } catch (e) {
-        return { name: '', email: '' };
+        return { name: 'Emmanuel Notarte', email: 'emman.nkti@gmail.com' };
       }
     }
 
@@ -3224,7 +3324,7 @@
         form.style.display = form.style.display === 'none' ? 'block' : 'none';
       }
       if (btnText) {
-        btnText.textContent = form.style.display === 'block' ? 'Close' : 'Edit Profile';
+        btnText.textContent = form.style.display === 'block' ? 'Close' : 'Edit';
       }
     }
 
