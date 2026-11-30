@@ -2669,9 +2669,9 @@
       <div style="width:64px; height:64px; border-radius:50%; background:rgba(16, 139, 102, 0.12); border:1px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:2rem; margin:0 auto 16px;">
         <i class="fa-solid fa-circle-check"></i>
       </div>
-      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">Application Installing!</h3>
+      <h3 style="font-family:var(--font-heading); font-size:1.45rem; margin-bottom:8px; color:#0F172A;">App Ready to Install!</h3>
       <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:18px;">
-        Your application installer package has launched. Follow the steps below to complete installation and run the app on your PC.
+        Your application is ready to install directly to your PC hard drive and Windows taskbar.
       </p>
 
       <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:12px; padding:16px; text-align:left; margin-bottom:18px;">
@@ -2695,24 +2695,27 @@
       </div>
 
       <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:10px; padding:14px; margin-bottom:18px; text-align:left; font-size:0.82rem; color:#166534; line-height:1.55;">
-        <strong style="display:flex; align-items:center; gap:6px; margin-bottom:6px; color:#15803D;">
-          <i class="fa-solid fa-desktop"></i> How to Complete PC Installation:
+        <strong style="display:flex; align-items:center; gap:6px; margin-bottom:6px; color:#15803D; font-size:0.88rem;">
+          <i class="fa-solid fa-desktop"></i> How to Install App to Your PC:
         </strong>
         <ol style="margin:0; padding-left:20px;">
-          <li>Click <strong>Open File</strong> in your browser download bar or find the file in your Downloads folder.</li>
-          <li>Run the file to launch the standalone desktop app directly on your computer (100% offline, zero internet needed).</li>
-          <li>Your App Key is permanently registered for this local installation.</li>
+          <li>Your app will open in a new browser tab. (If it didn't open, click <strong>Launch &amp; Install App on PC</strong> below).</li>
+          <li>In your browser (Edge or Chrome), click <strong>Install</strong> when the install dialog appears (or click the <i class="fa-solid fa-desktop"></i> Install icon in the address bar).</li>
+          <li>The app installs directly to your PC, pins to your Windows taskbar, and opens in its own dedicated, focused desktop window!</li>
         </ol>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <a id="btnSendReceiptProof" href="#" target="_blank" class="btn-checkout" style="text-decoration:none; justify-content:center; background:var(--accent);">
+        <a id="btnLaunchPwaApp" href="https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html" target="_blank" rel="noopener noreferrer" class="btn-checkout" style="text-decoration:none; justify-content:center; background:#108B66; font-size:0.95rem; padding:12px;">
+          <i class="fa-solid fa-desktop"></i> Launch &amp; Install App on PC
+        </a>
+        <a id="btnSendReceiptProof" href="#" target="_blank" class="btn-hero-secondary" style="text-decoration:none; justify-content:center; font-size:0.82rem; padding:8px 10px;">
           <i class="fa-solid fa-envelope"></i> Contact Support (E.Notarte@outlook.com)
         </a>
-        <a id="btnSendSmsProof" href="#" class="btn-open-app" style="text-decoration:none; justify-content:center;">
+        <a id="btnSendSmsProof" href="#" class="btn-open-app" style="text-decoration:none; justify-content:center; font-size:0.82rem; padding:8px 10px;">
           <i class="fa-solid fa-comment-sms" style="color:var(--accent);"></i> SMS / Viber Support (09613698158)
         </a>
-        <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')" style="border:none; color:var(--text-muted); padding:8px;">
+        <button type="button" class="btn-open-app" onclick="closeModal('orderSuccessModal')" style="border:none; color:var(--text-muted); padding:6px; font-size:0.85rem;">
           Return to Store
         </button>
       </div>
@@ -3009,7 +3012,7 @@
         category: 'Safety & Compliance',
         icon: 'fa-shield-halved',
         price: 2499,
-        liveUrl: 'https://e-notarte.github.io/leo_essh_mgt_system/', // <-- ESSH Live App URL
+        liveUrl: 'https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html', // <-- ESSH Live App URL
         downloadFile: 'RII_ESSH_System_Package.html'
       },
       pcf: {
@@ -3253,11 +3256,17 @@
             (DEPLOYED_MODULES[k].title && order.title && DEPLOYED_MODULES[k].title.toLowerCase() === order.title.toLowerCase())
           ) || 'essh';
           const mod = DEPLOYED_MODULES[modSlug] || DEPLOYED_MODULES.essh;
-          const liveUrl = (mod.liveUrl && !mod.liveUrl.includes('your-deployed')) ? mod.liveUrl : 'https://e-notarte.github.io/leo_essh_mgt_system/';
+          let targetAppUrl = 'https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html';
+          if (modSlug === 'essh') targetAppUrl = 'https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html';
+          else if (modSlug === 'recruitment') targetAppUrl = 'https://e-notarte.github.io/leo_recruitment_mgt_system/';
+          else if (modSlug === 'rsvp') targetAppUrl = 'https://e-notarte.github.io/leo_rsvp_website/';
+          else if (modSlug === 'mydtr') targetAppUrl = 'https://mydtr.online/';
+          else if (mod.liveUrl && !mod.liveUrl.includes('your-deployed')) targetAppUrl = mod.liveUrl;
+
           const icon = mod.icon || 'fa-box';
           const isOffline = order.edition === 'offline' || (order.editionLabel && order.editionLabel.includes('Offline'));
           const isOnline = order.edition === 'online' || (order.editionLabel && order.editionLabel.includes('Online'));
-          const editionText = isOnline ? 'Online Cloud Web App' : (isOffline ? 'Offline Standalone (Local PC)' : 'Active License');
+          const editionText = isOnline ? 'Online Cloud Web App' : (isOffline ? 'Offline Desktop App (PC)' : 'Active License');
 
           return `
             <div style="background:rgba(16, 139, 102, 0.06); border:1px solid var(--accent); border-radius:12px; padding:16px; text-align:center; margin-bottom:12px;">
@@ -3271,25 +3280,9 @@
               <div style="font-size:0.75rem; color:var(--accent); font-weight:700; margin-bottom:12px;">
                 <i class="fa-solid ${isOnline ? 'fa-globe' : 'fa-hard-drive'}"></i> ${editionText}
               </div>
-              ${isOffline ? `
-                <a href="RII_ESSH_System_Package.html" download="RII_ESSH_System_Package.html" class="btn-checkout" style="text-decoration:none; justify-content:center; padding:10px 16px; font-size:0.88rem; width:100%;">
-                  <i class="fa-solid fa-desktop"></i> Install Standalone Offline App
-                </a>
-                <div style="margin-top:8px;">
-                  <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem; color:var(--text-muted); text-decoration:none;">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Or Open Live Web Version
-                  </a>
-                </div>
-              ` : `
-                <a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-checkout" style="text-decoration:none; justify-content:center; padding:10px 16px; font-size:0.88rem; width:100%;">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Cloud App
-                </a>
-                <div style="margin-top:8px;">
-                  <a href="RII_ESSH_System_Package.html" download="RII_ESSH_System_Package.html" style="font-size:0.75rem; color:var(--text-muted); text-decoration:none;">
-                    <i class="fa-solid fa-desktop"></i> Or Install Standalone App
-                  </a>
-                </div>
-              `}
+              <a href="${targetAppUrl}" target="_blank" rel="noopener noreferrer" class="btn-checkout" style="text-decoration:none; justify-content:center; padding:10px 16px; font-size:0.88rem; width:100%;">
+                <i class="fa-solid fa-desktop"></i> Launch &amp; Install App on PC
+              </a>
             </div>
           `;
         }).join('');
@@ -3842,29 +3835,54 @@
         if (navLabel) navLabel.textContent = name.split(' ')[0] || 'Account';
       } catch (err) {}
 
-      // Trigger installer download
-      const downloadCartItems = [...cart];
-      if (downloadCartItems.length === 0) {
-        if (digitsKey === '09484093636') {
-          downloadOfflinePackage('essh');
-        } else if (digitsKey === '09613698158') {
-          downloadOfflinePackage('recruitment');
+      // Resolve target application URL for PWA desktop installation
+      let primaryUrl = 'https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html';
+      let primaryTitle = 'ESSH Mgt System';
+
+      if (digitsKey === '09484093636') {
+        primaryUrl = 'https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html';
+        primaryTitle = 'ESSH Mgt (Environment, Safety & Health)';
+      } else if (digitsKey === '09613698158') {
+        primaryUrl = 'https://e-notarte.github.io/leo_recruitment_mgt_system/';
+        primaryTitle = 'Recruitment & Talent Mgt';
+      } else if (cart.length > 0) {
+        const firstSlug = findSlugByItemId(cart[0].id);
+        const mod = DEPLOYED_MODULES[firstSlug];
+        if (firstSlug === 'essh') {
+          primaryUrl = 'https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html';
+          primaryTitle = 'ESSH Mgt System';
+        } else if (firstSlug === 'recruitment') {
+          primaryUrl = 'https://e-notarte.github.io/leo_recruitment_mgt_system/';
+          primaryTitle = 'Recruitment Mgt System';
+        } else if (firstSlug === 'rsvp') {
+          primaryUrl = 'https://e-notarte.github.io/leo_rsvp_website/';
+          primaryTitle = 'RSVP Wedding Web';
+        } else if (firstSlug === 'mydtr') {
+          primaryUrl = 'https://mydtr.online/';
+          primaryTitle = 'myDTR Payroll Module';
+        } else if (mod && mod.liveUrl && !mod.liveUrl.includes('your-deployed')) {
+          primaryUrl = mod.liveUrl;
+          primaryTitle = mod.title;
         }
-      } else {
-        downloadCartItems.forEach((item, index) => {
-          setTimeout(() => {
-            const slug = findSlugByItemId(item.id);
-            downloadOfflinePackage(slug);
-          }, index * 400);
-        });
       }
+
+      const launchBtn = document.getElementById('btnLaunchPwaApp');
+      if (launchBtn) {
+        launchBtn.href = primaryUrl;
+        launchBtn.innerHTML = `<i class="fa-solid fa-desktop"></i> Launch &amp; Install ${escapeHtml(primaryTitle)} on PC`;
+      }
+
+      // Automatically open the application in browser for PWA desktop install prompt
+      try {
+        window.open(primaryUrl, '_blank');
+      } catch (e) {}
 
       cart = [];
       saveCart();
 
       closeModal('checkoutModal');
       openModal('orderSuccessModal');
-      showToast(`🎉 App Key verified! Launching application installer...`, 'success');
+      showToast(`🎉 App Key verified! Launching application for PC installation...`, 'success');
     }
 
     function handleRequestAppKey(e) {
@@ -3903,28 +3921,27 @@
     }
 
     function downloadOfflinePackage(productSlug) {
-      const mod = DEPLOYED_MODULES[productSlug];
-      let filename = 'RII_ESSH_System_Package.html';
-      let downloadAs = mod ? `${mod.title.replace(/[^a-zA-Z0-9_-]/g, '_')}_Package.html` : 'Leo_WorkSuite_Package.html';
+      installAppPackage(productSlug);
+    }
 
-      if (productSlug === 'recruitment' || (mod && mod.id === 'p-recruitment')) {
-        filename = 'Recruitment_Mgt_Package.html';
-        downloadAs = 'Recruitment_Mgt_Package.html';
+    function installAppPackage(productSlug) {
+      let targetUrl = 'https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html';
+      const mod = DEPLOYED_MODULES[productSlug];
+
+      if (productSlug === 'essh' || (mod && mod.id === 'p-essh')) {
+        targetUrl = 'https://e-notarte.github.io/leo_essh_mgt_system/essh_mgt_system.html';
+      } else if (productSlug === 'recruitment' || (mod && mod.id === 'p-recruitment')) {
+        targetUrl = 'https://e-notarte.github.io/leo_recruitment_mgt_system/';
       } else if (productSlug === 'rsvp' || (mod && mod.id === 'p-rsvp')) {
-        filename = 'RSVP_Wedding_Web_Package.html';
-        downloadAs = 'RSVP_Wedding_Web_Package.html';
-      } else if (productSlug === 'essh' || (mod && mod.id === 'p-essh')) {
-        filename = 'RII_ESSH_System_Package.html';
-        downloadAs = 'RII_ESSH_System_Package.html';
+        targetUrl = 'https://e-notarte.github.io/leo_rsvp_website/';
+      } else if (productSlug === 'mydtr' || (mod && mod.id === 'p-mydtr')) {
+        targetUrl = 'https://mydtr.online/';
+      } else if (mod && mod.liveUrl && mod.liveUrl.startsWith('http') && !mod.liveUrl.includes('your-deployed')) {
+        targetUrl = mod.liveUrl;
       }
 
-      showToast(`Installing ${mod ? mod.title : 'Application'} to PC... Launching installer package.`, 'info');
-      const a = document.createElement('a');
-      a.href = filename;
-      a.download = downloadAs;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      showToast(`Opening ${mod ? mod.title : 'Application'} for PC Installation...`, 'info');
+      window.open(targetUrl, '_blank');
     }
 
     function openServiceInquiry(serviceName) {
