@@ -626,6 +626,17 @@
             </div>
 
             <div class="form-group">
+              <label style="display:flex; justify-content:space-between; align-items:center;">
+                <span>App Key to Assign</span>
+                <span id="officialKeyHint" style="font-size:0.72rem; color:var(--accent); font-weight:600;"><i class="fa-solid fa-key"></i> Official: 09484093636 (ESSH)</span>
+              </label>
+              <input type="text" id="genCustomKey" class="form-input" placeholder="e.g. 09484093636 (ESSH) or 09613698158 (Recruitment)" style="font-family:monospace; font-weight:600;">
+              <div style="font-size:0.73rem; color:var(--text-muted); margin-top:3px;">
+                Official App Keys: <code>09484093636</code> (ESSH Mgt) | <code>09613698158</code> (Recruitment Mgt)
+              </div>
+            </div>
+
+            <div class="form-group">
               <label>License Type</label>
               <select id="genTier" class="form-select">
                 <option value="Lifetime Single-PC License">Lifetime Single-PC License</option>
@@ -776,12 +787,21 @@
       if (orders.length === 0 && adminKeys.length === 0) {
         orders = [
           {
-            refCode: 'LEO-2305-9081',
+            refCode: '09484093636',
             title: 'ESSH Mgt (Environment, Safety & Health)',
             name: 'Emmanuel Notarte',
             email: 'emman.nkti@gmail.com',
+            phone: '09484093636',
+            date: '11/30/2026',
+            status: 'Verified & Active'
+          },
+          {
+            refCode: '09613698158',
+            title: 'Recruitment Mgt',
+            name: 'Emmanuel Notarte',
+            email: 'emman.nkti@gmail.com',
             phone: '09613698158',
-            date: '11/29/2026',
+            date: '11/30/2026',
             status: 'Verified & Active'
           },
           {
@@ -818,7 +838,7 @@
         } else if (s.includes('pending') || s.includes('request')) {
           pendingKeys++;
         }
-        if (r.refCode && r.refCode.startsWith('LEO-')) {
+        if (r.refCode && (r.refCode.startsWith('LEO-') || r.refCode === '09484093636' || r.refCode === '09613698158')) {
           generatedKeys++;
         }
       });
@@ -921,8 +941,19 @@
       const phone = document.getElementById('genPhone')?.value.trim() || '';
       const tier = document.getElementById('genTier').value;
 
-      const randomSuffix = Math.floor(Math.random() * 8999 + 1000) + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
-      const keyCode = 'LEO-2026-' + randomSuffix;
+      const customKeyInput = document.getElementById('genCustomKey')?.value.trim();
+      let keyCode = '';
+      if (customKeyInput) {
+        const cleanDigits = customKeyInput.replace(/[\s-]/g, '');
+        keyCode = cleanDigits.length === 11 ? cleanDigits : customKeyInput.toUpperCase();
+      } else if (moduleName.toLowerCase().includes('essh')) {
+        keyCode = '09484093636';
+      } else if (moduleName.toLowerCase().includes('recruitment')) {
+        keyCode = '09613698158';
+      } else {
+        const randomSuffix = Math.floor(Math.random() * 8999 + 1000) + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+        keyCode = 'LEO-2026-' + randomSuffix;
+      }
 
       try {
         let adminKeys = JSON.parse(localStorage.getItem(ADMIN_KEYS_KEY)) || [];
@@ -980,9 +1011,21 @@
           break;
         }
       }
+      const customInput = document.getElementById('genCustomKey');
+      const hintEl = document.getElementById('officialKeyHint');
+      if (moduleName.toLowerCase().includes('essh')) {
+        if (customInput) customInput.value = '09484093636';
+        if (hintEl) hintEl.innerHTML = '<i class="fa-solid fa-key"></i> Official: 09484093636 (ESSH)';
+      } else if (moduleName.toLowerCase().includes('recruitment')) {
+        if (customInput) customInput.value = '09613698158';
+        if (hintEl) hintEl.innerHTML = '<i class="fa-solid fa-key"></i> Official: 09613698158 (Recruitment)';
+      } else {
+        if (customInput) customInput.value = '';
+        if (hintEl) hintEl.innerHTML = '<i class="fa-solid fa-key"></i> Auto-Generate Unique Key';
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       document.getElementById('genName').focus();
-      showToast(`Form filled for ${name}. Click "Generate & Register Key".`, 'info');
+      showToast(`Form filled for ${name}. Review key and click "Generate & Register Key".`, 'info');
     }
 
     function markRecordActive(refCode) {
@@ -1104,6 +1147,24 @@
     // INITIALIZATION
     window.addEventListener('DOMContentLoaded', () => {
       initPinGate();
+
+      const genModEl = document.getElementById('genModule');
+      if (genModEl) {
+        genModEl.addEventListener('change', function() {
+          const customInput = document.getElementById('genCustomKey');
+          const hintEl = document.getElementById('officialKeyHint');
+          if (this.value.includes('ESSH')) {
+            if (customInput) customInput.value = '09484093636';
+            if (hintEl) hintEl.innerHTML = '<i class="fa-solid fa-key"></i> Official: 09484093636 (ESSH)';
+          } else if (this.value.includes('Recruitment')) {
+            if (customInput) customInput.value = '09613698158';
+            if (hintEl) hintEl.innerHTML = '<i class="fa-solid fa-key"></i> Official: 09613698158 (Recruitment)';
+          } else {
+            if (customInput) customInput.value = '';
+            if (hintEl) hintEl.innerHTML = '<i class="fa-solid fa-key"></i> Auto-Generate Unique Key';
+          }
+        });
+      }
     });
   </script>
 </body>
