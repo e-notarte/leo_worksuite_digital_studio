@@ -507,7 +507,7 @@
         </div>
         <div>
           <div class="metric-val" id="kpiTotalDownloads">0</div>
-          <div class="metric-lbl">Total App Downloads</div>
+          <div class="metric-lbl">Total App Installations</div>
         </div>
       </div>
 
@@ -652,7 +652,7 @@
 
             <div class="filter-tabs">
               <button class="filter-pill active" onclick="setTableFilter('all', this)">All Records</button>
-              <button class="filter-pill" onclick="setTableFilter('downloaded', this)">Downloads</button>
+              <button class="filter-pill" onclick="setTableFilter('downloaded', this)">App Installs</button>
               <button class="filter-pill" onclick="setTableFilter('pending', this)">Pending Keys</button>
               <button class="filter-pill" onclick="setTableFilter('active', this)">Active Keys</button>
             </div>
@@ -924,7 +924,7 @@
       document.getElementById('resultKeyCode').textContent = keyCode;
       document.getElementById('resultKeyMeta').textContent = `${tier} • ${name} (${moduleName})`;
       
-      const mailBody = encodeURIComponent(`Hi ${name},\n\nThank you for choosing Leo WorkSuite!\n\nHere is your official App Activation Key for ${moduleName}:\n\nApp Activation Key: ${keyCode}\nLicense Tier: ${tier}\nLicensed To: ${name} (${email})\n\nHow to Activate & Download:\n1. Open Leo WorkSuite Website: https://leoworksuiteanddigitalstudio.vercel.app\n2. Add your module to cart and click "Unlock with App Key to Download".\n3. Enter your App Key: ${keyCode}\n4. Your software installer will download immediately!\n\nIf you have any questions or require custom setup assistance, feel free to reply directly to this email.\n\nBest regards,\nEmmanuel Notarte\nLeo WorkSuite | Founder & Developer\nMobile / Viber: 09613698158\nEmail: E.Notarte@outlook.com`);
+      const mailBody = encodeURIComponent(`Hi ${name},\n\nThank you for choosing Leo WorkSuite!\n\nHere is your official App Activation Key for ${moduleName}:\n\nApp Activation Key: ${keyCode}\nLicense Tier: ${tier}\nLicensed To: ${name} (${email})\n\nHow to Activate & Install App:\n1. Open Leo WorkSuite Website: https://leoworksuiteanddigitalstudio.vercel.app\n2. Add your module to cart and click "Unlock with App Key to Install App".\n3. Enter your App Key: ${keyCode}\n4. Your application will launch immediately to run on your PC!\n\nIf you have any questions or require custom setup assistance, feel free to reply directly to this email.\n\nBest regards,\nEmmanuel Notarte\nLeo WorkSuite | Founder & Developer\nMobile / Viber: 09613698158\nEmail: E.Notarte@outlook.com`);
       document.getElementById('btnMailKey').href = `mailto:${email}?subject=${encodeURIComponent('Your Leo WorkSuite App Key: ' + keyCode)}&body=${mailBody}`;
 
       if (phone) {
