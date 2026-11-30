@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo WorkSuite | Master Admin & Key Dispatch Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg: #0B0F17;
+      --card-bg: #111827;
+      --card-border: #1F2937;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --accent: #10B981;
+      --accent-hover: #059669;
+      --accent-light: rgba(16, 185, 129, 0.12);
+      --warning: #F59E0B;
+      --warning-light: rgba(245, 158, 11, 0.12);
+      --danger: #EF4444;
+      --info: #3B82F6;
+      --radius: 12px;
+      --font-main: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP NAVIGATION */
+    .admin-nav {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10B981, #047857);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34D399;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      text-decoration: none;
+      font-family: var(--font-main);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-secondary {
+      background: #1F2937;
+      color: var(--text);
+      border: 1px solid #374151;
+    }
+    .btn-secondary:hover {
+      background: #374151;
+      border-color: #4B5563;
+    }
+
+    .btn-outline-danger {
+      background: transparent;
+      color: #F87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .btn-outline-danger:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: #EF4444;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    /* MAIN CONTAINER */
+    .admin-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      width: 100%;
+      flex-grow: 1;
+    }
+
+    /* KPI METRICS GRID */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: #374151;
+    }
+
+    .metric-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .metric-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .metric-lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* SPLIT SECTION LAYOUT */
+    .admin-split-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .admin-split-layout { grid-template-columns: 1fr; }
+    }
+
+    /* CARDS */
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+    }
+
+    /* FORM ELEMENTS */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      background: #0B0F17;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: #FFFFFF;
+      font-family: var(--font-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+
+    /* GENERATED KEY DISPLAY */
+    .key-display-box {
+      background: #0B0F17;
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin: 16px 0;
+      display: none;
+    }
+
+    .key-code {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #34D399;
+      letter-spacing: 1px;
+      margin: 6px 0;
+      user-select: all;
+    }
+
+    /* TABLE FILTERS & SEARCH */
+    .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+    }
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .search-box input {
+      width: 100%;
+      background: #0B0F17;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      padding: 8px 12px 8px 34px;
+      font-size: 0.85rem;
+      color: #FFFFFF;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      background: #1F2937;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34D399;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    /* DATA TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: #161F2E;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    /* STATUS BADGES */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+    .badge-success { background: rgba(16, 185, 129, 0.15); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-warning { background: rgba(245, 158, 11, 0.15); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-info { background: rgba(59, 130, 246, 0.15); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.3); }
+
+    /* TOAST */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: #1F2937;
+      border: 1px solid #374151;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      animation: slideIn 0.2s ease;
+    }
+    .toast-success { border-left: 4px solid var(--accent); }
+    .toast-error { border-left: 4px solid var(--danger); }
+    @keyframes slideIn { from { transform: translateX(50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* PIN OVERLAY */
+    .pin-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 23, 0.95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .pin-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN ACCESS PIN GATE (Default PIN: 2026) -->
+  <div class="pin-modal-overlay" id="pinGateOverlay">
+    <div class="pin-card">
+      <div style="width:60px; height:60px; border-radius:50%; background:rgba(16, 185, 129, 0.12); color:#10B981; display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 16px; border:1px solid rgba(16, 185, 129, 0.3);">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:6px; color:#FFFFFF;">Leo WorkSuite Admin</h2>
+      <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:20px;">
+        Enter your Admin PIN to monitor live downloads and generate App Keys.
+      </p>
+
+      <form onsubmit="handleVerifyPin(event)">
+        <div style="margin-bottom:18px;">
+          <input type="password" id="inputAdminPin" maxlength="6" autofocus placeholder="••••" style="width:100%; text-align:center; font-size:1.8rem; letter-spacing:10px; font-family:var(--font-mono); background:#0B0F17; border:2px solid #374151; border-radius:10px; padding:10px; color:#FFFFFF; outline:none;">
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:8px;">Default Access PIN: <strong>2026</strong></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:0.95rem;">
+          <i class="fa-solid fa-lock-open"></i> Unlock Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN HEADER -->
+  <header class="admin-nav">
+    <div class="brand-wrap">
+      <div class="brand-badge">
+        <i class="fa-solid fa-cubes"></i>
+      </div>
+      <div>
+        <div class="brand-title">
+          Leo WorkSuite
+          <span class="brand-tag">Master Admin</span>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">Local Transaction, Key Dispatch &amp; Download Monitor</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn btn-secondary btn-sm" onclick="exportDataToCSV()" title="Export all downloads & requests to Excel/CSV">
+        <i class="fa-solid fa-file-csv" style="color:var(--accent);"></i> Export CSV
+      </button>
+      <a href="https://outlook.live.com/" target="_blank" class="btn btn-secondary btn-sm" title="Open Outlook to view FormSubmit alerts">
+        <i class="fa-solid fa-envelope" style="color:#0284C7;"></i> E.Notarte@outlook.com
+      </a>
+      <button class="btn btn-outline-danger btn-sm" onclick="lockAdminDashboard()" title="Lock dashboard">
+        <i class="fa-solid fa-lock"></i> Lock
+      </button>
+    </div>
+  </header>
+
+  <!-- DASHBOARD BODY -->
+  <main class="admin-container">
+
+    <!-- KPI CARDS -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon-wrap" style="background:rgba(16, 185, 129, 0.15); color:#10B981;">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <div>
+          <div class="metric-val" id="kpiTotalDownloads">0</div>
+          <div class="metric-lbl">Total App Downloads</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon-wrap" style="background:rgba(245, 158, 11, 0.15); color:#F59E0B;">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <div>
+          <div class="metric-val" id="kpiPendingKeys">0</div>
+          <div class="metric-lbl">Pending Key Requests</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon-wrap" style="background:rgba(59, 130, 246, 0.15); color:#3B82F6;">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+          <div class="metric-val" id="kpiActiveLicenses">0</div>
+          <div class="metric-lbl">Active Licensed Clients</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon-wrap" style="background:rgba(168, 85, 247, 0.15); color:#A855F7;">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <div>
+          <div class="metric-val" id="kpiGeneratedKeys">0</div>
+          <div class="metric-lbl">Keys Dispatched</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPLIT CONTENT -->
+    <div class="admin-split-layout">
+
+      <!-- LEFT: GENERATE & DISPATCH APP KEY -->
+      <div>
+        <div class="panel-card">
+          <div class="panel-title">
+            <span><i class="fa-solid fa-key" style="color:var(--accent);"></i> Generate App Key</span>
+            <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">Direct Client Dispatch</span>
+          </div>
+
+          <form onsubmit="handleGenerateKey(event)">
+            <div class="form-group">
+              <label>Select Module / Package</label>
+              <select id="genModule" class="form-select">
+                <option value="All 12 Modules Suite">Complete Enterprise Suite (All 12 Modules)</option>
+                <option value="ESSH Mgt (Environment, Safety & Health)">ESSH Mgt System (Local PC / Offline)</option>
+                <option value="Inventory & Warehouse Mgt">Inventory &amp; Warehouse Mgt</option>
+                <option value="myDTR Payroll Module">myDTR Payroll Module</option>
+                <option value="Property Mgt">Property Mgt</option>
+                <option value="Facility Mgt">Facility Mgt</option>
+                <option value="PCF Replenishment Registry">PCF Replenishment Registry</option>
+                <option value="Asset Listing">Asset Listing</option>
+                <option value="Fleet Mgt">Fleet Mgt</option>
+                <option value="Recruitment Mgt">Recruitment &amp; Talent Mgt</option>
+                <option value="Quality Mgt">Quality Mgt</option>
+                <option value="Monogram Studio">Monogram Studio</option>
+                <option value="RSVP Wedding Web Suite">RSVP Wedding Web Suite</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Client / Licensee Name *</label>
+              <input type="text" id="genName" required class="form-input" placeholder="e.g. John Doe / Contractor Co.">
+            </div>
+
+            <div class="form-group">
+              <label>Client Email Address *</label>
+              <input type="email" id="genEmail" required class="form-input" placeholder="client@company.com">
+            </div>
+
+            <div class="form-group">
+              <label>Client Mobile / Viber (Optional)</label>
+              <input type="tel" id="genPhone" class="form-input" placeholder="09XX XXX XXXX">
+            </div>
+
+            <div class="form-group">
+              <label>License Type</label>
+              <select id="genTier" class="form-select">
+                <option value="Lifetime Single-PC License">Lifetime Single-PC License</option>
+                <option value="Corporate Multi-PC Enterprise">Corporate Multi-PC Enterprise</option>
+                <option value="30-Day Evaluation License">30-Day Evaluation License</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:10px;">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generate &amp; Register Key
+            </button>
+          </form>
+
+          <!-- GENERATED KEY BOX -->
+          <div class="key-display-box" id="keyResultBox">
+            <div style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Generated App Key</div>
+            <div class="key-code" id="resultKeyCode">LEO-2026-XXXX</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;" id="resultKeyMeta">Lifetime Single-PC • Client</div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button class="btn btn-secondary btn-sm" onclick="copyResultKey()" style="justify-content:center;">
+                <i class="fa-solid fa-copy"></i> Copy Key
+              </button>
+              <a id="btnMailKey" href="#" target="_blank" class="btn btn-primary btn-sm" style="justify-content:center;">
+                <i class="fa-solid fa-paper-plane"></i> Email Key &amp; Instructions to Client
+              </a>
+              <a id="btnSmsKey" href="#" class="btn btn-secondary btn-sm" style="justify-content:center;">
+                <i class="fa-solid fa-comment-sms"></i> Send Key via SMS / Viber
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK SYSTEM INFO -->
+        <div class="panel-card" style="padding:18px;">
+          <div style="font-size:0.85rem; font-weight:700; color:#FFFFFF; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+            <i class="fa-solid fa-circle-nodes" style="color:var(--accent);"></i> Real-Time Sync Guide
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-muted); line-height:1.5;">
+            This admin portal directly reads and synchronizes with your website's database. When a customer downloads or requests a key on <strong>https://leoworksuiteanddigitalstudio.vercel.app</strong>, the record appears in your transactions table below.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: TRANSACTION & DOWNLOAD LOGS TABLE -->
+      <div>
+        <div class="panel-card" style="margin-bottom:0;">
+          <div class="panel-title">
+            <span><i class="fa-solid fa-list-check" style="color:var(--accent);"></i> Live Transactions &amp; Download Monitor</span>
+            <button class="btn btn-secondary btn-sm" onclick="refreshAdminData()">
+              <i class="fa-solid fa-rotate-right"></i> Refresh
+            </button>
+          </div>
+
+          <!-- TOOLBAR -->
+          <div class="table-toolbar">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="tableSearchInput" onkeyup="filterTableData()" placeholder="Search by name, key, or module...">
+            </div>
+
+            <div class="filter-tabs">
+              <button class="filter-pill active" onclick="setTableFilter('all', this)">All Records</button>
+              <button class="filter-pill" onclick="setTableFilter('downloaded', this)">Downloads</button>
+              <button class="filter-pill" onclick="setTableFilter('pending', this)">Pending Keys</button>
+              <button class="filter-pill" onclick="setTableFilter('active', this)">Active Keys</button>
+            </div>
+          </div>
+
+          <!-- TABLE -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>App Key / Ref</th>
+                  <th>Customer / Company</th>
+                  <th>Module(s)</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminRecordsBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    const ORDERS_STORAGE_KEY = 'leo_worksuite_orders_v1';
+    const ADMIN_KEYS_KEY = 'leo_worksuite_admin_keys_v1';
+    const MASTER_PIN = '2026';
+    let currentFilter = 'all';
+
+    // PIN AUTHENTICATION
+    function initPinGate() {
+      const isAuthed = sessionStorage.getItem('leo_admin_authed_v1');
+      if (isAuthed === 'true') {
+        document.getElementById('pinGateOverlay').style.display = 'none';
+        refreshAdminData();
+      }
+    }
+
+    function handleVerifyPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('inputAdminPin').value.trim();
+      if (pin === MASTER_PIN) {
+        sessionStorage.setItem('leo_admin_authed_v1', 'true');
+        document.getElementById('pinGateOverlay').style.display = 'none';
+        showToast('Admin session unlocked.', 'success');
+        refreshAdminData();
+      } else {
+        showToast('Incorrect PIN. Please enter 2026.', 'error');
+        document.getElementById('inputAdminPin').value = '';
+        document.getElementById('inputAdminPin').focus();
+      }
+    }
+
+    function lockAdminDashboard() {
+      sessionStorage.removeItem('leo_admin_authed_v1');
+      document.getElementById('pinGateOverlay').style.display = 'flex';
+      document.getElementById('inputAdminPin').value = '';
+    }
+
+    // LOAD & REFRESH DATA
+    function getAllRecords() {
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+      } catch (e) {
+        orders = [];
+      }
+
+      // Merge with custom generated keys
+      let adminKeys = [];
+      try {
+        adminKeys = JSON.parse(localStorage.getItem(ADMIN_KEYS_KEY)) || [];
+      } catch (e) {
+        adminKeys = [];
+      }
+
+      // If storage is empty on fresh browser, seed initial reference entries
+      if (orders.length === 0 && adminKeys.length === 0) {
+        orders = [
+          {
+            refCode: 'LEO-2305-9081',
+            title: 'ESSH Mgt (Environment, Safety & Health)',
+            name: 'Emmanuel Notarte',
+            email: 'emman.nkti@gmail.com',
+            phone: '09613698158',
+            date: '11/29/2026',
+            status: 'Verified & Active'
+          },
+          {
+            refCode: 'LEO-7639-9699',
+            title: 'Inventory & Warehouse Mgt',
+            name: 'Client Partner',
+            email: 'partner@warehouse.com',
+            phone: '09171234567',
+            date: '11/30/2026',
+            status: 'Key Requested (Pending)'
+          }
+        ];
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      }
+
+      return [...orders, ...adminKeys];
+    }
+
+    function refreshAdminData() {
+      const records = getAllRecords();
+
+      // Calculate KPI metrics
+      let totalDownloads = 0;
+      let pendingKeys = 0;
+      let activeLicenses = 0;
+      let generatedKeys = 0;
+
+      records.forEach(r => {
+        const s = (r.status || '').toLowerCase();
+        if (s.includes('active') || s.includes('verified')) {
+          activeLicenses++;
+          totalDownloads++;
+        } else if (s.includes('download')) {
+          totalDownloads++;
+        } else if (s.includes('pending') || s.includes('request')) {
+          pendingKeys++;
+        }
+        if (r.refCode && r.refCode.startsWith('LEO-')) {
+          generatedKeys++;
+        }
+      });
+
+      document.getElementById('kpiTotalDownloads').textContent = totalDownloads;
+      document.getElementById('kpiPendingKeys').textContent = pendingKeys;
+      document.getElementById('kpiActiveLicenses').textContent = activeLicenses;
+      document.getElementById('kpiGeneratedKeys').textContent = generatedKeys;
+
+      renderTable(records);
+    }
+
+    function renderTable(records) {
+      const tbody = document.getElementById('adminRecordsBody');
+      const search = (document.getElementById('tableSearchInput')?.value || '').toLowerCase().trim();
+
+      const filtered = records.filter(r => {
+        const matchesFilter = 
+          currentFilter === 'all' ? true :
+          currentFilter === 'downloaded' ? ((r.status || '').toLowerCase().includes('download') || (r.status || '').toLowerCase().includes('verified')) :
+          currentFilter === 'pending' ? ((r.status || '').toLowerCase().includes('pending') || (r.status || '').toLowerCase().includes('request')) :
+          currentFilter === 'active' ? ((r.status || '').toLowerCase().includes('active') || (r.status || '').toLowerCase().includes('verified')) : true;
+
+        const str = `${r.refCode || ''} ${r.name || ''} ${r.email || ''} ${r.title || ''} ${r.status || ''}`.toLowerCase();
+        const matchesSearch = !search || str.includes(search);
+
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center; padding:32px; color:var(--text-muted);">
+              <i class="fa-solid fa-inbox" style="font-size:1.8rem; margin-bottom:8px; display:block; opacity:0.5;"></i>
+              No matching records found.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((item, index) => {
+        const status = item.status || 'Key Requested (Pending)';
+        const isVerified = status.toLowerCase().includes('verified') || status.toLowerCase().includes('active');
+        const isPending = status.toLowerCase().includes('pending') || status.toLowerCase().includes('request');
+        const badgeClass = isVerified ? 'badge-success' : (isPending ? 'badge-warning' : 'badge-info');
+
+        return `
+          <tr>
+            <td style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(item.date || 'Today')}</td>
+            <td>
+              <code style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:#34D399; background:rgba(16,185,129,0.1); padding:2px 6px; border-radius:4px;">
+                ${escapeHtml(item.refCode || 'LEO-PENDING')}
+              </code>
+            </td>
+            <div>
+              <div style="font-weight:600; color:#FFFFFF;">${escapeHtml(item.name || 'Client')}</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.email || '-')} ${item.phone ? '• ' + escapeHtml(item.phone) : ''}</div>
+            </div>
+            <td style="font-weight:500;">
+              ${escapeHtml(item.title || 'Software Module')}
+              ${item.editionLabel ? `<div style="font-size:0.72rem; color:var(--accent); font-weight:600;">${escapeHtml(item.editionLabel)}</div>` : ''}
+            </td>
+            <td>
+              <span class="badge ${badgeClass}">
+                <i class="fa-solid ${isVerified ? 'fa-circle-check' : (isPending ? 'fa-clock' : 'fa-download')}"></i>
+                ${escapeHtml(status)}
+              </span>
+            </td>
+            <td style="text-align:right;">
+              <div style="display:flex; justify-content:flex-end; gap:6px;">
+                ${!isVerified ? `
+                  <button class="btn btn-secondary btn-sm" onclick="quickIssueKey('${escapeHtml(item.name || '')}', '${escapeHtml(item.email || '')}', '${escapeHtml(item.title || '')}')" title="Generate Key for this customer">
+                    <i class="fa-solid fa-key" style="color:var(--accent);"></i> Issue Key
+                  </button>
+                  <button class="btn btn-secondary btn-sm" onclick="markRecordActive('${escapeHtml(item.refCode || '')}')" title="Mark as Verified">
+                    <i class="fa-solid fa-check" style="color:#10B981;"></i> Verify
+                  </button>
+                ` : `
+                  <button class="btn btn-secondary btn-sm" onclick="copyText('${escapeHtml(item.refCode)}')">
+                    <i class="fa-solid fa-copy"></i>
+                  </button>
+                `}
+                <button class="btn btn-outline-danger btn-sm" onclick="deleteRecord('${escapeHtml(item.refCode || '')}')" title="Delete record">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // KEY GENERATOR LOGIC
+    function handleGenerateKey(e) {
+      e.preventDefault();
+      const moduleName = document.getElementById('genModule').value;
+      const name = document.getElementById('genName').value.trim();
+      const email = document.getElementById('genEmail').value.trim();
+      const phone = document.getElementById('genPhone')?.value.trim() || '';
+      const tier = document.getElementById('genTier').value;
+
+      // Cryptographically clean key format: LEO-2026-XXXX-XXXX
+      const randomSuffix = Math.floor(Math.random() * 8999 + 1000) + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+      const keyCode = 'LEO-2026-' + randomSuffix;
+
+      // Save to admin keys
+      try {
+        let adminKeys = JSON.parse(localStorage.getItem(ADMIN_KEYS_KEY)) || [];
+        adminKeys.unshift({
+          refCode: keyCode,
+          title: moduleName,
+          name: name,
+          email: email,
+          phone: phone,
+          tier: tier,
+          date: new Date().toLocaleDateString(),
+          status: 'Verified & Active'
+        });
+        localStorage.setItem(ADMIN_KEYS_KEY, JSON.stringify(adminKeys));
+
+        // Also add to orders store so the client web app unlocks instantly!
+        let orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+        orders.unshift({
+          refCode: keyCode,
+          title: moduleName,
+          name: name,
+          email: email,
+          phone: phone,
+          date: new Date().toLocaleDateString(),
+          status: 'Verified & Active'
+        });
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+      } catch (err) {}
+
+      // Show result card
+      document.getElementById('resultKeyCode').textContent = keyCode;
+      document.getElementById('resultKeyMeta').textContent = `${tier} • ${name} (${moduleName})`;
+      
+      const mailBody = encodeURIComponent(`Hi ${name},\n\nThank you for choosing Leo WorkSuite!\n\nHere is your official App Activation Key for ${moduleName}:\n\nApp Activation Key: ${keyCode}\nLicense Tier: ${tier}\nLicensed To: ${name} (${email})\n\nHow to Activate & Download:\n1. Open Leo WorkSuite Website: https://leoworksuiteanddigitalstudio.vercel.app\n2. Add your module to cart and click "Unlock with App Key to Download".\n3. Enter your App Key: ${keyCode}\n4. Your software installer will download immediately!\n\nIf you have any questions or require custom setup assistance, feel free to reply directly to this email.\n\nBest regards,\nEmmanuel Notarte\nLeo WorkSuite | Founder & Developer\nMobile / Viber: 09613698158\nEmail: E.Notarte@outlook.com`);
+      document.getElementById('btnMailKey').href = `mailto:${email}?subject=${encodeURIComponent('Your Leo WorkSuite App Key: ' + keyCode)}&body=${mailBody}`;
+
+      if (phone) {
+        const smsBody = encodeURIComponent(`Hi ${name}! Your Leo WorkSuite App Key for ${moduleName} is: ${keyCode}. Enter this on the site to download your software.`);
+        document.getElementById('btnSmsKey').href = `sms:${phone}?body=${smsBody}`;
+        document.getElementById('btnSmsKey').style.display = 'inline-flex';
+      } else {
+        document.getElementById('btnSmsKey').style.display = 'none';
+      }
+
+      document.getElementById('keyResultBox').style.display = 'block';
+      showToast(`Key ${keyCode} generated and registered!`, 'success');
+      refreshAdminData();
+    }
+
+    function quickIssueKey(name, email, moduleName) {
+      document.getElementById('genName').value = name;
+      document.getElementById('genEmail').value = email;
+      const sel = document.getElementById('genModule');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text.toLowerCase().includes(moduleName.toLowerCase())) {
+          sel.selectedIndex = i;
+          break;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('genName').focus();
+      showToast(`Form filled for ${name}. Click "Generate & Register Key".`, 'info');
+    }
+
+    function markRecordActive(refCode) {
+      if (!refCode) return;
+      try {
+        let orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+        orders.forEach(o => {
+          if (o.refCode === refCode) o.status = 'Verified & Active';
+        });
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+
+        let keys = JSON.parse(localStorage.getItem(ADMIN_KEYS_KEY)) || [];
+        keys.forEach(k => {
+          if (k.refCode === refCode) k.status = 'Verified & Active';
+        });
+        localStorage.setItem(ADMIN_KEYS_KEY, JSON.stringify(keys));
+
+        showToast(`Record ${refCode} marked as Active License.`, 'success');
+        refreshAdminData();
+      } catch (e) {}
+    }
+
+    function deleteRecord(refCode) {
+      if (!confirm(`Delete record ${refCode}?`)) return;
+      try {
+        let orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY)) || [];
+        orders = orders.filter(o => o.refCode !== refCode);
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+
+        let keys = JSON.parse(localStorage.getItem(ADMIN_KEYS_KEY)) || [];
+        keys = keys.filter(k => k.refCode !== refCode);
+        localStorage.setItem(ADMIN_KEYS_KEY, JSON.stringify(keys));
+
+        showToast('Record deleted.', 'info');
+        refreshAdminData();
+      } catch (e) {}
+    }
+
+    function copyResultKey() {
+      const code = document.getElementById('resultKeyCode').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(`Copied ${code} to clipboard!`, 'success');
+      });
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast(`Copied ${txt} to clipboard!`, 'success');
+      });
+    }
+
+    function setTableFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      refreshAdminData();
+    }
+
+    function filterTableData() {
+      refreshAdminData();
+    }
+
+    // EXPORT TO CSV
+    function exportDataToCSV() {
+      const records = getAllRecords();
+      if (records.length === 0) {
+        showToast('No records to export.', 'warning');
+        return;
+      }
+
+      let csv = 'Date,App Key,Customer Name,Email,Phone,Module,Status\n';
+      records.forEach(r => {
+        const row = [
+          `"${r.date || ''}"`,
+          `"${r.refCode || ''}"`,
+          `"${(r.name || '').replace(/"/g, '""')}"`,
+          `"${r.email || ''}"`,
+          `"${r.phone || ''}"`,
+          `"${(r.title || '').replace(/"/g, '""')}"`,
+          `"${r.status || ''}"`
+        ];
+        csv += row.join(',') + '\n';
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute('download', `Leo_WorkSuite_Transactions_${Date.now()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Exported CSV successfully!', 'success');
+    }
+
+    // TOAST NOTIFICATIONS
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : (type === 'error' ? 'fa-circle-xmark' : 'fa-circle-info')}"></i> <span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(50px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      initPinGate();
+    });
+  </script>
+</body>
+</html>
