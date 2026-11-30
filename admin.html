@@ -784,6 +784,19 @@
         adminKeys = [];
       }
 
+      // Purge any legacy Client Partner mockups
+      const cleanedOrders = orders.filter(o => o && o.name !== 'Client Partner' && o.email !== 'partner@warehouse.com' && o.refCode !== 'LEO-7639-9699');
+      if (cleanedOrders.length !== orders.length) {
+        orders = cleanedOrders;
+        try { localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders)); } catch (e) {}
+      }
+
+      const cleanedAdminKeys = adminKeys.filter(k => k && k.name !== 'Client Partner' && k.email !== 'partner@warehouse.com' && k.refCode !== 'LEO-7639-9699');
+      if (cleanedAdminKeys.length !== adminKeys.length) {
+        adminKeys = cleanedAdminKeys;
+        try { localStorage.setItem(ADMIN_KEYS_KEY, JSON.stringify(adminKeys)); } catch (e) {}
+      }
+
       if (orders.length === 0 && adminKeys.length === 0) {
         orders = [
           {
@@ -803,15 +816,6 @@
             phone: '09613698158',
             date: '11/30/2026',
             status: 'Verified & Active'
-          },
-          {
-            refCode: 'LEO-7639-9699',
-            title: 'Inventory & Warehouse Mgt',
-            name: 'Client Partner',
-            email: 'partner@warehouse.com',
-            phone: '09171234567',
-            date: '11/30/2026',
-            status: 'Key Requested (Pending)'
           }
         ];
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
@@ -1147,6 +1151,12 @@
     // INITIALIZATION
     window.addEventListener('DOMContentLoaded', () => {
       initPinGate();
+
+      // Ensure form inputs are cleanly reset on load
+      if (document.getElementById('genName')) document.getElementById('genName').value = '';
+      if (document.getElementById('genEmail')) document.getElementById('genEmail').value = '';
+      if (document.getElementById('genPhone')) document.getElementById('genPhone').value = '';
+      if (document.getElementById('genCustomKey')) document.getElementById('genCustomKey').value = '';
 
       const genModEl = document.getElementById('genModule');
       if (genModEl) {
